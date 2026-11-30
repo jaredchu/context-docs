@@ -493,6 +493,18 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### Experimental Cursor and Antigravity CLI handoff field note
+
+On November 30, 2026, [source `1524aea`](https://github.com/jaredchu/context-docs/commit/1524aea0f837d096176cc812740e606e87e99a38)
+added the field note to [Experiments](https://context-docs.com/experiments/#cli-handoffs).
+The [Landing page workflow](https://github.com/jaredchu/context-docs/actions/runs/46401668046)
+deployed Worker version `8fea9a47-7e6a-4bc6-b18e-e644368a71e3`.
+Static checks and all 52 site tests passed. Both CI manifests and all 19
+uploaded files matched the pinned build. Eight live resources matched
+exactly and ten HTML pages matched after removing the existing Cloudflare
+analytics beacon. All 18 canonical responses returned HTTP 200, and the
+old Reading Queue route returned HTTP 301 to the canonical example.
+
 ### Direct four-skill workflow guide link
 
 On November 28, 2026, [source `c32af94`](https://github.com/jaredchu/context-docs/commit/c32af94f0228a629165beb9738dc22bb3af20ae6)

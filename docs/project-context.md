@@ -82,7 +82,9 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
   provides authored prompts whose human usefulness is unmeasured.
 - The [CLI handoff field note](evaluation-2026-11-30-cli-handoff.md) records a
   completed Antigravity → Cursor handoff and an incomplete Cursor → Antigravity
-  handoff after a headless permission denial on one synthetic project.
+  handoff after a headless permission denial on one synthetic project. A local
+  follow-up used a project-local agent configuration for the Antigravity reader.
+  Repeatability under default headless settings remains open.
 
 ## Next actions
 
@@ -94,9 +96,8 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
   [Codex plugin runtime work](project-decisions.md#codex-plugin-runtime-deferral)
   remain deferred. The [older plugin candidate](plugin-candidate.md) retains its
   bounded Claude result and unresolved eligibility, activation and upgrade questions.
-  The selected CLI follow-up is a focused Cursor → Antigravity retest if
-  delegation can be disabled in the CLI. Broader native-client testing, a web
-  viewer and ChatGPT integration remain deferred.
+  Broader native-client testing, a web viewer and ChatGPT integration remain
+  deferred.
 
 ## Canonical references
 
