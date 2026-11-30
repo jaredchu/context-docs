@@ -1322,6 +1322,13 @@ class LandingBuildTests(unittest.TestCase):
                 self.assertIn(text, visible)
             self.assertIn('href="' + repo + 'docs/evaluation-results.md"', html)
             self.assertIn('href="../compare/"', html)
+            field_note, = re.findall(r'<section id="cli-handoffs"[^>]*>(.*?)</section>', html, re.S)
+            source = 'docs/evaluation-2026-11-30-cli-handoff.md'
+            self.assertTrue((landing.ROOT / source).is_file())
+            self.assertIn('href="' + repo + source + '"', field_note)
+            self.assertIn('EXPERIMENTAL FIELD NOTE', field_note)
+            self.assertIn('one synthetic project', field_note)
+            self.assertIn('headless permission denial', field_note)
 
     def test_experiment_artifact_copies_no_evidence_or_private_paths(self):
         with tempfile.TemporaryDirectory() as temporary:

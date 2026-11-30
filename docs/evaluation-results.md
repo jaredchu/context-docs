@@ -219,10 +219,10 @@ Opus 5 establish neither a skill-specific accuracy advantage nor general reliabi
 Earlier failures and scores remain recorded; file checks, execution and semantic
 review are reported separately.
 
-Cursor CLI evidence is separate: one
-[bounded print-mode observation](#november-17-cursor-cli-observation) with retained
-loading and build qualifications. The Codex and Claude Code studies above do not
-apply to Cursor.
+Cursor CLI evidence comes from a [bounded print-mode observation](#november-17-cursor-cli-observation)
+with retained loading and build qualifications and a later
+[CLI handoff field note](#november-30-cursor-and-antigravity-cli-handoffs).
+The Codex and Claude Code studies above cover their own clients.
 
 ## Optional journal evidence
 
@@ -257,6 +257,15 @@ records setting precedence and no-Git enablement outcomes, including retained
 failures and the limits of its restricted sessions.
 
 ## More recent studies
+
+### November 30 Cursor and Antigravity CLI handoffs
+
+On one synthetic project with the v0.2.10 bundle, Antigravity → Cursor
+completed the handoff and passed all five host checks. In the other direction,
+Antigravity read Cursor’s saved context and exited with an empty response after
+a headless permission denial on a subagent log. Repeatability and the cause
+of the incomplete run remain open. The [experimental field note](evaluation-2026-11-30-cli-handoff.md)
+records both directions, the setup failures and the loading evidence.
 
 ### November 17 Antigravity CLI observation
 
