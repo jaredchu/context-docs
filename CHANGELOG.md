@@ -27,6 +27,14 @@ Earlier [v0.1.6 release notes](docs/releases/v0.1.6.md) are retained.
 Earlier contents and validation are summarized in the [v0.1.5 release notes](docs/releases/v0.1.5.md),
 with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3.md) notes retained.
 
+## Experimental Grok Build support — 2026-12-01 (no package release)
+
+- Replace the active Cursor installation guidance with experimental Grok Build
+  support in the README, guide and website. The v0.2.10 bundle includes both
+  skills. Earlier Cursor evidence remains linked.
+- See the [bounded Grok Build CLI check](evals/grok-build/2026-12-01/README.md)
+  for the published bundle, discovery and workflow results.
+
 ## context-docs 0.2.10 — 2026-11-27 (experimental prerelease)
 
 - Add a shared, opt-in Markdown ticket lifecycle for projects that use tickets

@@ -335,14 +335,15 @@ merge recommendation with factual limitations. Its restricted tools do not estab
 unrestricted-client reliability. Prior attempts retain their original criteria and
 scores; no skill-specific cause of the original errors is established.
 
-The [Cursor CLI observation](cursor/2026-11-17-free/README.md) runs seven
+The [Grok Build CLI check](grok-build/2026-12-01/README.md) covers project-local
+installation and discovery with the published v0.2.10 bundle.
+
+The historical [Cursor CLI observation](cursor/2026-11-17-free/README.md) runs seven
 synthetic cases once each in Cursor CLI print mode on Free, with unchanged
 published skills. It retains a failed model attempt, mixed CLI builds and two
 adoption cases that miss the direct-read loading criterion. Its portable extract
 is derived from private raw traces. It does not evaluate the Cursor desktop
-editor, interactive sessions, fresh installation or repeatability. The
-[experimental Cursor support guidance](../docs/getting-started.md#cursor-experimental)
-is validated through this CLI trial; the editor was not separately tested.
+editor, interactive sessions, fresh installation or repeatability.
 
 ## Markdown progress views
 

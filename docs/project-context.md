@@ -46,10 +46,9 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 ## Current state
 
 - **Client support:** Codex and Claude Code have standalone instructions.
-  [Cursor](getting-started.md#cursor-experimental) and
+  [Grok Build](getting-started.md#grok-build-experimental) and
   [Antigravity](getting-started.md#antigravity-experimental) have experimental
-  support validated through bounded CLI trials. Cursor's editor and Antigravity's
-  App and IDE were not separately tested.
+  CLI support. Antigravity App and IDE were not separately tested.
 - **Website:** The [deployment record](../site/README.md#latest-deployment) gives
   the verified source and deployment history. Relevant pushes to
   `main` deploy through Workers Static Assets. The
@@ -75,7 +74,9 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 - [User feedback and owner confirmation](../evals/user-feedback/README.md#anonymous-early-feedback)
   describe useful continuity, cross-machine use and concrete friction. They do
   not establish measured effort savings or use of the frozen r1 trial materials.
-- The qualified [Cursor trial](../evals/cursor/2026-11-17-free/README.md) and
+- The [Grok Build check](../evals/grok-build/2026-12-01/README.md) covers the
+  published bundle in one synthetic project. The historical
+  [Cursor trial](../evals/cursor/2026-11-17-free/README.md) and
   [Antigravity follow-up](../evals/antigravity/2026-11-17-long-timeout/README.md)
   retain loading and repeatability gaps. The
   [resume and troubleshooting guide](getting-started.md#verify-a-resumed-session)

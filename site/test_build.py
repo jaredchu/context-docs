@@ -151,7 +151,7 @@ class LandingBuildTests(unittest.TestCase):
         for path, heading, language in [
             ('README.md', '### Install in Codex', 'text'),
             ('README.md', '### Install in Claude Code', 'sh'),
-            ('README.md', '### Install in Cursor (experimental)', 'sh'),
+            ('README.md', '### Install in Grok Build (experimental)', 'sh'),
             ('README.md', '### 2. Save decisions, current work and next steps', 'text'),
             ('README.md', '### 3. Resume with the saved context', 'text'),
             ('examples/maintenance.md', '## Before: existing context.md', 'markdown'),
@@ -359,7 +359,7 @@ class LandingBuildTests(unittest.TestCase):
         for heading, language in [
             ('### Install in Codex', 'text'),
             ('### Install in Claude Code', 'sh'),
-            ('### Install in Cursor (experimental)', 'sh'),
+            ('### Install in Grok Build (experimental)', 'sh'),
             ('### 2. Save decisions, current work and next steps', 'text'),
             ('### 3. Resume with the saved context', 'text'),
             ('## What you get', 'markdown'),
@@ -724,106 +724,115 @@ class LandingBuildTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'Missing template markers'):
                         landing.render(landing.ROOT, name)
 
-    def test_cursor_install_is_canonical_escaped_copyable_and_outside_the_client_switch(self):
+    def test_grok_install_is_canonical_escaped_copyable_and_outside_the_client_switch(self):
         readme = landing.ROOT / 'README.md'
-        heading = '### Install in Cursor (experimental)'
+        heading = '### Install in Grok Build (experimental)'
         block = landing.fenced_section(readme.read_text(), heading, 'sh')
         original_read = Path.read_text
 
         def changed_readme(path, *args, **kwargs):
             content = original_read(path, *args, **kwargs)
             if path == readme:
-                return content.replace(block, block + '\necho <cursor-update>&', 1)
+                return content.replace(block, block + '\necho <grok-update>&', 1)
             return content
 
         for name in ['index.html', 'getting-started.html']:
             with self.subTest(template=name):
                 page = parse(landing.render(landing.ROOT, name))
-                self.assertEqual(page.code['cursor-command'], block)
-                self.assertIn('cursor-command', {b['data-copy'] for b in page.buttons})
-                # The switch hides only the panels it controls; Cursor must stay visible.
+                self.assertEqual(page.code['grok-command'], block)
+                self.assertIn('grok-command', {b['data-copy'] for b in page.buttons})
+                # The switch hides only the panels it controls; Grok Build must stay visible.
+                self.assertIn('install-grok-build', page.ids)
                 self.assertIn('install-cursor', page.ids)
-                self.assertNotIn('aria-controls="install-cursor"', landing.render(landing.ROOT, name))
+                self.assertNotIn('aria-controls="install-grok-build"', landing.render(landing.ROOT, name))
                 with patch.object(Path, 'read_text', changed_readme):
                     rendered = landing.render(landing.ROOT, name)
-                self.assertIn('echo &lt;cursor-update&gt;&amp;', rendered)
-                self.assertNotIn('<cursor-update>', rendered)
+                self.assertIn('echo &lt;grok-update&gt;&amp;', rendered)
+                self.assertNotIn('<grok-update>', rendered)
 
-        def missing_cursor(path, *args, **kwargs):
+        def missing_grok(path, *args, **kwargs):
             content = original_read(path, *args, **kwargs)
             return content.replace(heading, '### Removed section') if path == readme else content
 
-        with patch.object(Path, 'read_text', missing_cursor):
+        with patch.object(Path, 'read_text', missing_grok):
             with self.assertRaisesRegex(ValueError, 'Missing canonical section'):
                 landing.render(landing.ROOT)
 
-    def test_cursor_install_stops_on_failure_and_preserves_existing_destinations(self):
+    def test_grok_install_stops_on_failure_and_preserves_existing_destinations(self):
         readme_block = landing.fenced_section(
             (landing.ROOT / 'README.md').read_text(encoding='utf-8'),
-            '### Install in Cursor (experimental)', 'sh')
+            '### Install in Grok Build (experimental)', 'sh')
         guide = (landing.ROOT / 'docs/getting-started.md').read_text(encoding='utf-8')
         self.assertIn('```sh\n' + readme_block + '\n```', guide)
-        self.assertIn('~/.cursor/skills', readme_block)
+        self.assertIn('skills_dir=.grok/skills', readme_block)
         fake_git = (
             '#!/bin/sh\n'
             'echo "$@" >> "$FAKE_GIT_LOG"\n'
             '[ "$FAKE_GIT_MODE" = ok ] || { echo "fatal: clone failed" >&2; exit 128; }\n'
+            'for target do :; done\n'
             'for skill in context-docs:0.2.10 adopt-context-docs:0.1.17; do\n'
-            '  mkdir -p "context-docs/skills/${skill%%:*}"\n'
-            '  echo "${skill#*:}" > "context-docs/skills/${skill%%:*}/VERSION"\n'
+            '  mkdir -p "$target/skills/${skill%%:*}"\n'
+            '  echo "${skill#*:}" > "$target/skills/${skill%%:*}/VERSION"\n'
             'done\n')
 
         def run(mode, prepare):
-            # Never runs real git or touches HOME: git is faked and ~/.cursor/skills is replaced.
             tmp = Path(tempfile.mkdtemp())
             self.addCleanup(shutil.rmtree, tmp)
-            work, bindir, dest = tmp / 'work', tmp / 'bin', tmp / 'dest dir'
+            work, bindir, scratch = tmp / 'work', tmp / 'bin', tmp / 'scratch'
             work.mkdir()
             bindir.mkdir()
+            scratch.mkdir()
             (bindir / 'git').write_text(fake_git, encoding='utf-8')
             (bindir / 'git').chmod(0o755)
-            prepare(work, dest)
-            command = readme_block.replace('~/.cursor/skills', shlex.quote(str(dest)))
-            self.assertNotIn('~', command)
+            dest = work / '.grok/skills'
+            prepare(dest)
             env = {k: v for k, v in os.environ.items() if k != 'CDPATH'}
             env.update(PATH=f'{bindir}{os.pathsep}{env.get("PATH", "")}',
-                       FAKE_GIT_MODE=mode, FAKE_GIT_LOG=str(tmp / 'git.log'))
-            result = subprocess.run(['sh', '-c', command], cwd=work, env=env,
+                       TMPDIR=str(scratch), FAKE_GIT_MODE=mode,
+                       FAKE_GIT_LOG=str(tmp / 'git.log'))
+            result = subprocess.run(['sh', '-c', readme_block], cwd=work, env=env,
                                     capture_output=True, text=True, timeout=30)
-            self.assertIn('clone --branch v0.2.10', (tmp / 'git.log').read_text())
-            return result, work, dest
+            self.assertEqual([], list(scratch.iterdir()))
+            return result, dest, tmp / 'git.log'
 
-        def stale_checkout(work, dest):
-            stale = work / 'context-docs' / 'skills'
-            for skill in ['context-docs', 'adopt-context-docs']:
-                (stale / skill).mkdir(parents=True)
-                (stale / skill / 'VERSION').write_text('0.0.1-modified\n')
-
-        with self.subTest('failed clone with an existing context-docs folder'):
-            result, work, dest = run('fail', stale_checkout)
+        with self.subTest('failed clone leaves skills untouched'):
+            result, dest, git_log = run('fail', lambda dest: None)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(dest.exists())
             self.assertEqual('', result.stdout)
-            self.assertEqual('0.0.1-modified\n',
-                             (work / 'context-docs/skills/context-docs/VERSION').read_text())
+            self.assertIn('clone --depth 1 --branch v0.2.10', git_log.read_text())
 
         with self.subTest('successful first installation'):
-            result, _, dest = run('ok', lambda work, dest: None)
+            result, dest, git_log = run('ok', lambda dest: None)
             self.assertEqual(0, result.returncode, result.stderr)
             self.assertEqual('0.2.10\n0.1.17\n', result.stdout)
             self.assertEqual('0.1.17\n', (dest / 'adopt-context-docs/VERSION').read_text())
+            self.assertIn('clone --depth 1 --branch v0.2.10', git_log.read_text())
 
-        def customized(work, dest):
-            (dest / 'adopt-context-docs').mkdir(parents=True)
-            (dest / 'adopt-context-docs' / 'SKILL.md').write_text('local customization\n')
+        def customized(dest):
+            existing = dest / 'adopt-context-docs'
+            existing.mkdir(parents=True)
+            (existing / 'SKILL.md').write_text('local customization\n')
 
         with self.subTest('existing destination is preserved'):
-            result, _, dest = run('ok', customized)
+            result, dest, git_log = run('ok', customized)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual('', result.stdout)
+            self.assertFalse(git_log.exists())
             self.assertFalse((dest / 'context-docs').exists())
-            self.assertEqual(['SKILL.md'], [p.name for p in (dest / 'adopt-context-docs').iterdir()])
-            self.assertEqual('local customization\n', (dest / 'adopt-context-docs/SKILL.md').read_text())
+            self.assertEqual('local customization\n',
+                             (dest / 'adopt-context-docs/SKILL.md').read_text())
+
+        def dangling_symlink(dest):
+            dest.mkdir(parents=True)
+            (dest / 'adopt-context-docs').symlink_to('missing-skill')
+
+        with self.subTest('dangling destination symlink is preserved'):
+            result, dest, git_log = run('ok', dangling_symlink)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(git_log.exists())
+            self.assertFalse((dest / 'context-docs').exists())
+            self.assertTrue((dest / 'adopt-context-docs').is_symlink())
 
     def test_antigravity_install_is_canonical_escaped_copyable_and_outside_the_client_switch(self):
         readme = landing.ROOT / 'README.md'

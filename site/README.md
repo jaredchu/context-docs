@@ -6,6 +6,14 @@ content from the [maintenance example](../examples/maintenance.md), and package
 versions from their `VERSION` files. Edit those sources for shared content; edit
 [index.html](index.html), [styles.css](styles.css) and [main.js](main.js) for presentation.
 
+## Grok Build source update
+
+The homepage and getting-started guide offer project-local Grok Build setup
+from the [README's canonical command](../README.md#install-in-grok-build-experimental).
+The earlier Cursor installation fragments still resolve, and the
+[CLI handoff field note](../docs/evaluation-2026-11-30-cli-handoff.md) remains
+available as historical evidence.
+
 ## Antigravity support label update
 
 **Experimental Antigravity support, validated through CLI; App and IDE not

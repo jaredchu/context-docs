@@ -417,6 +417,8 @@ owns the resulting source and verification.
 <a id="experimental-cursor-cli-support"></a>
 ## Experimental Cursor support
 
+*Superseded on December 1, 2026 by [experimental Grok Build support](#experimental-grok-build-support).*
+
 The owner authorized Cursor Free compatibility testing, to stop if quota ran out
 and to incur no paid usage. A bounded trial ran on November 17, 2026. The owner
 then asked to add experimental Cursor CLI support, keep its test limitations
@@ -578,3 +580,13 @@ The prior JSONL files, published bundles and evaluation evidence retain their
 historical scope. For projects that used the feature, the
 [upgrade note](getting-started.md#older-jsonl-journal-setups) explains how to
 keep their records and retire obsolete settings.
+
+## Experimental Grok Build support
+
+On December 1, 2026, the owner asked to replace Cursor with Grok Build in the
+current support guidance and identified `grok` as the CLI to use. The
+[setup guide](getting-started.md#grok-build-experimental) uses the existing
+v0.2.10 bundle and its standard skill folders. The
+[CLI check](../evals/grok-build/2026-12-01/README.md) records the tested
+installation, project trust and workflow boundaries. Earlier Cursor evaluations
+and release records retain their historical scope.

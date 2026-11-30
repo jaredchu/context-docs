@@ -3,9 +3,8 @@
 **Keep decisions, current work and next steps in your project.**
 
 Context Docs provides reusable agent skills for context management in Codex and
-Claude Code, with **experimental Cursor and Antigravity support**, validated
-through their CLIs. The Cursor editor and Antigravity App and IDE were not
-separately tested. Your agent helps maintain readable project Markdown that
+Claude Code, with **experimental Grok Build and Antigravity support** through
+their CLIs. Your agent helps maintain readable project Markdown that
 records what was decided and why, what is done or blocked, and what to do next.
 Later sessions can use those same files to continue the work.
 
@@ -38,7 +37,7 @@ unlinked-note coverage gap remains; the separate installed check names the note
 explicitly. See [results and qualifications](docs/evaluation-results.md#more-recent-studies).
 Publication and installation are separate actions. See [release history](docs/releases/README.md) for earlier
 versions, feature boundaries and retained evidence.
-For Codex and Claude Code · Experimental Cursor support · Experimental Antigravity support · Plain Markdown · [MIT licensed](LICENSE)
+For Codex and Claude Code · Experimental Grok Build support · Experimental Antigravity support · Plain Markdown · [MIT licensed](LICENSE)
 
 ## What you get
 
@@ -116,33 +115,42 @@ If either skill is already installed, [review the upgrade guidance](docs/getting
 before copying files. [Project-only setup and instruction loading →](docs/getting-started.md#install-in-claude-code)
 The version output should be `0.2.10` followed by `0.1.17`.
 
-<a id="install-in-cursor-cli-experimental"></a>
-### Install in Cursor (experimental)
+### Install in Grok Build (experimental)
 
-**Experimental Cursor support, validated through the CLI; editor not separately tested.**
-One bounded Cursor CLI trial used the unchanged
-v0.2.7 skills from an existing `~/.claude/skills` installation, in print mode on
-Free. Interactive sessions, the desktop editor and fresh installation are untested.
-If you already installed both skills for Claude Code or Codex, Cursor
-[documents reading those directories](https://cursor.com/docs/skills#skill-directories);
-reuse them instead of copying another set. Otherwise, for a first installation
-in Cursor's own user directory (**fresh placement not tested**):
+Install and sign in to [Grok Build](https://x.ai/build). Run `grok inspect`
+from the root of an already trusted project to check for both skills. For a
+new folder you trust, `grok --trust inspect` saves folder trust and lists what
+Grok discovers. Folder trust enables discovery of project skills and loading
+of `AGENTS.md`. For a first project installation, use the command below.
 
 ```sh
 (
-  git clone --branch v0.2.10 https://github.com/jaredchu/context-docs.git &&
-  cd context-docs &&
-  mkdir -p ~/.cursor/skills &&
-  test ! -e ~/.cursor/skills/context-docs &&
-  test ! -e ~/.cursor/skills/adopt-context-docs &&
-  cp -r skills/context-docs skills/adopt-context-docs ~/.cursor/skills/ &&
-  cat ~/.cursor/skills/context-docs/VERSION ~/.cursor/skills/adopt-context-docs/VERSION
+  skills_dir=.grok/skills
+  for skill in context-docs adopt-context-docs; do
+    target="$skills_dir/$skill"
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      printf 'Skill already exists: %s\n' "$target" >&2
+      exit 1
+    fi
+  done
+  source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
+  trap 'rm -rf -- "$source_dir"' EXIT
+  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" &&
+  mkdir -p "$skills_dir" &&
+  cp -R "$source_dir/skills/context-docs" "$source_dir/skills/adopt-context-docs" "$skills_dir/" &&
+  cat "$skills_dir/context-docs/VERSION" "$skills_dir/adopt-context-docs/VERSION"
 )
 ```
 
-The sequence stops at the first failure: a failed clone copies nothing, and the
-guard copies nothing if either folder already exists. Expect `0.2.10` then
-`0.1.17`; no version output means installation did not complete. [Cursor setup, evidence and limits →](docs/getting-started.md#cursor-experimental)
+Expect `0.2.10` followed by `0.1.17`. Start `grok` in the target project
+and run `/adopt-context-docs`. One synthetic headless check covered explicit
+adoption and a read-only resume. Interactive slash commands, automatic skill
+selection, ongoing maintenance, and repeatability remain untested.
+[Grok Build setup, evidence and troubleshooting →](docs/getting-started.md#grok-build-experimental)
+
+<a id="install-in-cursor-cli-experimental"></a>
+<a id="install-in-cursor-experimental"></a>
+Grok Build replaced Cursor in the current setup. [Earlier Cursor guidance](docs/getting-started.md#previous-cursor-support)
 
 <a id="install-in-antigravity-provisional"></a>
 ### Install in Antigravity (experimental)
@@ -181,7 +189,7 @@ replacing them. [Antigravity setup, evidence and limits →](docs/getting-starte
 
 Open your project in your coding agent and invoke:
 
-| Codex | Claude Code | Cursor (experimental) | Antigravity (experimental) |
+| Codex | Claude Code | Grok Build (experimental) | Antigravity (experimental) |
 | --- | --- | --- | --- |
 | `$adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` |
 
@@ -250,8 +258,7 @@ loads it. To check what a new session takes from the saved note, use the optiona
 
 This also applies when switching between Codex and Claude Code. Save and review
 context before switching, open the same code and notes in the receiving client,
-and confirm its maintenance instructions load. Switching to or from Cursor has
-not been tested. See the
+and confirm its maintenance instructions load. See the
 [direction-specific walkthroughs](https://context-docs.com/examples/) and their
 [observed checks and limits](docs/switching-agents-examples.md).
 
@@ -307,11 +314,9 @@ The skill guides an agent; it cannot guarantee factual correctness or complete
 preservation, and it cannot prevent concurrent editing conflicts. Review
 consequential claims and edits. It provides no automatic scheduler and grants no
 permission to publish documents or change other systems. Native integration
-remains experimental. Experimental Cursor support is validated through one
-[bounded print-mode trial](evals/cursor/2026-11-17-free/README.md) with retained
-loading and build qualifications. The editor was not separately tested;
-[Cursor documents the same rules system and modes](https://cursor.com/docs/cli/using)
-for the CLI and editor, which supports expected editor compatibility.
+remains experimental. The [Grok Build CLI check](evals/grok-build/2026-12-01/README.md)
+and [Antigravity CLI checks](docs/getting-started.md#antigravity-experimental)
+cover specific versions and workflows.
 
 [Results, methods and limitations →](docs/evaluation-results.md)
 

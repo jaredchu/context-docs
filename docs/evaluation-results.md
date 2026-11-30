@@ -219,7 +219,8 @@ Opus 5 establish neither a skill-specific accuracy advantage nor general reliabi
 Earlier failures and scores remain recorded; file checks, execution and semantic
 review are reported separately.
 
-Cursor CLI evidence comes from a [bounded print-mode observation](#november-17-cursor-cli-observation)
+Grok Build evidence comes from the [December 1 CLI check](../evals/grok-build/2026-12-01/README.md).
+Historical Cursor CLI evidence comes from a [bounded print-mode observation](#november-17-cursor-cli-observation)
 with retained loading and build qualifications and a later
 [CLI handoff field note](#november-30-cursor-and-antigravity-cli-handoffs).
 The Codex and Claude Code studies above cover their own clients.
@@ -308,8 +309,8 @@ models and repeatability are untested. The CLI updated itself during the first
 case, so results span two builds. An earlier attempt with a model listed but not
 available on Free is retained as a failure. Shell was denied, so Cursor did not
 run its own tests; a separate harness run passed 2/2. Audit accuracy was only
-partly checked. Experimental Cursor support is validated through this CLI trial; the editor was
-not separately tested. Expected editor compatibility relies on Cursor
+partly checked. This was the basis for the earlier experimental Cursor support.
+The editor was not separately tested. Expected editor compatibility relies on Cursor
 documenting the [same rules system and modes](https://cursor.com/docs/cli/using)
 and [Agent Skills](https://cursor.com/docs/skills), rather than an editor trial.
 
