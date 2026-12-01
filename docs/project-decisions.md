@@ -85,9 +85,11 @@ logging. The preference line and read-only policy helper are implementation choi
 
 On September 29 the owner approved visible README credit for Codex as the primary
 AI development contributor, with Jared Chu as creator/maintainer and Claude also
-credited. The [commit attribution policy](../CONTRIBUTING.md#commit-attribution)
-uses Codex's verified co-author trailer for future assisted commits while preserving
-human authorship and existing history. Contributor-graph placement is not established.
+credited. The [former repository policy](https://github.com/jaredchu/context-docs/blob/bd7e0d3918ded9256b5f4bbf8c159f81ad25cf5c/CONTRIBUTING.md#commit-attribution)
+used Codex's co-author trailer for assisted commits and preserved human authorship
+and existing history. The trailer format was verified against
+[OpenAI's Codex implementation](https://github.com/openai/codex/blob/9946da9af1829410271f6b76f9159961f7281e0a/codex-rs/ext/git-attribution/src/world_state.rs)
+on September 29, 2026. Contributor-graph placement was unverified.
 
 The October 9 collaboration arrangement followed an owner request. Its
 project-relevant principles were task-fit assignments,
@@ -154,12 +156,13 @@ it does not enable logging for all local-only setups or authorize moving records
 changing global settings or publishing a release.
 
 On October 10, 2026, the owner requested crediting Claude on every commit it
-helps implement, validate or review, while preserving the existing Codex
-attribution rule. Completed validation and review count even without file edits;
-only actual assistance is credited, preserving human authorship, existing
-co-author trailers and published history. The
-[commit attribution policy](../CONTRIBUTING.md#commit-attribution) owns the exact
-trailers; the stable Claude trailer name is a project implementation choice.
+helped implement, validate or review, alongside the existing Codex attribution
+rule. The policy counted completed validation and review without file edits and
+preserved human authorship, existing co-author trailers and published history.
+The [former repository policy](https://github.com/jaredchu/context-docs/blob/bd7e0d3918ded9256b5f4bbf8c159f81ad25cf5c/CONTRIBUTING.md#commit-attribution)
+records the exact trailers and the project-selected Claude name. The owner
+retired these repository rules on December 1, 2026, as AI commit credit moved
+to the shared opt-in Agents Collab workflow.
 
 ## Codex plugin runtime deferral
 

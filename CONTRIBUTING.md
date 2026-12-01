@@ -100,33 +100,6 @@ expected behavior and observed result. Label maintainer cases as field validatio
 with public source evidence or a clearly labeled synthetic reproduction of private
 work, rather than independent review.
 
-## Commit attribution
-
-Keep the contributor's normal Git author identity. For work assisted by Codex,
-include this trailer exactly once, separated from the commit body by a blank line:
-
-```text
-Co-authored-by: Codex <noreply@openai.com>
-```
-
-This is the format used in [OpenAI's Codex attribution implementation](https://github.com/openai/codex/blob/9946da9af1829410271f6b76f9159961f7281e0a/codex-rs/ext/git-attribution/src/world_state.rs),
-verified on September 29, 2026.
-
-For every commit Claude helps implement, validate or review, include this
-project's Claude attribution trailer exactly once:
-
-```text
-Co-authored-by: Claude <noreply@anthropic.com>
-```
-
-Credit completed validation and review even when Claude does not edit the files.
-When both Codex and Claude assist the work in a commit, include both trailers,
-each exactly once, separated from the commit body by a blank line. Keep the
-normal human author identity and preserve existing co-author trailers. Credit
-only actual assistance. Apply this to new commits; do not rewrite published history
-solely for attribution. The README acknowledgment describes project roles and does
-not promise a particular position in GitHub's Contributors graph.
-
 ## Landing page
 
 See the [site build guide](site/README.md) for local preview and GitHub Pages setup.

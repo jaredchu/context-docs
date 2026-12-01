@@ -333,6 +333,6 @@ cover specific versions and workflows.
 Created and maintained by [Jared Chu](https://github.com/jaredchu), with
 [OpenAI Codex](https://github.com/codex) and Claude contributing implementation,
 documentation and evaluations. Codex led the initial AI development.
-See the [contribution and attribution policy](CONTRIBUTING.md).
+See the [contributor guide](CONTRIBUTING.md).
 
 Released under the [MIT license](LICENSE).
