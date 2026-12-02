@@ -501,6 +501,21 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### Installer safeguards and upgrade guidance
+
+On December 3, 2026, [source `3e1fbbe`](https://github.com/jaredchu/context-docs/commit/3e1fbbe69da5374971eb74cf43c75ce2ed42a9dc)
+published the guarded Claude Code and Antigravity install commands and the
+[clean upgrade steps](../docs/getting-started.md#upgrading). The
+[Landing page workflow](https://github.com/jaredchu/context-docs/actions/runs/46948689844) deployed Worker version
+`431cfcd6-8400-4943-bdfb-ffd01f5de4b6`.
+
+Static checks and all 52 site tests passed. Both CI manifests and all 21
+uploaded files matched the pinned build. All 20 canonical HTTPS resources
+returned 200. Ten matched exactly and ten HTML pages matched after accounting
+for the existing Cloudflare analytics beacon and its line ending. The homepage
+and setup guide both served the updated installer commands and the upgrade
+guide link. The old Reading Queue URL returned 301 to the canonical example.
+
 ### Homepage comic and onboarding
 
 On December 2, 2026, [source `d82f57b`](https://github.com/jaredchu/context-docs/commit/d82f57b6936b517bd9fe632ed3d4de37f241d8ad)

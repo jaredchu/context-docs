@@ -60,7 +60,9 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
   commands use temporary checkouts and guard existing skills. The [upgrade
   steps](getting-started.md#upgrading) preserve the active scope and package
   selection. [Shell regression tests](../site/test_build.py) use simulated clones.
-- **Website:** The [homepage comic and onboarding update](../site/README.md#homepage-comic-and-onboarding)
+- **Website:** The [installer deployment](../site/README.md#installer-safeguards-and-upgrade-guidance)
+  verified the guarded installer commands on the live homepage and setup guide.
+  The [homepage comic and onboarding update](../site/README.md#homepage-comic-and-onboarding)
   puts the project explanation and setup near the top of the README and
   shows the comic in the homepage hero. The live desktop and phone layouts
   passed browser checks. Relevant pushes to
