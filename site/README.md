@@ -70,15 +70,15 @@ tracking, cookies or application backend are included in the repository build.
 Live delivery also has the owner-retained Cloudflare analytics injection described
 in [Latest deployment](#latest-deployment).
 
-The working build contains twenty explicitly allowed public files: eleven HTML
-pages (ten canonical routes plus the old Reading Queue redirect fallback), six
+The working build contains twenty-two explicitly allowed public files: eleven HTML
+pages (ten canonical routes plus the old Reading Queue redirect fallback), eight
 assets, `robots.txt`, `sitemap.xml` and the empty `.nojekyll` marker. The canonical
 routes are `/`, `/getting-started/`, `/compare/`, `/examples/`,
 `/examples/reading-queue/`, `/examples/switching-codex-claude/`,
 `/examples/switching-claude-codex/`, `/experiments/`,
 `/experiments/markdown-maintenance/` and `/experiments/public-project-docs/`.
 The old `/reading-queue/` is excluded from the sitemap. The `.nojekyll` marker
-dates from GitHub Pages hosting; artifact upload omits it, so nineteen files would
+dates from GitHub Pages hosting; artifact upload omits it, so twenty-one files would
 be uploaded. The [latest deployment](#latest-deployment) records what is actually live. `build.py` renders every page before replacing the output, so a missing
 or invalid new template leaves the previous artifact intact.
 The [brand artwork](../assets/README.md) provides the canonical logo mark,

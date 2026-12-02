@@ -183,6 +183,8 @@ def build(root=ROOT, output=OUTPUT):
         'styles.css': root / 'site/styles.css',
         'main.js': root / 'site/main.js',
         'context-docs-overview.png': root / 'assets/context-docs-overview.png',
+        'context-docs-overview.webp': root / 'assets/context-docs-overview.webp',
+        'context-docs-overview-desktop.webp': root / 'assets/context-docs-overview-desktop.webp',
         'favicon.svg': root / 'site/favicon.svg',
         'logo.svg': root / 'assets/context-docs-mark.svg',
         'tabler-icons-LICENSE.txt': root / 'site/vendor/tabler/LICENSE',

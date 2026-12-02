@@ -2,23 +2,19 @@
 
 **Keep decisions, current work and next steps in your project.**
 
-Context Docs provides reusable agent skills for context management in Codex and
-Claude Code, with **experimental Grok Build and Antigravity support** through
-their CLIs. Your agent helps maintain readable project Markdown that
-records what was decided and why, what is done or blocked, and what to do next.
-Later sessions can use those same files to continue the work.
+Context Docs gives Codex and Claude Code reusable instructions for saving
+decisions, blockers, and next steps in project Markdown so a fresh session can
+pick up the work.
 
-Designed for people without an established context-management workflow, it uses
-your project's existing documents with as little setup and manual organization
-as possible.
-
-**Vibe coding with AI prompts?** Start with one useful note or keep your existing
-PRD, design and task files. Review the context updates as you build, then ask your
-next session to read them.
+[Get started](#get-started)
 
 ![A robot agent writes in a giant notebook labeled Project Context and says, “Dear diary, we chose SQLite. See below for why.”](assets/context-docs-overview.png)
 
-[Website](https://context-docs.com/) · [Get started](#get-started) · [See an example](#what-you-get) · [User guide](docs/getting-started.md) · [Evidence](docs/evaluation-results.md) · [Contribute](CONTRIBUTING.md)
+[Website](https://context-docs.com/) · [See an example](#what-you-get) · [User guide](docs/getting-started.md) · [Evidence](docs/evaluation-results.md) · [Contribute](CONTRIBUTING.md)
+
+Start with one note or use your existing PRD, design, and task files. Review
+the agent's updates as you work, then ask your next session to read the saved
+notes.
 
 **Status: scoped technical beta for core skill v0.2.10, experimental adoption skill v0.1.17.**
 The [technical beta](docs/technical-beta.md) covers project-scoped installation,

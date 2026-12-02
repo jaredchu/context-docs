@@ -4,10 +4,10 @@
 <!-- UI icons: Tabler Icons 3.50.0 (MIT). License: ./tabler-icons-LICENSE.txt -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Keep decisions, current work and next steps in your project's Markdown. Visualize progress with source links. For Codex and Claude Code.">
+  <meta name="description" content="Save decisions, blockers, and next steps in project Markdown so a fresh Codex or Claude Code session can pick up the work.">
   <meta name="theme-color" content="#fafbfc">
   <meta property="og:title" content="Keep project context in Markdown | Context Docs">
-  <meta property="og:description" content="Save useful context and see progress toward your goal in Markdown. A simple workflow for Codex and Claude Code.">
+  <meta property="og:description" content="Save decisions, blockers, and next steps in project Markdown so a fresh Codex or Claude Code session can pick up the work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{SITE_URL}}">
   <meta property="og:image" content="{{SITE_URL}}context-docs-overview.png">
@@ -34,24 +34,23 @@
 </header>
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">Open source · For Codex &amp; Claude Code · Grok Build (experimental) · Antigravity (experimental)</p>
-      <h1 id="hero-title">Keep context<br><span>in your project.</span></h1>
-      <p class="hero-description">Context Docs helps your AI coding agent keep decisions and their reasons, current work, and next steps in your project’s Markdown. Review the updates as the work changes.</p>
-      <p class="hero-audience"><strong>Vibe coding with AI prompts?</strong> Start with one useful note or keep your existing PRD, design and task files. Ask your next session to read those files.</p>
+    <div class="hero-intro">
+      <p class="eyebrow">Open-source skills for Codex &amp; Claude Code</p>
+      <h1 id="hero-title">Keep project context<br> <span>in Markdown.</span></h1>
+      <p class="hero-description">Save decisions, blockers, and next steps in Markdown so your next session can pick up the work.</p>
+    </div>
+    <figure class="hero-comic">
+      <picture>
+        <source media="(min-width: 700px)" srcset="./context-docs-overview-desktop.webp" type="image/webp" width="1080" height="1080">
+        <source srcset="./context-docs-overview.webp" type="image/webp">
+        <img src="./context-docs-overview.png" width="1440" height="758" fetchpriority="high" alt="A robot agent writes in a giant notebook labeled Project Context and says, “Dear diary, we chose SQLite. See below for why.”">
+      </picture>
+      <figcaption>Save the reason with the decision so the next session can pick up where you left off.</figcaption>
+    </figure>
+    <div class="hero-links">
       <div class="hero-actions"><a class="button primary" href="./getting-started/#install">Get started <span aria-hidden="true">[[icon:arrow-right]]</span></a><a class="text-link" href="#get-started">Setup commands <span aria-hidden="true">[[icon:arrow-down]]</span></a><a class="text-link" href="#story">See an example <span aria-hidden="true">[[icon:arrow-down]]</span></a></div>
       <ul class="hero-facts" aria-label="At a glance"><li>Your files, your repository</li><li>Changes you can review</li><li class="fact-status">{{CORE_STATUS}} · Core {{CORE_VERSION}}</li></ul>
     </div>
-    <figure class="hero-panel" aria-labelledby="hero-panel-caption">
-      <div class="file-bar"><span class="file-name">[[icon:file-text]]docs/context.md</span><span class="file-tag">Illustrative</span></div>
-      <dl class="file-body">
-        <div class="file-row"><dt>Current work</dt><dd>CSV export is implemented. Two sample exports pass.<span>Empty-input check not run yet: its sample input file is missing.</span></dd></div>
-        <div class="file-row"><dt>Decision</dt><dd>Keep the existing export API.<span>Reason: current users are not affected.</span></dd></div>
-        <div class="file-row file-row-next"><dt>Next step</dt><dd>Add the missing empty-input sample, then test it before calling the feature complete.</dd></div>
-      </dl>
-      <p class="file-handoff"><b>Next session [[icon:arrow-right]]</b> “Read docs/context.md, then continue.”</p>
-      <figcaption id="hero-panel-caption">A fictional CSV export handoff, not recorded agent output. You review what the agent writes.</figcaption>
-    </figure>
   </section>
 
   <section id="story" class="story section wrap" aria-labelledby="story-title">
@@ -86,10 +85,6 @@
       <li><span class="step-number" aria-hidden="true">02</span><div><h3>Review useful updates</h3><p>The loaded rule guides the agent to update the note after meaningful work during active sessions. Review the diff like any other change. If an update is missed, ask for one.</p></div></li>
       <li><span class="step-number" aria-hidden="true">03</span><div><h3>Read the notes next time</h3><p>Start a new session by asking the agent to read the saved file. A saved file alone does not make a new session read it.</p></div></li>
     </ol>
-    <figure class="overview">
-      <img src="./context-docs-overview.png" width="1440" height="758" loading="lazy" alt="A robot agent writes in a giant notebook labeled Project Context and says, “Dear diary, we chose SQLite. See below for why.”">
-      <figcaption>Keep the reason for a decision alongside the decision itself in project Markdown.</figcaption>
-    </figure>
     <p class="workflow-note">No background service, automatic memory or sync: the agent works only during your sessions, and you review what it writes. <a href="#limits">See the limits</a>.</p>
   </section>
 

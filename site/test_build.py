@@ -109,7 +109,8 @@ class LandingBuildTests(unittest.TestCase):
             landing.build(output=output)
             self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob('*') if p.is_file()}, {
                 'index.html', 'styles.css', 'main.js', 'favicon.svg', 'logo.svg',
-                'context-docs-overview.png', '.nojekyll', 'robots.txt', 'sitemap.xml',
+                'context-docs-overview.png', 'context-docs-overview.webp', '.nojekyll', 'robots.txt', 'sitemap.xml',
+                'context-docs-overview-desktop.webp',
                 'tabler-icons-LICENSE.txt',
                 'getting-started/index.html', 'compare/index.html', 'examples/index.html',
                 'examples/reading-queue/index.html', 'examples/switching-codex-claude/index.html',
@@ -119,6 +120,10 @@ class LandingBuildTests(unittest.TestCase):
             self.assertFalse(any(p.is_symlink() for p in output.rglob('*')))
             self.assertEqual((output / 'context-docs-overview.png').read_bytes(),
                              (landing.ROOT / 'assets/context-docs-overview.png').read_bytes())
+            self.assertEqual((output / 'context-docs-overview.webp').read_bytes(),
+                             (landing.ROOT / 'assets/context-docs-overview.webp').read_bytes())
+            self.assertEqual((output / 'context-docs-overview-desktop.webp').read_bytes(),
+                             (landing.ROOT / 'assets/context-docs-overview-desktop.webp').read_bytes())
 
     def test_brand_assets_are_consistent_and_resolve_on_every_public_route(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -1284,7 +1289,7 @@ class LandingBuildTests(unittest.TestCase):
         home = landing.render(landing.ROOT)
         resume = home[home.index('id="resume-prompt"'):home.index('id="release-details"')]
         self.assertIn('href="./examples/#switching"', resume)
-        self.assertIn('Keep context<br><span>in your project.</span>', home)
+        self.assertIn('Keep project context<br> <span>in Markdown.</span>', home)
 
     def test_experiments_index_lists_both_reports_newest_first_with_qualified_summaries(self):
         repo = 'https://github.com/jaredchu/context-docs/blob/main/'

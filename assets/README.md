@@ -1,9 +1,21 @@
 # Brand and README artwork
 
-The [notebook comic](context-docs-overview.png) appears in the README, on the
-homepage and in social previews. A coding agent writes down why it chose SQLite
-in a notebook labeled Project Context. The illustration was generated with the
-built-in ImageGen tool on November 28, 2026 and exported as a 1440×758 PNG.
+The [notebook comic](context-docs-overview.png) appears in the README, as the
+homepage image fallback, and in social previews. The homepage delivers a
+[WebP copy](context-docs-overview.webp) at the original 1440×758 size to
+browsers that support it. A coding agent writes down why it chose SQLite in a
+notebook labeled Project Context. The illustration was generated with the
+built-in ImageGen tool on November 28, 2026.
+
+The homepage also uses a [square desktop comic](context-docs-overview-desktop.webp)
+at viewport widths of 700px and above. It was recomposed from the original with
+the built-in ImageGen tool and exported as a 1080×1080 WebP.
+
+### Desktop comic prompt
+
+```text
+Use case: illustration-story. Edit the reference notebook comic into a compact SQUARE 1:1 single-panel illustration for the right column of the Context Docs desktop homepage. Recompose the panel to fit the square rather than cropping the wide reference. Preserve the same cobalt-blue and charcoal robot writing with a pencil, oversized spiral notebook, warm ivory paper, hand-inked newspaper linework, gentle paper grain and thin complete panel frame. Stack the speech balloon in the upper part of the panel with large, bold, clean lettering that is readable when displayed at just 300px wide. Put the robot in the lower left and the angled notebook in the lower right, both clearly readable. Reduce scenery so the balloon, robot and notebook fill the square. Exact balloon text: “Dear diary, we chose SQLite. See below for why.” Exact notebook heading: “PROJECT CONTEXT”. Give both texts clear padding inside the panel with nothing clipped. Below the notebook heading, use the original blue Markdown marks and checklist ticks with simple ink strokes. Single panel, same restrained blue and ivory palette, no additional text, watermarks, extra characters, or decorative border outside the frame.
+```
 
 ### Notebook comic prompt
 
