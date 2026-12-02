@@ -20,9 +20,11 @@ next session to read them.
 
 [Website](https://context-docs.com/) · [Get started](#get-started) · [See an example](#what-you-get) · [User guide](docs/getting-started.md) · [Evidence](docs/evaluation-results.md) · [Contribute](CONTRIBUTING.md)
 
-**Status: experimental, core skill v0.2.10 and adoption skill v0.1.17.**
-The [v0.2.10 experimental prerelease](docs/releases/v0.2.10.md) adds opt-in
-Markdown ticket guidance. The everyday install examples below select this
+**Status: scoped technical beta for core skill v0.2.10, experimental adoption skill v0.1.17.**
+The [technical beta](docs/technical-beta.md) covers project-scoped installation,
+shared Markdown maintenance, and fresh-session handoff on the tested macOS
+arm64 routes. The [v0.2.10 prerelease](docs/releases/v0.2.10.md) also adds
+experimental opt-in Markdown ticket guidance. The everyday install examples below select this
 bundle. The [v0.2.9 release](docs/releases/v0.2.9.md) retired optional JSONL
 event capture. See the [upgrade note](docs/getting-started.md#older-jsonl-journal-setups)
 for existing records.
@@ -75,6 +77,9 @@ and [Claude Code → Codex](https://context-docs.com/examples/switching-claude-c
 cases show how to hand off the same project through saved Markdown.
 
 ## Get started
+
+For a project that already has a Context Docs rule, use the [technical beta
+setup and invocation guide](docs/technical-beta.md).
 
 Install both skills, then adopt them in the project you want to maintain.
 Already installed? Skip to [Use it](#use-it).

@@ -8,6 +8,10 @@ Everyday installation below selects published bundle **v0.2.10**:
 core **0.2.10** and adoption **0.1.17**. The [release notes](releases/v0.2.10.md)
 retain the bundle scope and evidence limits.
 
+Already have a Context Docs project rule? See the [technical beta
+workflow](technical-beta.md) for the verified project-scoped install and
+explicit invocation on macOS arm64.
+
 ## Install in Codex
 
 Ask the built-in installer:

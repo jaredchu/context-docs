@@ -2,10 +2,16 @@
 
 Context Docs helps people preserve decisions, current work and next steps across
 AI sessions using their project's Markdown. The
-[v0.2.10 experimental prerelease](releases/v0.2.10.md) bundles core **0.2.10**
+[v0.2.10 GitHub prerelease](releases/v0.2.10.md) bundles core **0.2.10**
 and adoption **0.1.17**. The installation guide selects this bundle. The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
+
+The [scoped technical beta](technical-beta.md) covers project-scoped core
+installation, shared Markdown maintenance, and read-only same-client handoff on
+the tested macOS arm64 configurations. The maintainer accepted programmatic
+checks as the gate. The verified routes use `$context-docs` in Codex CLI and
+an explicit read of the project skill file in Claude Code.
 
 ## Purpose and scope
 

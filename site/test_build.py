@@ -667,24 +667,28 @@ class LandingBuildTests(unittest.TestCase):
 
     def test_package_release_status_follows_readme(self):
         original_read = Path.read_text
-        for released, capitalized in [(False, False), (False, True), (True, False)]:
+        core_version = (landing.ROOT / 'skills/context-docs/VERSION').read_text().strip()
+        for released, capitalized, beta_version in [(False, False, core_version), (False, True, None),
+                                                    (True, False, None), (True, False, core_version),
+                                                    (True, False, '0.0.0')]:
             def status_source(path, *args, **kwargs):
                 text = original_read(path, *args, **kwargs)
                 if path == landing.ROOT / 'README.md':
-                    # Exercise both states independently of the current release status.
-                    text = text.replace(' (unreleased)', '').replace(' (Unreleased)', '')
-                    if not released:
-                        suffix = ' (Unreleased)' if capitalized else ' (unreleased)'
-                        text, count = re.subn(r'^(\*\*Status: .*?)(\*\*)$',
-                                      lambda match: match[1] + suffix + match[2], text, flags=re.M)
-                        self.assertEqual(count, 1)
+                    prefix = 'scoped technical beta for' if beta_version else 'experimental,'
+                    stated_version = beta_version or core_version
+                    suffix = '' if released else (' (Unreleased)' if capitalized else ' (unreleased)')
+                    text, count = re.subn(r'^\*\*Status: .*?\*\*$',
+                                          f'**Status: {prefix} core skill v{stated_version}{suffix}.**',
+                                          text, flags=re.M)
+                    self.assertEqual(count, 1)
                     return text
                 return text
 
-            with self.subTest(released=released), patch.object(Path, 'read_text', status_source):
+            with self.subTest(released=released, beta_version=beta_version), patch.object(Path, 'read_text', status_source):
                 for page in ['index.html', 'getting-started.html']:
-                    self.assertIn('Experimental · ' + ('Released' if released else 'Unreleased'),
-                                  landing.render(landing.ROOT, page))
+                    core = 'Scoped technical beta' if released and beta_version == core_version else 'Experimental'
+                    package = 'Released' if released else 'Unreleased'
+                    self.assertIn(f'{core} · {package}', landing.render(landing.ROOT, page))
 
     def test_core_source_version_different_from_installed_version_is_unreleased(self):
         readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')

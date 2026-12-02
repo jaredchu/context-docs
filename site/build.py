@@ -114,6 +114,11 @@ def render(root, template_name='index.html'):
     status = re.search(r'^\*\*Status: (.*?)\*\*$', readme, re.M)
     if status is None:
         raise ValueError('Missing canonical package status in README.md')
+    package_status = 'Unreleased' if re.search(r'\bunreleased\b', status[1], re.I) else 'Released'
+    core_version = (root / 'skills/context-docs/VERSION').read_text(encoding='utf-8').strip()
+    beta = re.search(r'\bscoped technical beta for core skill v(\d+\.\d+\.\d+)\b', status[1], re.I)
+    core_status = ('Scoped technical beta' if package_status == 'Released'
+                   and beta is not None and beta[1] == core_version else 'Experimental')
     example = (root / 'examples/maintenance.md').read_text(encoding='utf-8')
     values = {
         'SITE_URL': SITE_URL,
@@ -129,9 +134,10 @@ def render(root, template_name='index.html'):
                                            '## Example Markdown view', 'text'),
         'EXAMPLE_BEFORE': fenced_section(example, '## Before: existing context.md', 'markdown'),
         'EXAMPLE_AFTER': fenced_section(example, '## After: same context.md', 'markdown'),
-        'CORE_VERSION': (root / 'skills/context-docs/VERSION').read_text(encoding='utf-8').strip(),
+        'CORE_VERSION': core_version,
         'ADOPTION_VERSION': (root / 'skills/adopt-context-docs/VERSION').read_text(encoding='utf-8').strip(),
-        'PACKAGE_STATUS': 'Unreleased' if re.search(r'\bunreleased\b', status[1], re.I) else 'Released',
+        'CORE_STATUS': core_status,
+        'PACKAGE_STATUS': package_status,
     }
     if template_name == 'index.html':
         demo = (root / 'docs/outreach-v0.2.5.md').read_text(encoding='utf-8')
@@ -151,7 +157,8 @@ def render(root, template_name='index.html'):
     template = expand_icons(root, (root / 'site' / template_name).read_text(encoding='utf-8'))
     required = {
         'SITE_URL', 'CODEX_INSTALL', 'CLAUDE_INSTALL', 'GROK_INSTALL', 'ANTIGRAVITY_INSTALL', 'SAVE_PROMPT',
-        'RESUME_PROMPT', 'PROGRESS_PROMPT', 'PROGRESS_EXAMPLE', 'CORE_VERSION', 'ADOPTION_VERSION', 'PACKAGE_STATUS',
+        'RESUME_PROMPT', 'PROGRESS_PROMPT', 'PROGRESS_EXAMPLE', 'CORE_VERSION', 'ADOPTION_VERSION',
+        'CORE_STATUS', 'PACKAGE_STATUS',
     }
     required |= ({'QUICK_EXAMPLE', 'REFRESH_PROMPT', 'LOCAL_ONLY_PROMPT',
                   'VERIFY_RESUME_PROMPT', 'TROUBLESHOOT_PROMPT'}
