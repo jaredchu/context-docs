@@ -55,6 +55,11 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
   [Grok Build](getting-started.md#grok-build-experimental) and
   [Antigravity](getting-started.md#antigravity-experimental) have experimental
   CLI support. Antigravity App and IDE were not separately tested.
+- **Installation:** The [Claude Code](getting-started.md#install-in-claude-code)
+  and [Antigravity](getting-started.md#antigravity-experimental) first-install
+  commands use temporary checkouts and guard existing skills. The [upgrade
+  steps](getting-started.md#upgrading) preserve the active scope and package
+  selection. [Shell regression tests](../site/test_build.py) use simulated clones.
 - **Website:** The [homepage comic and onboarding update](../site/README.md#homepage-comic-and-onboarding)
   puts the project explanation and setup near the top of the README and
   shows the comic in the homepage hero. The live desktop and phone layouts

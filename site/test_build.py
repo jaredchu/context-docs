@@ -878,97 +878,149 @@ class LandingBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Missing canonical section'):
                 landing.render(landing.ROOT)
 
+    def test_claude_install_stops_on_failure_and_preserves_existing_destinations(self):
+        self.check_first_install('### Install in Claude Code', '## Install in Claude Code',
+                                 '.claude/skills', 'context-docs')
+
     def test_antigravity_install_stops_on_failure_and_preserves_existing_destinations(self):
-        readme_block = landing.fenced_section(
-            (landing.ROOT / 'README.md').read_text(encoding='utf-8'),
-            '### Install in Antigravity (experimental)', 'sh')
+        self.check_first_install('### Install in Antigravity (experimental)',
+                                 '## Antigravity (experimental)', '.agents/skills',
+                                 'context-docs-skills')
+
+    def check_first_install(self, readme_heading, guide_heading, skills_dir, old_checkout):
+        readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')
         guide = (landing.ROOT / 'docs/getting-started.md').read_text(encoding='utf-8')
-        self.assertIn('```sh\n' + readme_block + '\n```', guide)
-        self.assertIn('.agents/skills', readme_block)
+        block = landing.fenced_section(readme, readme_heading, 'sh')
+        self.assertEqual(block, landing.fenced_section(guide, guide_heading, 'sh'))
         fake_git = (
             '#!/bin/sh\n'
-            'echo "$@" >> "$FAKE_GIT_LOG"\n'
-            '[ "$FAKE_GIT_MODE" = ok ] || { echo "fatal: clone failed" >&2; exit 128; }\n'
-            'for skill in context-docs:0.2.10 adopt-context-docs:0.1.17; do\n'
-            '  mkdir -p "context-docs-skills/skills/${skill%%:*}"\n'
-            '  echo "${skill#*:}" > "context-docs-skills/skills/${skill%%:*}/VERSION"\n'
-            'done\n')
+            'printf "%s\\n" "$*" >> "$FAKE_GIT_LOG"\n'
+            'for target do :; done\n'
+            'case "$target" in /*) ;; *) exit 128 ;; esac\n'
+            'mkdir -p "$target/skills/context-docs"\n'
+            'case "$FAKE_GIT_MODE" in\n'
+            '  fail) exit 128 ;;\n'
+            '  interrupt-clone) kill -TERM 0 ;;\n'
+            'esac\n'
+            'for sample in context-docs:0.2.10 adopt-context-docs:0.1.17; do\n'
+            '  package="$target/skills/${sample%%:*}"\n'
+            '  mkdir -p "$package/references"\n'
+            '  printf "%s\\n" "${sample#*:}" > "$package/VERSION"\n'
+            '  printf "reference\\n" > "$package/references/guide.md"\n'
+            '  printf "hidden file\\n" > "$package/.fixture"\n'
+            '  if [ "$FAKE_GIT_MODE" = incomplete ]; then exit 0; fi\n'
+            'done\n'
+            'if [ "$FAKE_GIT_MODE" = occupied ]; then\n'
+            '  existing="$FAKE_SKILLS_DIR/$FAKE_OCCUPIED_SKILL"\n'
+            '  mkdir -p "$existing"\n'
+            '  printf "new customization\\n" > "$existing/SKILL.md"\n'
+            'fi\n'
+        )
+        fake_cp = (
+            '#!/bin/sh\n'
+            'for target do :; done\n'
+            'printf "partial copy\\n" > "$target/partial"\n'
+            'kill -TERM 0\n'
+        )
+        skills = ('context-docs', 'adopt-context-docs')
 
-        def run(mode, prepare):
-            # Never runs real git or touches HOME: git is faked and .agents/skills is replaced.
+        def run(mode, prepare, occupied_skill=''):
             tmp = Path(tempfile.mkdtemp())
             self.addCleanup(shutil.rmtree, tmp)
-            work, bindir, dest = tmp / 'work', tmp / 'bin', tmp / 'dest dir'
-            work.mkdir()
-            bindir.mkdir()
-            (bindir / 'git').write_text(fake_git, encoding='utf-8')
-            (bindir / 'git').chmod(0o755)
+            work, bindir, scratch = tmp / 'work', tmp / 'bin', tmp / 'scratch dir'
+            for directory in (work, bindir, scratch):
+                directory.mkdir()
+            git = bindir / 'git'
+            git.write_text(fake_git, encoding='utf-8')
+            git.chmod(0o755)
+            if mode == 'interrupt-copy':
+                cp = bindir / 'cp'
+                cp.write_text(fake_cp, encoding='utf-8')
+                cp.chmod(0o755)
+            dest = work / skills_dir
             prepare(work, dest)
-            command = readme_block.replace('.agents/skills', shlex.quote(str(dest)))
-            self.assertNotIn('~', command)
-            env = {k: v for k, v in os.environ.items() if k != 'CDPATH'}
-            env.update(PATH=f'{bindir}{os.pathsep}{env.get("PATH", "")}',
-                       FAKE_GIT_MODE=mode, FAKE_GIT_LOG=str(tmp / 'git.log'))
+            command = block
+            if skills_dir == '.claude/skills':
+                # Fail before execution if the documented home assignment changes.
+                assignment = 'skills_dir="$HOME/.claude/skills"'
+                self.assertEqual(1, block.count(assignment))
+                command = block.replace(assignment, 'skills_dir=' + shlex.quote(str(dest)))
+                self.assertNotRegex(command, r'\$\{?HOME\b|~/')
+            git_log = tmp / 'git.log'
+            env = dict(os.environ, PATH=f'{bindir}{os.pathsep}{os.environ.get("PATH", "")}',
+                       TMPDIR=str(scratch), FAKE_GIT_MODE=mode, FAKE_GIT_LOG=str(git_log),
+                       FAKE_SKILLS_DIR=str(dest), FAKE_OCCUPIED_SKILL=occupied_skill)
+            # The interruption fixtures signal only the installer's isolated process group.
             result = subprocess.run(['sh', '-c', command], cwd=work, env=env,
-                                    capture_output=True, text=True, timeout=30)
-            if (tmp / 'git.log').exists():
-                self.assertIn('clone --branch v0.2.10', (tmp / 'git.log').read_text())
-            return result, work, dest
+                                    capture_output=True, text=True, timeout=30,
+                                    start_new_session=True)
+            self.assertEqual([], list(scratch.iterdir()))
+            return result, work, dest, git_log
 
-        def stale_checkout(work, dest):
-            stale = work / 'context-docs-skills' / 'skills'
-            for skill in ['context-docs', 'adopt-context-docs']:
-                (stale / skill).mkdir(parents=True)
-                (stale / skill / 'VERSION').write_text('0.0.1-modified\n')
+        def stale_checkout(work, _dest):
+            for skill in skills:
+                stale = work / old_checkout / 'skills' / skill
+                stale.mkdir(parents=True)
+                (stale / 'VERSION').write_text('0.0.1-modified\n')
 
-        with self.subTest('failed clone with an existing context-docs folder'):
-            result, work, dest = run('fail', stale_checkout)
+        with self.subTest('failed clone preserves an existing checkout'):
+            result, work, dest, git_log = run('fail', stale_checkout)
             self.assertNotEqual(result.returncode, 0)
+            self.assertTrue(git_log.exists())
             self.assertFalse(dest.exists())
             self.assertEqual('', result.stdout)
-            self.assertEqual('0.0.1-modified\n',
-                             (work / 'context-docs-skills/skills/context-docs/VERSION').read_text())
+            for skill in skills:
+                self.assertEqual('0.0.1-modified\n',
+                                 (work / old_checkout / 'skills' / skill / 'VERSION').read_text())
 
-        with self.subTest('successful first installation'):
-            result, _, dest = run('ok', lambda work, dest: None)
+        with self.subTest('successful first installation uses a temporary source'):
+            result, work, dest, git_log = run('ok', lambda work, dest: None)
             self.assertEqual(0, result.returncode, result.stderr)
+            self.assertIn('--branch v0.2.10', git_log.read_text())
+            self.assertEqual([Path(skills_dir).parts[0]], [entry.name for entry in work.iterdir()])
             self.assertEqual('0.2.10\n0.1.17\n', result.stdout)
-            self.assertEqual('0.1.17\n', (dest / 'adopt-context-docs/VERSION').read_text())
+            for skill, version in zip(skills, ('0.2.10', '0.1.17')):
+                self.assertEqual(version + '\n', (dest / skill / 'VERSION').read_text())
+                self.assertEqual('reference\n', (dest / skill / 'references/guide.md').read_text())
+                self.assertEqual('hidden file\n', (dest / skill / '.fixture').read_text())
 
-        def customized(work, dest):
-            (dest / 'adopt-context-docs').mkdir(parents=True)
-            (dest / 'adopt-context-docs' / 'SKILL.md').write_text('local customization\n')
+        for skill in skills:
+            def customized(_work, dest):
+                (dest / skill).mkdir(parents=True)
+                (dest / skill / 'SKILL.md').write_text('local customization\n')
 
-        with self.subTest('existing destination is preserved'):
-            result, _, dest = run('ok', customized)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertEqual('', result.stdout)
-            self.assertFalse((dest / 'context-docs').exists())
-            self.assertEqual(['SKILL.md'], [p.name for p in (dest / 'adopt-context-docs').iterdir()])
-            self.assertEqual('local customization\n', (dest / 'adopt-context-docs/SKILL.md').read_text())
-
-    def test_antigravity_install_preserves_dangling_skill_symlink(self):
-        block = landing.fenced_section((landing.ROOT / 'README.md').read_text(),
-                                       '### Install in Antigravity (experimental)', 'sh')
-        for skill in ['context-docs', 'adopt-context-docs']:
-            with self.subTest(skill=skill), tempfile.TemporaryDirectory() as temp:
-                work = Path(temp)
-                dest, bindir = work / '.agents/skills', work / 'bin'
-                dest.mkdir(parents=True)
-                bindir.mkdir()
-                (dest / skill).symlink_to(work / 'absent')
-                # A regression must never reach the network, and must be detected.
-                fake_git = bindir / 'git'
-                fake_git.write_text('#!/bin/sh\n: > "$GIT_CALL_MARKER"\nexit 99\n')
-                fake_git.chmod(0o755)
-                env = dict(os.environ, PATH=f'{bindir}{os.pathsep}{os.environ.get("PATH", "")}',
-                           GIT_CALL_MARKER=str(work / 'git-called'))
-                result = subprocess.run(['sh', '-c', block], cwd=work, env=env,
-                                        capture_output=True, text=True, timeout=10)
+            with self.subTest(skill=skill, destination='existing directory'):
+                result, _, dest, git_log = run('ok', customized)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertTrue((dest / skill).is_symlink())
-                self.assertFalse((work / 'git-called').exists())
-                self.assertFalse((work / 'context-docs-skills').exists())
+                self.assertEqual('', result.stdout)
+                self.assertFalse(git_log.exists())
+                self.assertEqual([skill], [entry.name for entry in dest.iterdir()])
+                self.assertEqual(['SKILL.md'], [entry.name for entry in (dest / skill).iterdir()])
+                self.assertEqual('local customization\n', (dest / skill / 'SKILL.md').read_text())
+
+            def dangling(_work, dest):
+                dest.mkdir(parents=True)
+                (dest / skill).symlink_to('missing-skill')
+
+            with self.subTest(skill=skill, destination='dangling symlink'):
+                result, _, dest, git_log = run('ok', dangling)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(git_log.exists())
+                self.assertEqual([skill], [entry.name for entry in dest.iterdir()])
+                self.assertEqual(Path('missing-skill'), (dest / skill).readlink())
+
+            with self.subTest(skill=skill, destination='appears during clone'):
+                result, _, dest, _ = run('occupied', lambda work, dest: None, occupied_skill=skill)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual([skill], [entry.name for entry in dest.iterdir()])
+                self.assertEqual('new customization\n', (dest / skill / 'SKILL.md').read_text())
+
+        for mode in ('incomplete', 'interrupt-clone', 'interrupt-copy'):
+            with self.subTest(failure=mode):
+                result, _, dest, _ = run(mode, lambda work, dest: None)
+                self.assertNotEqual(result.returncode, 0)
+                for skill in skills:
+                    self.assertFalse((dest / skill).exists())
 
     def test_missing_block_does_not_steal_next_sections_command(self):
         with self.assertRaises(ValueError):

@@ -50,14 +50,46 @@ If either skill is already installed, [review the upgrade guidance](#upgrading)
 before copying files. For a first installation:
 
 ```sh
-git clone --branch v0.2.10 https://github.com/jaredchu/context-docs.git
-cd context-docs
-mkdir -p ~/.claude/skills
-cp -r skills/context-docs skills/adopt-context-docs ~/.claude/skills/
-cat ~/.claude/skills/context-docs/VERSION ~/.claude/skills/adopt-context-docs/VERSION
+(
+  skills_dir="$HOME/.claude/skills"
+  core="$skills_dir/context-docs"
+  adoption="$skills_dir/adopt-context-docs"
+  for target in "$core" "$adoption"; do
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      printf 'Skill already exists: %s\n' "$target" >&2
+      exit 1
+    fi
+  done
+
+  source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
+  new_core=
+  new_adoption=
+  cleanup() {
+    rm -rf -- "$source_dir"
+    [ -z "$new_adoption" ] || rm -rf -- "$new_adoption"
+    [ -z "$new_core" ] || rm -rf -- "$new_core"
+  }
+  trap cleanup EXIT
+  trap 'exit 1' HUP INT TERM
+
+  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  mkdir -p "$skills_dir" || exit 1
+  mkdir "$core" || exit 1
+  new_core=$core
+  mkdir "$adoption" || exit 1
+  new_adoption=$adoption
+
+  cp -R "$source_dir/skills/context-docs/." "$core/" &&
+  cp -R "$source_dir/skills/adopt-context-docs/." "$adoption/" &&
+  cat "$core/VERSION" "$adoption/VERSION" || exit 1
+  new_core= new_adoption=
+)
 ```
 
-The version output should be `0.2.10` followed by `0.1.17`.
+The command stops if either skill already exists and removes its temporary
+checkout. For a first project-only installation, change the `skills_dir`
+assignment in the block to `skills_dir=.claude/skills` and run it from the
+project root. Expect `0.2.10` followed by `0.1.17`.
 Keep both folders side by side: the adoption skill reads its sibling core skill.
 Invoke a skill as `/context-docs` or `/adopt-context-docs`, or describe the task
 and let Claude select it. The packaged `agents/openai.yaml` is Codex metadata and
@@ -172,21 +204,44 @@ project root:
 
 ```sh
 (
-  test ! -e .agents/skills/context-docs &&
-  test ! -L .agents/skills/context-docs &&
-  test ! -e .agents/skills/adopt-context-docs &&
-  test ! -L .agents/skills/adopt-context-docs &&
-  git clone --branch v0.2.10 https://github.com/jaredchu/context-docs.git context-docs-skills &&
-  mkdir -p .agents/skills &&
-  cp -r context-docs-skills/skills/context-docs context-docs-skills/skills/adopt-context-docs .agents/skills/ &&
-  cat .agents/skills/context-docs/VERSION .agents/skills/adopt-context-docs/VERSION
+  skills_dir=.agents/skills
+  core="$skills_dir/context-docs"
+  adoption="$skills_dir/adopt-context-docs"
+  for target in "$core" "$adoption"; do
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      printf 'Skill already exists: %s\n' "$target" >&2
+      exit 1
+    fi
+  done
+
+  source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
+  new_core=
+  new_adoption=
+  cleanup() {
+    rm -rf -- "$source_dir"
+    [ -z "$new_adoption" ] || rm -rf -- "$new_adoption"
+    [ -z "$new_core" ] || rm -rf -- "$new_core"
+  }
+  trap cleanup EXIT
+  trap 'exit 1' HUP INT TERM
+
+  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  mkdir -p "$skills_dir" || exit 1
+  mkdir "$core" || exit 1
+  new_core=$core
+  mkdir "$adoption" || exit 1
+  new_adoption=$adoption
+
+  cp -R "$source_dir/skills/context-docs/." "$core/" &&
+  cp -R "$source_dir/skills/adopt-context-docs/." "$adoption/" &&
+  cat "$core/VERSION" "$adoption/VERSION" || exit 1
+  new_core= new_adoption=
 )
 ```
 
-The sequence stops on the first failure and refuses existing skill folders or
-symlinks. A failed clone copies nothing. The new `context-docs-skills/` folder is
-the source checkout; it is not the active skill directory. Expect `0.2.10` then
-`0.1.17`. For existing installations, [review upgrades](#upgrading) first.
+The command preserves existing skill folders and symlinks and removes its
+temporary checkout. Expect `0.2.10` followed by `0.1.17`. For existing copies,
+follow the [upgrade steps](#upgrading).
 The earlier CLI trial used v0.2.7. Tests for the v0.2.10 commands use a simulated clone.
 
 **Other locations (documented, untested).** Google's [skills reference](https://antigravity.google/docs/skills)
@@ -643,12 +698,54 @@ same method. No forced directory migration or universal document-size limit.
 
 ## Upgrading
 
-Review installed files before copying an update. Preserve local customizations
-and install both complete sibling packages together. Existing projects keep their
-maintenance rules, adoption dates and context paths. See the
-[v0.2.6 upgrade notes](releases/v0.2.6.md#existing-projects-and-upgrades) and
-[release history](releases/README.md) for feature boundaries and retained evidence.
-The v0.2.6 experimental prerelease does not upgrade existing installations.
+Replace the packages in the scope your client already uses. A core-only
+installation can stay core-only. If you use `adopt-context-docs`, replace both
+packages from the same bundle and keep them side by side. Existing projects keep
+their maintenance rules, adoption dates and context paths.
+
+1. **Find the active skills directory.** Use the path your client loads for
+   this installation. Keep the same directory when replacing the packages.
+
+   | Client | Project directory | User directory |
+   | --- | --- | --- |
+   | Codex | `.agents/skills/` | `~/.agents/skills/` |
+   | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+   | Grok Build | `.grok/skills/` | `~/.grok/skills/` or the shared directory already in use |
+   | Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` or the [existing CLI-only location](#antigravity-experimental) |
+
+   These steps apply to copied package folders. If an installer manages your
+   folders or symlinks, use that installer's replacement procedure for the same
+   scope, version and selected packages. Check where any shared link points
+   before changing its source, since it may serve other clients. A project's
+   `.agents/skills/` can also be shared by Codex and Antigravity.
+
+2. **Prepare the pinned replacement.** From a directory outside the target
+   project and all active skill directories, clone the release into a new folder.
+
+   ```sh
+   git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git context-docs-v0.2.10
+   ```
+
+   Continue only after the clone succeeds. In that checkout, verify
+   `skills/context-docs/VERSION` is `0.2.10`. If you use adoption, also verify
+   `skills/adopt-context-docs/VERSION` is `0.1.17`. Review your local customizations
+   and carry forward only the changes you still need.
+
+3. **Back up and replace the selected folders.** Move the old `context-docs`
+   folder, and `adopt-context-docs` if you use it, to a backup location outside
+   the directories your client scans. Copy the corresponding complete folders
+   from `context-docs-v0.2.10/skills/` into the vacated paths. Include packaged
+   references, assets, metadata and licenses. If a copy fails, move any partial
+   replacement aside and restore the backups to their original paths.
+
+4. **Verify the active copies.** Read the installed `VERSION` files and confirm
+   the client uses the intended installation. If it still sees the old copy,
+   start a fresh session and check which skill path it loads.
+
+The [v0.2.9 upgrade check](releases/v0.2.9.md#candidate-checks) verified clean
+replacement in disposable Codex and Claude Code project directories. In-place
+overwrite was outside that check. See the [release history](releases/README.md)
+for version-specific changes.
 
 <a id="optional-logging"></a>
 <a id="auto-logging"></a>

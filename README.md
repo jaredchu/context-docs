@@ -105,16 +105,46 @@ context-docs 0.2.10 and adopt-context-docs 0.1.17.
 For a first installation, run these commands in a terminal:
 
 ```sh
-git clone --branch v0.2.10 https://github.com/jaredchu/context-docs.git
-cd context-docs
-mkdir -p ~/.claude/skills
-cp -r skills/context-docs skills/adopt-context-docs ~/.claude/skills/
-cat ~/.claude/skills/context-docs/VERSION ~/.claude/skills/adopt-context-docs/VERSION
+(
+  skills_dir="$HOME/.claude/skills"
+  core="$skills_dir/context-docs"
+  adoption="$skills_dir/adopt-context-docs"
+  for target in "$core" "$adoption"; do
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      printf 'Skill already exists: %s\n' "$target" >&2
+      exit 1
+    fi
+  done
+
+  source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
+  new_core=
+  new_adoption=
+  cleanup() {
+    rm -rf -- "$source_dir"
+    [ -z "$new_adoption" ] || rm -rf -- "$new_adoption"
+    [ -z "$new_core" ] || rm -rf -- "$new_core"
+  }
+  trap cleanup EXIT
+  trap 'exit 1' HUP INT TERM
+
+  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  mkdir -p "$skills_dir" || exit 1
+  mkdir "$core" || exit 1
+  new_core=$core
+  mkdir "$adoption" || exit 1
+  new_adoption=$adoption
+
+  cp -R "$source_dir/skills/context-docs/." "$core/" &&
+  cp -R "$source_dir/skills/adopt-context-docs/." "$adoption/" &&
+  cat "$core/VERSION" "$adoption/VERSION" || exit 1
+  new_core= new_adoption=
+)
 ```
 
 If either skill is already installed, [review the upgrade guidance](docs/getting-started.md#upgrading)
 before copying files. [Project-only setup and instruction loading →](docs/getting-started.md#install-in-claude-code)
-The version output should be `0.2.10` followed by `0.1.17`.
+The command stops if either skill already exists and removes its temporary
+checkout. Expect `0.2.10` followed by `0.1.17`.
 
 ### Install in Grok Build (experimental)
 
@@ -168,21 +198,45 @@ From the root of your target project, for a first installation:
 
 ```sh
 (
-  test ! -e .agents/skills/context-docs &&
-  test ! -L .agents/skills/context-docs &&
-  test ! -e .agents/skills/adopt-context-docs &&
-  test ! -L .agents/skills/adopt-context-docs &&
-  git clone --branch v0.2.10 https://github.com/jaredchu/context-docs.git context-docs-skills &&
-  mkdir -p .agents/skills &&
-  cp -r context-docs-skills/skills/context-docs context-docs-skills/skills/adopt-context-docs .agents/skills/ &&
-  cat .agents/skills/context-docs/VERSION .agents/skills/adopt-context-docs/VERSION
+  skills_dir=.agents/skills
+  core="$skills_dir/context-docs"
+  adoption="$skills_dir/adopt-context-docs"
+  for target in "$core" "$adoption"; do
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      printf 'Skill already exists: %s\n' "$target" >&2
+      exit 1
+    fi
+  done
+
+  source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
+  new_core=
+  new_adoption=
+  cleanup() {
+    rm -rf -- "$source_dir"
+    [ -z "$new_adoption" ] || rm -rf -- "$new_adoption"
+    [ -z "$new_core" ] || rm -rf -- "$new_core"
+  }
+  trap cleanup EXIT
+  trap 'exit 1' HUP INT TERM
+
+  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  mkdir -p "$skills_dir" || exit 1
+  mkdir "$core" || exit 1
+  new_core=$core
+  mkdir "$adoption" || exit 1
+  new_adoption=$adoption
+
+  cp -R "$source_dir/skills/context-docs/." "$core/" &&
+  cp -R "$source_dir/skills/adopt-context-docs/." "$adoption/" &&
+  cat "$core/VERSION" "$adoption/VERSION" || exit 1
+  new_core= new_adoption=
 )
 ```
 
-The guards preserve existing folders and symlinks; a failed clone copies nothing.
-The source checkout is `context-docs-skills/` in your project. Expect `0.2.10` then
-`0.1.17`. Reuse existing project copies; review the upgrade guidance before
-replacing them. [Antigravity setup, evidence and limits →](docs/getting-started.md#antigravity-experimental)
+The command preserves existing skill folders and symlinks and removes its
+temporary checkout. Expect `0.2.10` followed by `0.1.17`. For existing copies,
+follow the [upgrade steps](docs/getting-started.md#upgrading).
+[Antigravity setup, evidence and limits →](docs/getting-started.md#antigravity-experimental)
 
 ## Use it
 
