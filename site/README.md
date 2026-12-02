@@ -501,6 +501,23 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### Homepage comic and onboarding
+
+On December 2, 2026, [source `d82f57b`](https://github.com/jaredchu/context-docs/commit/d82f57b6936b517bd9fe632ed3d4de37f241d8ad)
+moved the notebook comic into the homepage hero and shortened the README and
+homepage introductions. The homepage uses a square comic from 700px and the
+original wide comic below that width. The
+[Landing page workflow](https://github.com/jaredchu/context-docs/actions/runs/46828384891)
+deployed Worker version `a57dae2f-2086-42e5-8818-310c28544367`.
+
+Static checks and all 52 site tests passed. Both CI manifests and all 21
+uploaded files matched the pinned build. All 20 canonical HTTPS resources
+returned 200. Ten matched exactly and ten HTML pages matched after accounting
+for the existing Cloudflare analytics beacon and its line ending. The old
+Reading Queue URL returned 301 to the canonical example. Chrome and WebKit
+confirmed comic selection and the setup link at seven widths from 320px to
+1440px.
+
 ### Experimental Cursor and Antigravity CLI handoff field note
 
 On November 30, 2026, [source `1524aea`](https://github.com/jaredchu/context-docs/commit/1524aea0f837d096176cc812740e606e87e99a38)

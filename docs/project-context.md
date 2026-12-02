@@ -55,8 +55,10 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
   [Grok Build](getting-started.md#grok-build-experimental) and
   [Antigravity](getting-started.md#antigravity-experimental) have experimental
   CLI support. Antigravity App and IDE were not separately tested.
-- **Website:** The [deployment record](../site/README.md#latest-deployment) gives
-  the verified source and deployment history. Relevant pushes to
+- **Website:** The [homepage comic and onboarding update](../site/README.md#homepage-comic-and-onboarding)
+  puts the project explanation and setup near the top of the README and
+  shows the comic in the homepage hero. The live desktop and phone layouts
+  passed browser checks. Relevant pushes to
   `main` deploy through Workers Static Assets. The
   [Reading Queue app record](reading-queue-example.md) covers its separate deployment
   and walkthrough checks. [Search indexing and AI citations](../site/README.md#search-discovery)
