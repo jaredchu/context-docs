@@ -129,6 +129,18 @@ evaluation evidence and unresolved work in readable documents even when Git
 exists. Mark archived guidance as historical and keep inbound links useful.
 Never delete uncommitted material on the assumption that Git can recover it.
 
+## Shared-file handoff
+
+Use the existing authorized task channel for transfers between sessions or
+clients, or ask the user to relay the handoff. Identify the shared checkout,
+relative file paths, current writer and whether edits are active, held for
+review or released. Keep private context and journal payloads out of the handoff.
+
+The outgoing writer finishes editing and explicitly releases the affected files.
+The incoming writer acknowledges the transfer and rereads the current files
+before editing. If ownership or release is unclear, pause overlapping edits.
+This procedure coordinates ownership. File access remains unlocked.
+
 ## Minimal adoption
 
 For an existing project, map its files to roles and fix the most consequential

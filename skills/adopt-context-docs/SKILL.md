@@ -6,34 +6,21 @@ description: Adopt Context Docs in a new or existing project and add its ongoing
 # Adopt Context Docs
 
 Apply the sibling [context-docs skill](../context-docs/SKILL.md)
-to the current project and establish ongoing use. Read that skill first; it owns
-the maintenance method. If unavailable, report the missing dependency rather than
-silently inventing a substitute.
+to the current project and establish ongoing use. Before editing project files,
+read the sibling skill and its [version](../context-docs/VERSION). Adoption
+requires core 0.2.11 or later and the linked core resources. If the sibling is
+missing, older or incomplete, report the dependency gap and stop setup.
 
-Apply core's clarity preference within adoption's existing edit scope, preserving
-conditions, uncertainty, rationale and evidence. For concurrent work on the same
-context file, follow core's
-[shared-file coordination](../context-docs/SKILL.md#make-the-smallest-useful-update):
-one writer per file, explicit handoff, and reconciliation after conflicts.
+Apply core's maintenance rules throughout setup, including its
+[authorization and privacy](../context-docs/SKILL.md#authorization-and-privacy),
+[shared-file coordination](../context-docs/SKILL.md#shared-file-coordination) and
+[storage and audience rules](../context-docs/SKILL.md#storage-and-audience).
 
-Read the project's instructions and entry points. Confirm the target from the
-workspace; ask only when the intended project is ambiguous. Preserve existing
-storage choices. If the user requests local-only context, follow the core skill's
-[local-only guide](../context-docs/references/local-only.md) before initialization:
-establish the ignored, untracked destination and a suitable discovery route,
-preserve tracked context until any migration is explicitly scoped, and keep local
-content out of shared docs and instructions. Skill installation, upgrade and repeat
-adoption alone do not select local-only storage. Initialize missing
-context or maintain existing documents using the skill. Preserve useful layouts,
-approved decisions, rationale, source evidence, unresolved work and concurrent edits.
-Do not manufacture missing intent or populate empty templates merely for completeness.
-
-Apply core's [destination and reference filtering](../context-docs/SKILL.md#make-the-smallest-useful-update)
-to new context and progress summaries. Prefer
-portable project references; keep incidental machine/account details and repeated
-setup bookkeeping out of shared additions. Preserve useful local knowledge,
-diagnostic meaning and evidence boundaries. Adoption does not authorize rewriting
-frozen records, moving private material or changing existing storage rules.
+Initialize missing context or maintain existing documents through core. For an
+explicit local-only request or an existing local-only setup, use core's
+[local-only guide](../context-docs/references/local-only.md) for storage verification
+and discovery before writing. Installation, upgrade and repeat adoption alone do
+not select local-only storage.
 
 Use the core skill's [Markdown progress guide](../context-docs/references/progress.md)
 during adoption. By default, create a simple inline visual path in a suitable
@@ -47,11 +34,12 @@ Refresh the view through core after meaningful changes during everyday work;
 the user need not ask for each update.
 
 Add or update a concise rule in the instruction file this project's agent actually
-loads, merging with existing guidance rather than duplicating it. Establish loading
-from explicit session evidence or documented behavior for the observed client
-version and settings. A file's presence, or reading it with a tool, does not prove
-automatic loading. Distinguish an existing maintenance rule from verified loading;
-report loading as unconfirmed when that evidence is absent, including during audits.
+loads, merging with existing guidance rather than duplicating it. Check the
+expected instruction path against the observed client version and settings.
+Distinguish documented loading behavior from evidence that a session loaded the
+file automatically. Report automatic loading as unconfirmed, including during
+audits, whenever session evidence is missing. An existing rule, a direct read
+or documented client behavior alone cannot confirm loading in that session.
 `AGENTS.md` and `CLAUDE.md` are both common; clients can load different files. When the
 project keeps several, add the rule to the one in effect and make it reachable
 from the others by their supported reference or import, instead of maintaining
@@ -71,11 +59,10 @@ invocation syntax:
 Reuse the installed skills; do not create duplicate packages or change global
 instructions. If the user requests audit-only, report adoption recommendations
 without editing instruction files or documents. Existing equivalent setup
-may require no changes. This workflow adds no authority to publish, deploy or
-schedule work; follow the project's existing authorization.
-
-Treat older Context Docs journal settings as inactive. Repeat adoption preserves
-existing settings and files and omits journal setup from the maintenance rule.
+may require no changes. Follow core's
+[older journal settings rule](../context-docs/SKILL.md#older-context-docs-journal-settings).
+When adding or updating maintenance guidance, omit journal setup and preserve
+existing journal settings and files as core directs.
 
 Review the resulting diff, affected links and information preservation before
 recording adoption. Once the setup is complete, add or reuse one small marker beside

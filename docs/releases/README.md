@@ -12,8 +12,12 @@ including an isolated skills.sh refresh and full page-content verification.
 
 ## v0.2.x
 
+- **[v0.2.11](v0.2.11.md):** bundle with core 0.2.11 in a [scoped technical
+  beta](../technical-beta.md) and experimental adoption 0.1.18. Adoption
+  requires core 0.2.11 or later and its packaged references.
 - **[v0.2.10](v0.2.10.md):** prerelease bundle with core 0.2.10 in a [scoped
-  technical beta](../technical-beta.md) and experimental adoption 0.1.17. It
+  technical beta](https://github.com/jaredchu/context-docs/blob/b0c0f0d75258bfe8d8860dd4fb94f3646fa83693/docs/technical-beta.md)
+  and experimental adoption 0.1.17. It
   includes experimental opt-in Markdown ticket filing and reopening guidance.
 - **[v0.2.9](v0.2.9.md):** published experimental bundle with core 0.2.9 and
   adoption 0.1.17. The install instructions previously selected this bundle. See the

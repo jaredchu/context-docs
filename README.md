@@ -16,12 +16,12 @@ Start with one note or use your existing PRD, design, and task files. Review
 the agent's updates as you work, then ask your next session to read the saved
 notes.
 
-**Status: scoped technical beta for core skill v0.2.10, experimental adoption skill v0.1.17.**
-The [technical beta](docs/technical-beta.md) covers project-scoped installation,
-shared Markdown maintenance, and fresh-session handoff on the tested macOS
-arm64 routes. The [v0.2.10 prerelease](docs/releases/v0.2.10.md) also adds
-experimental opt-in Markdown ticket guidance. The everyday install examples below select this
-bundle. The [v0.2.9 release](docs/releases/v0.2.9.md) retired optional JSONL
+**Status: scoped technical beta for core skill v0.2.11, experimental adoption skill v0.1.18.**
+The [scoped technical beta](docs/technical-beta.md) covers project-scoped
+core installation, shared Markdown maintenance, and fresh-session handoff
+on the tested macOS arm64 routes. Adoption and opt-in Markdown ticket
+guidance remain experimental. See the [bundle notes](docs/releases/v0.2.11.md).
+The [v0.2.9 release](docs/releases/v0.2.9.md) retired optional JSONL
 event capture. See the [upgrade note](docs/getting-started.md#older-jsonl-journal-setups)
 for existing records.
 The [v0.2.8 release notes](docs/releases/v0.2.8.md) retain the earlier changes.
@@ -79,8 +79,8 @@ setup and invocation guide](docs/technical-beta.md).
 
 Install both skills, then adopt them in the project you want to maintain.
 Already installed? Skip to [Use it](#use-it).
-The instructions below select published bundle **v0.2.10**: core **0.2.10** and
-adoption **0.1.17**. See the [guide](docs/getting-started.md#development-source-installs)
+The instructions below select published bundle **v0.2.11**: core **0.2.11** and
+adoption **0.1.18**. See the [guide](docs/getting-started.md#development-source-installs)
 for development-source installations.
 
 ### Install in Codex
@@ -89,13 +89,13 @@ Ask Codex:
 
 ```text
 Use $skill-installer to install both skills from jaredchu/context-docs
-at the published tag v0.2.10:
+at the published tag v0.2.11:
 - skills/context-docs
 - skills/adopt-context-docs
 Install them together in ~/.agents/skills/.
 Preserve existing installations and local customizations; report version
 mismatches before upgrading. Report the installed VERSION values:
-context-docs 0.2.10 and adopt-context-docs 0.1.17.
+context-docs 0.2.11 and adopt-context-docs 0.1.18.
 ```
 
 [Manual installation and project-only setup →](docs/getting-started.md#install-in-codex)
@@ -127,7 +127,7 @@ For a first installation, run these commands in a terminal:
   trap cleanup EXIT
   trap 'exit 1' HUP INT TERM
 
-  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
   mkdir -p "$skills_dir" || exit 1
   mkdir "$core" || exit 1
   new_core=$core
@@ -144,7 +144,7 @@ For a first installation, run these commands in a terminal:
 If either skill is already installed, [review the upgrade guidance](docs/getting-started.md#upgrading)
 before copying files. [Project-only setup and instruction loading →](docs/getting-started.md#install-in-claude-code)
 The command stops if either skill already exists and removes its temporary
-checkout. Expect `0.2.10` followed by `0.1.17`.
+checkout. Expect `0.2.11` followed by `0.1.18`.
 
 ### Install in Grok Build (experimental)
 
@@ -166,14 +166,14 @@ of `AGENTS.md`. For a first project installation, use the command below.
   done
   source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
   trap 'rm -rf -- "$source_dir"' EXIT
-  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" &&
+  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" &&
   mkdir -p "$skills_dir" &&
   cp -R "$source_dir/skills/context-docs" "$source_dir/skills/adopt-context-docs" "$skills_dir/" &&
   cat "$skills_dir/context-docs/VERSION" "$skills_dir/adopt-context-docs/VERSION"
 )
 ```
 
-Expect `0.2.10` followed by `0.1.17`. Start `grok` in the target project
+Expect `0.2.11` followed by `0.1.18`. Start `grok` in the target project
 and run `/adopt-context-docs`. One synthetic headless check covered explicit
 adoption and a read-only resume. Interactive slash commands, automatic skill
 selection, ongoing maintenance, and repeatability remain untested.
@@ -219,7 +219,7 @@ From the root of your target project, for a first installation:
   trap cleanup EXIT
   trap 'exit 1' HUP INT TERM
 
-  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
   mkdir -p "$skills_dir" || exit 1
   mkdir "$core" || exit 1
   new_core=$core
@@ -234,7 +234,7 @@ From the root of your target project, for a first installation:
 ```
 
 The command preserves existing skill folders and symlinks and removes its
-temporary checkout. Expect `0.2.10` followed by `0.1.17`. For existing copies,
+temporary checkout. Expect `0.2.11` followed by `0.1.18`. For existing copies,
 follow the [upgrade steps](docs/getting-started.md#upgrading).
 [Antigravity setup, evidence and limits →](docs/getting-started.md#antigravity-experimental)
 

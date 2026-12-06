@@ -508,6 +508,19 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### Website audit fixes
+
+On December 6, 2026, commit `da79160` made the Guide the install entry
+point, moved the longer examples and release notes to their own pages, and
+corrected the Reading Queue audit links. The deployment published Worker
+version `37e8e5fc-b941-4ffc-b12a-c121a3fef6a0`.
+[Landing page workflow](https://github.com/jaredchu/context-docs/actions/runs/47605726855)
+
+All 53 site tests passed. The 21-file build and deploy manifests matched.
+All 20 canonical HTTPS resources matched the build, and `/reading-queue/`
+returned 301 to `/examples/reading-queue/`. Live Chrome checks covered the
+Guide and walkthrough navigation at phone and desktop widths.
+
 ### Installer safeguards and upgrade guidance
 
 On December 3, 2026, [source `3e1fbbe`](https://github.com/jaredchu/context-docs/commit/3e1fbbe69da5374971eb74cf43c75ce2ed42a9dc)

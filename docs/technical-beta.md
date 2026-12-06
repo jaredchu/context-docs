@@ -1,40 +1,40 @@
 # Context Docs technical beta
 
-The v0.2.10 bundle is a GitHub prerelease. The technical beta covers the core
-skill's project-scoped installation, shared Markdown maintenance, and
-read-only continuation in a fresh session of the same client. It applies to
-projects with an existing Context Docs maintenance rule and context entry
-point. [Release notes](releases/v0.2.10.md)
+The v0.2.11 bundle pairs core 0.2.11 with experimental adoption 0.1.18.
+The technical beta covers project-scoped core installation, shared Markdown
+maintenance, and read-only continuation in a fresh session of the same
+client. It applies to projects with a Context Docs maintenance rule and
+context entry point. [Bundle notes](releases/v0.2.11.md)
 
 ## Tested configurations
 
-Both routes ran on macOS 27.2.1 arm64 with core 0.2.10 from tag `v0.2.10`,
-commit `b949397205d8b6435c5fc4e69078d49ebc2c854c`.
+Both routes ran on macOS 27.2.1 arm64 with the packaged core 0.2.11 and
+adoption 0.1.18. All 14 files matched the bundle after installation.
 
 | Client and invocation | Programmatic verification |
 | --- | --- |
-| Codex CLI `0.171.0-alpha.13.2` with `$context-docs` | Fresh `codex exec` sessions used the `workspace-write` sandbox for maintenance and `read-only` for resumption. The request was `gpt-6.2-sol` at medium effort. Both traces showed the installed project skill being read. The responding model was unverified. |
-| Claude Code `2.1.332` with a prompt to read the project skill file | Fresh headless sessions reported `claude-opus-5-5` at requested medium effort. Both read the installed skill using the Read tool. The project-only runs used `dontAsk` with Edit and Write limited to the fixture's two authorized paths during maintenance. The resumption tool set excluded Edit and Write. |
+| Codex CLI `0.173.0-alpha.4.1` with `$adopt-context-docs` or `$context-docs` and the project skill path | Fresh `codex exec` sessions requested GPT-6.2 Sol at medium effort. Traces showed reads of the installed skills. Adoption and maintenance used the workspace-write sandbox. Resumption used the read-only sandbox. The responding model was unverified. |
+| Claude Code `2.1.337` with a prompt to Read the installed project skill file | Fresh sessions reported Opus 5.5 at requested medium effort. They used project settings and path-scoped Edit and Write permissions for adoption and maintenance. The resumption tool set excluded both write tools. |
 
 ## Install the pinned core skill
 
-Use a Git project where `AGENTS.md` in Codex or `CLAUDE.md` in Claude Code
-already points to your shared context. Use your existing client login. Clone
-the [v0.2.10 bundle](https://github.com/jaredchu/context-docs/releases/tag/v0.2.10)
-into a separate directory and verify its commit.
+Use a Git project and your existing client login. For routine core use,
+`AGENTS.md` in Codex or `CLAUDE.md` in Claude Code should point to the
+project's shared context. Clone the
+[v0.2.11 bundle](https://github.com/jaredchu/context-docs/releases/tag/v0.2.11)
+into a separate directory.
 
 ```sh
-git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git context-docs-beta-package
-git -C context-docs-beta-package rev-parse HEAD
+git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git context-docs-beta-package
 ```
 
-Expect `b949397205d8b6435c5fc4e69078d49ebc2c854c`. Copy the entire
-`context-docs-beta-package/skills/context-docs` folder into your project's
-client skill directory below. Keep one installation scope per client. Check
-that the installed `VERSION` is `0.2.10`. For an existing copy, follow the
-[upgrade guide](getting-started.md#upgrading) before replacing any files.
+Copy the entire `context-docs-beta-package/skills/context-docs` folder
+into the project's client skill directory. For adoption, copy the entire
+`adopt-context-docs` folder beside core. Confirm the installed `VERSION` files
+show core `0.2.11` and adoption `0.1.18`. Keep one installation scope per
+client. For existing copies, follow the [upgrade guide](getting-started.md#upgrading).
 
-| Client | Installed skill file |
+| Client | Installed core file |
 | --- | --- |
 | Codex CLI | `.agents/skills/context-docs/SKILL.md` |
 | Claude Code | `.claude/skills/context-docs/SKILL.md` |
@@ -82,22 +82,18 @@ useful action with source references. Keep this check read-only.
 
 ## Evidence and limits
 
-The two verified routes installed all ten core files from the pinned package
-into disposable checkouts of an equivalent synthetic Markdown project. The
-maintenance sessions changed only the two allowed Markdown files, preserved
-source links and the open blocker, and recorded an actionable next step. Fresh
-sessions recovered the decision, blocker, and next action. File inventories,
-staged entries, and HEAD matched before and after each read-only resumption.
+In equivalent synthetic projects, adoption read the packaged sibling and its
+version, preserved the existing context entry point, and changed only the
+client's instruction file. Maintenance changed only shared context, preserving
+the approved decision, blocker and source links while recording the latest
+receipt and next action. Fresh sessions recovered all four facts. The working
+files, index and HEAD matched before and after each read-only resumption.
 
-The Claude `/context-docs` slash-command runs also completed the fixture tasks.
-Their traces left the loaded skill location unverified. The direct-file
-invocation above is the evidenced Claude route for this scope.
+These checks cover explicit use in one scripted project per client. Adoption
+remains experimental. Automatic skill and instruction loading, user-scoped
+installation, upgrades, local-only and ticket operations, cross-client
+handoff, and general repeatability were outside this paired check.
+Grok Build and Antigravity support remain experimental.
 
-The results describe scripted native CLI sessions and one synthetic task per
-route. Newcomer usability, setup assistance, automatic activation, and other
-hosts are unmeasured in this trial. Read-only behavior with write tools enabled
-was outside the checks. Adoption, ticket lifecycle operations,
-local-only storage, upgrades, and cross-client or cross-machine handoff have
-separate validation needs. Grok Build and Antigravity support is experimental.
-
-Private run evidence ID `markdown-beta-programmatic-r1` · 2026-12-02.
+The [v0.2.10 technical beta record](https://github.com/jaredchu/context-docs/blob/b0c0f0d75258bfe8d8860dd4fb94f3646fa83693/docs/technical-beta.md)
+retains the earlier configurations and results.

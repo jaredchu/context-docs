@@ -790,7 +790,7 @@ class LandingBuildTests(unittest.TestCase):
             'echo "$@" >> "$FAKE_GIT_LOG"\n'
             '[ "$FAKE_GIT_MODE" = ok ] || { echo "fatal: clone failed" >&2; exit 128; }\n'
             'for target do :; done\n'
-            'for skill in context-docs:0.2.10 adopt-context-docs:0.1.17; do\n'
+            'for skill in context-docs:0.2.11 adopt-context-docs:0.1.18; do\n'
             '  mkdir -p "$target/skills/${skill%%:*}"\n'
             '  echo "${skill#*:}" > "$target/skills/${skill%%:*}/VERSION"\n'
             'done\n')
@@ -820,14 +820,14 @@ class LandingBuildTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(dest.exists())
             self.assertEqual('', result.stdout)
-            self.assertIn('clone --depth 1 --branch v0.2.10', git_log.read_text())
+            self.assertIn('clone --depth 1 --branch v0.2.11', git_log.read_text())
 
         with self.subTest('successful first installation'):
             result, dest, git_log = run('ok', lambda dest: None)
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertEqual('0.2.10\n0.1.17\n', result.stdout)
-            self.assertEqual('0.1.17\n', (dest / 'adopt-context-docs/VERSION').read_text())
-            self.assertIn('clone --depth 1 --branch v0.2.10', git_log.read_text())
+            self.assertEqual('0.2.11\n0.1.18\n', result.stdout)
+            self.assertEqual('0.1.18\n', (dest / 'adopt-context-docs/VERSION').read_text())
+            self.assertIn('clone --depth 1 --branch v0.2.11', git_log.read_text())
 
         def customized(dest):
             existing = dest / 'adopt-context-docs'
@@ -911,7 +911,7 @@ class LandingBuildTests(unittest.TestCase):
             '  fail) exit 128 ;;\n'
             '  interrupt-clone) kill -TERM 0 ;;\n'
             'esac\n'
-            'for sample in context-docs:0.2.10 adopt-context-docs:0.1.17; do\n'
+            'for sample in context-docs:0.2.11 adopt-context-docs:0.1.18; do\n'
             '  package="$target/skills/${sample%%:*}"\n'
             '  mkdir -p "$package/references"\n'
             '  printf "%s\\n" "${sample#*:}" > "$package/VERSION"\n'
@@ -985,10 +985,10 @@ class LandingBuildTests(unittest.TestCase):
         with self.subTest('successful first installation uses a temporary source'):
             result, work, dest, git_log = run('ok', lambda work, dest: None)
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn('--branch v0.2.10', git_log.read_text())
+            self.assertIn('--branch v0.2.11', git_log.read_text())
             self.assertEqual([Path(skills_dir).parts[0]], [entry.name for entry in work.iterdir()])
-            self.assertEqual('0.2.10\n0.1.17\n', result.stdout)
-            for skill, version in zip(skills, ('0.2.10', '0.1.17')):
+            self.assertEqual('0.2.11\n0.1.18\n', result.stdout)
+            for skill, version in zip(skills, ('0.2.11', '0.1.18')):
                 self.assertEqual(version + '\n', (dest / skill / 'VERSION').read_text())
                 self.assertEqual('reference\n', (dest / skill / 'references/guide.md').read_text())
                 self.assertEqual('hidden file\n', (dest / skill / '.fixture').read_text())

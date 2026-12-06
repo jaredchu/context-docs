@@ -4,8 +4,8 @@
 
 Install both skills once, adopt them in a project, and let its maintenance rule keep
 context current after meaningful work. No background service is installed.
-Everyday installation below selects published bundle **v0.2.10**:
-core **0.2.10** and adoption **0.1.17**. The [release notes](releases/v0.2.10.md)
+Everyday installation below selects bundle **v0.2.11**:
+core **0.2.11** and adoption **0.1.18**. The [release notes](releases/v0.2.11.md)
 retain the bundle scope and evidence limits.
 
 Already have a Context Docs project rule? See the [technical beta
@@ -18,13 +18,13 @@ Ask the built-in installer:
 
 ```text
 Use $skill-installer to install both skills from jaredchu/context-docs
-at the published tag v0.2.10:
+at the published tag v0.2.11:
 - skills/context-docs
 - skills/adopt-context-docs
 Install them together in ~/.agents/skills/.
 Preserve existing installations and local customizations; report version
 mismatches before upgrading. Report the installed VERSION values:
-context-docs 0.2.10 and adopt-context-docs 0.1.17.
+context-docs 0.2.11 and adopt-context-docs 0.1.18.
 ```
 
 The adoption skill requires `context-docs` as a sibling folder. It is a small
@@ -32,9 +32,9 @@ setup wrapper, not a standalone replacement for the core skill. The core skill
 can be installed and used by itself.
 
 For a manual installation, clone the published bundle with
-`git clone --branch v0.2.10 https://github.com/jaredchu/context-docs.git`, then copy
+`git clone --branch v0.2.11 https://github.com/jaredchu/context-docs.git`, then copy
 both complete folders from that checkout's `skills/` into `~/.agents/skills/`.
-Read both copied `VERSION` files: core should be `0.2.10` and adoption `0.1.17`.
+Read both copied `VERSION` files: core should be `0.2.11` and adoption `0.1.18`.
 For a repository-scoped installation, copy both into
 `.agents/skills/` at the project root instead. Use one scope to avoid duplicate
 skill entries. Check existing folders and review changes before upgrading; retain
@@ -72,7 +72,7 @@ before copying files. For a first installation:
   trap cleanup EXIT
   trap 'exit 1' HUP INT TERM
 
-  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
   mkdir -p "$skills_dir" || exit 1
   mkdir "$core" || exit 1
   new_core=$core
@@ -89,7 +89,7 @@ before copying files. For a first installation:
 The command stops if either skill already exists and removes its temporary
 checkout. For a first project-only installation, change the `skills_dir`
 assignment in the block to `skills_dir=.claude/skills` and run it from the
-project root. Expect `0.2.10` followed by `0.1.17`.
+project root. Expect `0.2.11` followed by `0.1.18`.
 Keep both folders side by side: the adoption skill reads its sibling core skill.
 Invoke a skill as `/context-docs` or `/adopt-context-docs`, or describe the task
 and let Claude select it. The packaged `agents/openai.yaml` is Codex metadata and
@@ -121,7 +121,7 @@ CLI observations and limits.
 For development work, deliberately select a reviewed source branch or commit and
 read its `VERSION` files before copying packages. Copying from a working checkout selects its contents rather than the published
 bundle and may include unreleased edits. Preserve existing customizations and use one installation
-scope. The everyday instructions above remain pinned to v0.2.10.
+scope. The everyday instructions above remain pinned to v0.2.11.
 
 ## Grok Build (experimental)
 
@@ -151,7 +151,7 @@ including `.grok/skills/`, `~/.grok/skills/`, and compatible shared locations.
   done
   source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
   trap 'rm -rf -- "$source_dir"' EXIT
-  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" &&
+  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" &&
   mkdir -p "$skills_dir" &&
   cp -R "$source_dir/skills/context-docs" "$source_dir/skills/adopt-context-docs" "$skills_dir/" &&
   cat "$skills_dir/context-docs/VERSION" "$skills_dir/adopt-context-docs/VERSION"
@@ -160,7 +160,7 @@ including `.grok/skills/`, `~/.grok/skills/`, and compatible shared locations.
 
 The command stops if either destination already exists, including symlinks.
 If you need to replace existing copies, see [Upgrading](#upgrading). Expect
-`0.2.10` followed by `0.1.17`.
+`0.2.11` followed by `0.1.18`.
 
 **Adopt and check your setup.** Start `grok` in that project. Grok's
 [folder trust](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/22-permissions-and-safety.md)
@@ -225,7 +225,7 @@ project root:
   trap cleanup EXIT
   trap 'exit 1' HUP INT TERM
 
-  git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
   mkdir -p "$skills_dir" || exit 1
   mkdir "$core" || exit 1
   new_core=$core
@@ -240,9 +240,9 @@ project root:
 ```
 
 The command preserves existing skill folders and symlinks and removes its
-temporary checkout. Expect `0.2.10` followed by `0.1.17`. For existing copies,
+temporary checkout. Expect `0.2.11` followed by `0.1.18`. For existing copies,
 follow the [upgrade steps](#upgrading).
-The earlier CLI trial used v0.2.7. Tests for the v0.2.10 commands use a simulated clone.
+The earlier CLI trial used v0.2.7. Tests for the v0.2.11 commands use a simulated clone.
 
 **Other locations (documented, untested).** Google's [skills reference](https://antigravity.google/docs/skills)
 lists `~/.gemini/config/skills/` as the shared global location. It also lists
@@ -621,7 +621,7 @@ See the [synthetic example](../examples/progress.md) and the packaged
 [progress guidance](../skills/context-docs/references/progress.md).
 For a work item that needs its own handoff, see the
 [opt-in Markdown ticket variation](../examples/progress.md#opt-in-markdown-ticket).
-Core 0.2.10 adds a [shared ticket lifecycle](../skills/context-docs/references/tickets.md)
+Core 0.2.11 adds a [shared ticket lifecycle](../skills/context-docs/references/tickets.md)
 for existing ticket projects and explicit ticket requests, including filing
 completed tickets and reopening them. See the [v0.2.10 release notes](releases/v0.2.10.md).
 
@@ -723,18 +723,18 @@ their maintenance rules, adoption dates and context paths.
    project and all active skill directories, clone the release into a new folder.
 
    ```sh
-   git clone --depth 1 --branch v0.2.10 https://github.com/jaredchu/context-docs.git context-docs-v0.2.10
+   git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git context-docs-v0.2.11
    ```
 
    Continue only after the clone succeeds. In that checkout, verify
-   `skills/context-docs/VERSION` is `0.2.10`. If you use adoption, also verify
-   `skills/adopt-context-docs/VERSION` is `0.1.17`. Review your local customizations
+   `skills/context-docs/VERSION` is `0.2.11`. If you use adoption, also verify
+   `skills/adopt-context-docs/VERSION` is `0.1.18`. Review your local customizations
    and carry forward only the changes you still need.
 
 3. **Back up and replace the selected folders.** Move the old `context-docs`
    folder, and `adopt-context-docs` if you use it, to a backup location outside
    the directories your client scans. Copy the corresponding complete folders
-   from `context-docs-v0.2.10/skills/` into the vacated paths. Include packaged
+   from `context-docs-v0.2.11/skills/` into the vacated paths. Include packaged
    references, assets, metadata and licenses. If a copy fails, move any partial
    replacement aside and restore the backups to their original paths.
 
@@ -753,7 +753,7 @@ for version-specific changes.
 
 ### Older JSONL journal setups
 
-The v0.2.9 bundle (core 0.2.9 and adoption 0.1.17) retires optional JSONL
+The v0.2.9 bundle (core 0.2.9 and adoption 0.1.18) retires optional JSONL
 capture and the auto preference. The published v0.2.8 bundle retains its
 [historical journal guide](https://github.com/jaredchu/context-docs/blob/v0.2.8/skills/context-docs/references/event-journal.md).
 

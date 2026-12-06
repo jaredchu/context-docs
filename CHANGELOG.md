@@ -11,7 +11,8 @@ Every entry states what was actually tested. A static check or an authored examp
 is not a behavioral evaluation, and adopting a version is an implementation choice,
 not a demonstrated accuracy gain.
 
-The latest bundle is described in the [v0.2.10 release notes](docs/releases/v0.2.10.md).
+The latest bundle is described in the [v0.2.11 release notes](docs/releases/v0.2.11.md).
+Previous [v0.2.10 release notes](docs/releases/v0.2.10.md) are retained.
 Previous [v0.2.9 release notes](docs/releases/v0.2.9.md) are retained.
 Previous [v0.2.8 release notes](docs/releases/v0.2.8.md) are retained.
 Previous [v0.2.7 release notes](docs/releases/v0.2.7.md) are retained.
@@ -26,6 +27,34 @@ Previous [v0.1.9 release notes](docs/releases/v0.1.9.md) are retained.
 Earlier [v0.1.6 release notes](docs/releases/v0.1.6.md) are retained.
 Earlier contents and validation are summarized in the [v0.1.5 release notes](docs/releases/v0.1.5.md),
 with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3.md) notes retained.
+
+## context-docs 0.2.11 — Unreleased
+
+- Give authorization and privacy a dedicated section and keep preservation,
+  evidence and single-writer rules in core. Move the cross-session and
+  cross-client handoff procedure into the packaged standard.
+- Static checks, 104 targeted offline tests and 52 site tests passed. Fresh
+  synthetic Codex CLI sessions checked standalone maintenance with edits scoped
+  by the prompt to the ignored context file, a no-change repeat and a read-only
+  audit. See the [source candidate checks](docs/project-context.md#instruction-consolidation).
+- The packaged core passed shared Markdown maintenance and fresh read-only
+  resumption in Codex CLI and Claude Code. [Packaged verification](docs/releases/v0.2.11.md#packaged-verification)
+
+## adopt-context-docs 0.1.18 — Unreleased
+
+- Reuse core's maintenance rules and distinguish a documented instruction route
+  from evidence of automatic loading in a session. Require core 0.2.11 or later
+  and its linked resources before editing project files. Omit journal setup from
+  new or revised maintenance guidance.
+- A fresh synthetic Codex CLI re-adoption preserved the local entry point,
+  maintenance rule, marker and legacy journal. The report left automatic loading
+  unconfirmed when the workspace instructions were read directly.
+- Focused replays of the revised source stopped before edits with a missing or
+  older sibling core. A legacy-rule update preserved the marker, settings and
+  saved journal. See the [source candidate checks](docs/project-context.md#instruction-consolidation).
+- Both clients read the packaged sibling core and its version and added
+  the maintenance rule to their respective project instruction file.
+  [Packaged verification](docs/releases/v0.2.11.md#packaged-verification)
 
 ## Experimental Grok Build support — 2026-12-01 (no package release)
 
