@@ -621,7 +621,7 @@ See the [synthetic example](../examples/progress.md) and the packaged
 [progress guidance](../skills/context-docs/references/progress.md).
 For a work item that needs its own handoff, see the
 [opt-in Markdown ticket variation](../examples/progress.md#opt-in-markdown-ticket).
-Core 0.2.11 adds a [shared ticket lifecycle](../skills/context-docs/references/tickets.md)
+Core 0.2.10 introduced a [shared ticket lifecycle](../skills/context-docs/references/tickets.md)
 for existing ticket projects and explicit ticket requests, including filing
 completed tickets and reopening them. See the [v0.2.10 release notes](releases/v0.2.10.md).
 
@@ -753,7 +753,7 @@ for version-specific changes.
 
 ### Older JSONL journal setups
 
-The v0.2.9 bundle (core 0.2.9 and adoption 0.1.18) retires optional JSONL
+The v0.2.9 bundle (core 0.2.9 and adoption 0.1.17) retires optional JSONL
 capture and the auto preference. The published v0.2.8 bundle retains its
 [historical journal guide](https://github.com/jaredchu/context-docs/blob/v0.2.8/skills/context-docs/references/event-journal.md).
 
