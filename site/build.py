@@ -109,6 +109,38 @@ def fenced_section(text, heading, language):
     raise ValueError(f'Missing or unclosed {language} block in {heading}')
 
 
+def render_template(root, template_name, values):
+    template = expand_icons(root, (root / 'site' / template_name).read_text(encoding='utf-8'))
+    marker = re.compile(r'{{([A-Z_]+)}}')
+    if '{{' in marker.sub('', template):
+        raise ValueError('Unknown or malformed template marker')
+    present = set(marker.findall(template))
+    missing = values.keys() - present
+    if missing:
+        raise ValueError(f'Missing template markers: {sorted(missing)}')
+
+    def substitute(match):
+        key = match[1]
+        if key not in values:
+            raise ValueError(f'Unknown template marker: {key}')
+        return escape(values[key])
+
+    return marker.sub(substitute, template)
+
+
+def render_examples(root):
+    demo = (root / 'docs/outreach-v0.2.5.md').read_text(encoding='utf-8')
+    maintenance = (root / 'examples/maintenance.md').read_text(encoding='utf-8')
+    return render_template(root, 'examples.html', {
+        'SITE_URL': SITE_URL,
+        'DEMO_NOTES': fenced_section(demo, '### 1. Show the fictional work notes', 'text'),
+        'DEMO_CONTEXT': fenced_section(demo, '### 2. Show the saved Markdown', 'text'),
+        'DEMO_RESUME': fenced_section(demo, '### 3. Resume in a fresh session', 'text'),
+        'EXAMPLE_BEFORE': fenced_section(maintenance, '## Before: existing context.md', 'markdown'),
+        'EXAMPLE_AFTER': fenced_section(maintenance, '## After: same context.md', 'markdown'),
+    })
+
+
 def render(root, template_name='index.html'):
     readme = (root / 'README.md').read_text(encoding='utf-8')
     status = re.search(r'^\*\*Status: (.*?)\*\*$', readme, re.M)
@@ -119,62 +151,32 @@ def render(root, template_name='index.html'):
     beta = re.search(r'\bscoped technical beta for core skill v(\d+\.\d+\.\d+)\b', status[1], re.I)
     core_status = ('Scoped technical beta' if package_status == 'Released'
                    and beta is not None and beta[1] == core_version else 'Experimental')
-    example = (root / 'examples/maintenance.md').read_text(encoding='utf-8')
     values = {
         'SITE_URL': SITE_URL,
-        'QUICK_EXAMPLE': fenced_section(readme, '## What you get', 'markdown'),
-        'CODEX_INSTALL': fenced_section(readme, '### Install in Codex', 'text'),
-        'CLAUDE_INSTALL': fenced_section(readme, '### Install in Claude Code', 'sh'),
-        'ANTIGRAVITY_INSTALL': fenced_section(readme, '### Install in Antigravity (experimental)', 'sh'),
-        'GROK_INSTALL': fenced_section(readme, '### Install in Grok Build (experimental)', 'sh'),
         'SAVE_PROMPT': fenced_section(readme, '### 2. Save decisions, current work and next steps', 'text'),
         'RESUME_PROMPT': fenced_section(readme, '### 3. Resume with the saved context', 'text'),
-        'PROGRESS_PROMPT': fenced_section(readme, '### 4. Visualize progress in Markdown', 'text'),
-        'PROGRESS_EXAMPLE': fenced_section((root / 'examples/progress.md').read_text(encoding='utf-8'),
-                                           '## Example Markdown view', 'text'),
-        'EXAMPLE_BEFORE': fenced_section(example, '## Before: existing context.md', 'markdown'),
-        'EXAMPLE_AFTER': fenced_section(example, '## After: same context.md', 'markdown'),
         'CORE_VERSION': core_version,
         'ADOPTION_VERSION': (root / 'skills/adopt-context-docs/VERSION').read_text(encoding='utf-8').strip(),
         'CORE_STATUS': core_status,
         'PACKAGE_STATUS': package_status,
     }
-    if template_name == 'index.html':
-        demo = (root / 'docs/outreach-v0.2.5.md').read_text(encoding='utf-8')
-        values.update({
-            'DEMO_NOTES': fenced_section(demo, '### 1. Show the fictional work notes', 'text'),
-            'DEMO_CONTEXT': fenced_section(demo, '### 2. Show the saved Markdown', 'text'),
-            'DEMO_RESUME': fenced_section(demo, '### 3. Resume in a fresh session', 'text'),
-        })
     if template_name == 'getting-started.html':
         guide = (root / 'docs/getting-started.md').read_text(encoding='utf-8')
+        progress = (root / 'examples/progress.md').read_text(encoding='utf-8')
         values.update({
+            'CODEX_INSTALL': fenced_section(readme, '### Install in Codex', 'text'),
+            'CLAUDE_INSTALL': fenced_section(readme, '### Install in Claude Code', 'sh'),
+            'ANTIGRAVITY_INSTALL': fenced_section(readme, '### Install in Antigravity (experimental)', 'sh'),
+            'GROK_INSTALL': fenced_section(readme, '### Install in Grok Build (experimental)', 'sh'),
+            'QUICK_EXAMPLE': fenced_section(readme, '## What you get', 'markdown'),
+            'PROGRESS_PROMPT': fenced_section(readme, '### 4. Visualize progress in Markdown', 'text'),
+            'PROGRESS_EXAMPLE': fenced_section(progress, '## Example Markdown view', 'text'),
             'REFRESH_PROMPT': fenced_section(guide, '### Refresh after outside work', 'text'),
             'LOCAL_ONLY_PROMPT': fenced_section(guide, '## Local-only context (excluded from Git)', 'text'),
             'VERIFY_RESUME_PROMPT': fenced_section(guide, '### Verify a resumed session', 'text'),
             'TROUBLESHOOT_PROMPT': fenced_section(guide, '### Troubleshoot setup and saved context', 'text'),
         })
-    template = expand_icons(root, (root / 'site' / template_name).read_text(encoding='utf-8'))
-    required = {
-        'SITE_URL', 'CODEX_INSTALL', 'CLAUDE_INSTALL', 'GROK_INSTALL', 'ANTIGRAVITY_INSTALL', 'SAVE_PROMPT',
-        'RESUME_PROMPT', 'PROGRESS_PROMPT', 'PROGRESS_EXAMPLE', 'CORE_VERSION', 'ADOPTION_VERSION',
-        'CORE_STATUS', 'PACKAGE_STATUS',
-    }
-    required |= ({'QUICK_EXAMPLE', 'REFRESH_PROMPT', 'LOCAL_ONLY_PROMPT',
-                  'VERIFY_RESUME_PROMPT', 'TROUBLESHOOT_PROMPT'}
-                 if template_name == 'getting-started.html'
-                 else {'EXAMPLE_BEFORE', 'EXAMPLE_AFTER', 'DEMO_NOTES', 'DEMO_CONTEXT', 'DEMO_RESUME'})
-    present = set(re.findall(r'{{([A-Z_]+)}}', template))
-    if required - present:
-        raise ValueError(f'Missing template markers: {sorted(required - present)}')
-
-    def substitute(match):
-        key = match[1]
-        if key not in values:
-            raise ValueError(f'Unknown template marker: {key}')
-        return escape(values[key])
-
-    return re.sub(r'{{([A-Z_]+)}}', substitute, template)
+    return render_template(root, template_name, values)
 
 
 def build(root=ROOT, output=OUTPUT):
@@ -197,7 +199,7 @@ def build(root=ROOT, output=OUTPUT):
         'index.html': render(root),
         'getting-started/index.html': render(root, 'getting-started.html'),
         'compare/index.html': render_comparison(root),
-        'examples/index.html': render_page(root, 'examples.html', 'Examples page'),
+        'examples/index.html': render_examples(root),
         'examples/reading-queue/index.html': render_reading_queue(root),
         'examples/switching-codex-claude/index.html':
             render_page(root, 'switching-codex-claude.html', 'Codex to Claude Code page'),

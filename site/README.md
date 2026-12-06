@@ -63,8 +63,9 @@ python3 site/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory .local/site-dist
 ```
 
-Open `http://localhost:8000`. Both installation sections remain available without
-JavaScript; JavaScript adds agent selection and copy buttons. Clipboard failure
+Open `http://localhost:8000`. The homepage setup section points to the Guide.
+All Guide installation options are visible without JavaScript. JavaScript adds
+agent selection and copy buttons. Clipboard failure
 selects the text and gives manual-copy instructions. No external fonts, analytics,
 tracking, cookies or application backend are included in the repository build.
 Live delivery also has the owner-retained Cloudflare analytics injection described
@@ -86,6 +87,12 @@ same-byte favicon and the SVG-authored workflow illustration. Selected asset
 bytes are copied without transformation. The build
 replaces its disposable output directory to prevent stale files being published.
 It never copies the repository, context docs, journals, or evaluation exports.
+
+In source, the [Examples page](examples.html) renders the selected fictional
+CSV handoff and maintenance blocks. The [Guide](getting-started.html) owns the
+progress walkthrough and prompt. The [Experiments index](experiments.html)
+links earlier release checks to their original evidence. Old homepage
+fragments provide links to the new destinations.
 
 The [November 13 experiment page](experiment.html) presents the reviewed
 [canonical report](../docs/evaluation-2026-11-13-markdown-maintenance.md). Its full

@@ -151,20 +151,28 @@ class LandingBuildTests(unittest.TestCase):
                 for src in logos:
                     self.assertEqual((path.parent / src).resolve(), (output / 'logo.svg').resolve())
 
-    def test_commands_and_example_are_canonical(self):
+    def test_homepage_save_and_resume_prompts_are_canonical(self):
         rendered = unescape(landing.render(landing.ROOT))
         for path, heading, language in [
-            ('README.md', '### Install in Codex', 'text'),
-            ('README.md', '### Install in Claude Code', 'sh'),
-            ('README.md', '### Install in Grok Build (experimental)', 'sh'),
             ('README.md', '### 2. Save decisions, current work and next steps', 'text'),
             ('README.md', '### 3. Resume with the saved context', 'text'),
-            ('examples/maintenance.md', '## Before: existing context.md', 'markdown'),
-            ('examples/maintenance.md', '## After: same context.md', 'markdown'),
         ]:
             block = landing.fenced_section((landing.ROOT / path).read_text(), heading, language)
             self.assertIn(block, rendered)
         self.assertNotIn('{{', rendered)
+
+    def test_homepage_setup_preserves_fragments_and_links_to_guide(self):
+        rendered = landing.render(landing.ROOT)
+        page = parse(rendered)
+        self.assertIn('#get-started', [link['attrs']['href'] for link in page.links])
+        setup = parse(rendered.split('<div id="get-started"', 1)[1].split('</div>', 1)[0])
+        self.assertEqual([link['attrs']['href'] for link in setup.links], ['./getting-started/#install'])
+        self.assertLessEqual({'install-codex', 'install-claude', 'install-grok-build',
+                              'install-antigravity', 'install-cursor'}, setup.ids)
+        commands = {'codex-command', 'claude-command', 'grok-command', 'antigravity-command'}
+        self.assertTrue(commands.isdisjoint(page.code))
+        guide = parse(landing.render(landing.ROOT, 'getting-started.html'))
+        self.assertLessEqual(commands, set(guide.code))
 
     def test_inline_icons_are_decorative_local_and_licensed_on_all_routes(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -281,7 +289,7 @@ class LandingBuildTests(unittest.TestCase):
                 return content
 
             with self.subTest(heading=heading), patch.object(Path, 'read_text', changed_source):
-                rendered = landing.render(landing.ROOT)
+                rendered = landing.render_examples(landing.ROOT)
                 self.assertIn(block, unescape(rendered))
                 self.assertIn('&lt;demo-update&gt;&amp;', rendered)
                 self.assertNotIn('<demo-update>', rendered)
@@ -365,6 +373,7 @@ class LandingBuildTests(unittest.TestCase):
             ('### Install in Codex', 'text'),
             ('### Install in Claude Code', 'sh'),
             ('### Install in Grok Build (experimental)', 'sh'),
+            ('### Install in Antigravity (experimental)', 'sh'),
             ('### 2. Save decisions, current work and next steps', 'text'),
             ('### 3. Resume with the saved context', 'text'),
             ('## What you get', 'markdown'),
@@ -423,7 +432,7 @@ class LandingBuildTests(unittest.TestCase):
                     target = (output / name).parent / href / 'index.html'
                     self.assertTrue(target.is_file(), (name, href))
 
-    def test_release_history_is_collapsed_after_actions_and_toc_links_are_list_items(self):
+    def test_earlier_checks_move_to_experiments_and_toc_links_are_list_items(self):
         class Structure(HTMLParser):
             void = {'br', 'img', 'meta', 'link', 'input'}
 
@@ -449,21 +458,26 @@ class LandingBuildTests(unittest.TestCase):
                         del self.stack[index:]
                         break
 
+        experiments = landing.render_page(landing.ROOT, 'experiments.html', 'Experiments index')
+        fragments = {'release-details', 'simplification', 'clarity', 'concurrency',
+                     'metadata-filtering', 'progress-smoke'}
+        self.assertLessEqual(fragments, parse(experiments).ids)
+        smoke_paths = ['simplification/2026-10-26', 'clarity/smoke-0.2.4-2026-10-17',
+                       'concurrency/smoke-0.2.5-2026-10-17', 'content-filtering/smoke-0.2.6-2026-10-19',
+                       'progress/smoke-0.2.3-2026-10-17']
+        for smoke in smoke_paths:
+            self.assertEqual(experiments.count('evals/' + smoke + '/README.md'), 1)
+        self.assertIn('strict write scope fails', experiments)
         for name in ['index.html', 'getting-started.html']:
             with self.subTest(page=name):
                 rendered = landing.render(landing.ROOT, name)
                 page = Structure()
                 page.feed(rendered)
-                # Fragment destinations survive once, inside a default-collapsed disclosure.
-                for fragment in ['clarity', 'concurrency', 'metadata-filtering']:
+                for fragment in fragments - {'progress-smoke'}:
                     self.assertEqual(len(page.ids.get(fragment, [])), 1, fragment)
-                    details = [attrs for tag, attrs in page.ids[fragment][0] if tag == 'details']
-                    self.assertEqual(len(details), 1, fragment)
-                    self.assertNotIn('open', details[0])
-                for smoke in ['clarity/smoke-0.2.4-2026-10-17', 'concurrency/smoke-0.2.5-2026-10-17',
-                              'content-filtering/smoke-0.2.6-2026-10-19', 'progress/smoke-0.2.3-2026-10-17']:
-                    self.assertEqual(rendered.count('evals/' + smoke + '/README.md'), 1, smoke)
-                self.assertLess(rendered.index('id="save-prompt"'), rendered.index('id="release-details"'))
+                self.assertIn('experiments/#release-details"', rendered)
+                for smoke in smoke_paths:
+                    self.assertNotIn('evals/' + smoke + '/README.md', rendered)
                 main_path = re.sub(r'<details\b.*?</details>', '', rendered, flags=re.S)
                 for text in ['do not establish broad reliability, privacy guarantees or effort savings',
                              'no automatic redaction', 'file locking']:
@@ -582,13 +596,12 @@ class LandingBuildTests(unittest.TestCase):
         with patch.object(Path, 'read_text', forbid_private_sources):
             landing.render(landing.ROOT, 'getting-started.html')
 
-    def test_progress_prompt_uses_canonical_public_sources_on_both_pages(self):
+    def test_progress_prompt_uses_canonical_public_sources_in_the_guide(self):
         readme = (landing.ROOT / 'README.md').read_text()
         prompt = landing.fenced_section(readme, '### 4. Visualize progress in Markdown', 'text')
         original_read = Path.read_text
         public_inputs = {
-            'README.md', 'examples/maintenance.md', 'examples/progress.md', 'docs/getting-started.md',
-            'docs/outreach-v0.2.5.md',
+            'README.md', 'examples/progress.md', 'docs/getting-started.md',
             'skills/context-docs/VERSION', 'skills/adopt-context-docs/VERSION',
             'site/index.html', 'site/getting-started.html',
         }
@@ -599,30 +612,30 @@ class LandingBuildTests(unittest.TestCase):
             return original_read(path, *args, **kwargs)
 
         with patch.object(Path, 'read_text', public_sources_only):
-            for name in ['index.html', 'getting-started.html']:
-                rendered = landing.render(landing.ROOT, name)
-                self.assertIn(prompt, unescape(rendered))
-                self.assertIn('id="progress"', rendered)
+            home = landing.render(landing.ROOT)
+            guide = landing.render(landing.ROOT, 'getting-started.html')
+        self.assertNotIn(prompt, unescape(home))
+        self.assertIn('href="./getting-started/#progress"', home)
+        self.assertIn(prompt, unescape(guide))
+        self.assertIn('id="progress"', guide)
 
-    def test_both_pages_show_the_canonical_visual_with_clickable_source_map(self):
+    def test_guide_shows_the_canonical_visual_with_clickable_source_map(self):
         example = landing.fenced_section((landing.ROOT / 'examples/progress.md').read_text(),
                                          '## Example Markdown view', 'text')
-        for name in ['index.html', 'getting-started.html']:
-            rendered = landing.render(landing.ROOT, name)
-            self.assertIn(example, unescape(rendered))
-            # Source links must be usable outside the preformatted diagram.
-            outside_diagrams = re.sub(r'<pre\b[^>]*>.*?</pre>', '', rendered, flags=re.S)
-            for anchor in ['source-goal-and-decisions', 'source-checks-and-open-work']:
-                self.assertIn('href="https://github.com/jaredchu/context-docs/blob/main/examples/progress.md#'
-                              + anchor + '"', outside_diagrams)
+        rendered = landing.render(landing.ROOT, 'getting-started.html')
+        self.assertIn(example, unescape(rendered))
+        outside_diagrams = re.sub(r'<pre\b[^>]*>.*?</pre>', '', rendered, flags=re.S)
+        for anchor in ['source-goal-and-decisions', 'source-checks-and-open-work']:
+            self.assertIn('href="https://github.com/jaredchu/context-docs/blob/main/examples/progress.md#'
+                          + anchor + '"', outside_diagrams)
 
     def test_missing_required_examples_preserve_previous_public_artifact(self):
         original_read = Path.read_text
-        cases = [(name, marker) for name in ['index.html', 'getting-started.html']
-                 for marker in ['PROGRESS_PROMPT', 'PROGRESS_EXAMPLE']]
-        cases += [('index.html', marker) for marker in ['DEMO_NOTES', 'DEMO_CONTEXT', 'DEMO_RESUME']]
-        cases += [('getting-started.html', marker) for marker in
-                  ['REFRESH_PROMPT', 'VERIFY_RESUME_PROMPT', 'TROUBLESHOOT_PROMPT']]
+        cases = [('getting-started.html', marker) for marker in
+                 ['PROGRESS_PROMPT', 'PROGRESS_EXAMPLE', 'REFRESH_PROMPT',
+                  'VERIFY_RESUME_PROMPT', 'TROUBLESHOOT_PROMPT']]
+        cases += [('examples.html', marker) for marker in
+                  ['DEMO_NOTES', 'DEMO_CONTEXT', 'DEMO_RESUME', 'EXAMPLE_BEFORE', 'EXAMPLE_AFTER']]
         for name, marker in cases:
             with self.subTest(template=name, marker=marker), tempfile.TemporaryDirectory() as temporary:
                 output = Path(temporary) / 'public'
@@ -745,19 +758,17 @@ class LandingBuildTests(unittest.TestCase):
                 return content.replace(block, block + '\necho <grok-update>&', 1)
             return content
 
-        for name in ['index.html', 'getting-started.html']:
-            with self.subTest(template=name):
-                page = parse(landing.render(landing.ROOT, name))
-                self.assertEqual(page.code['grok-command'], block)
-                self.assertIn('grok-command', {b['data-copy'] for b in page.buttons})
-                # The switch hides only the panels it controls; Grok Build must stay visible.
-                self.assertIn('install-grok-build', page.ids)
-                self.assertIn('install-cursor', page.ids)
-                self.assertNotIn('aria-controls="install-grok-build"', landing.render(landing.ROOT, name))
-                with patch.object(Path, 'read_text', changed_readme):
-                    rendered = landing.render(landing.ROOT, name)
-                self.assertIn('echo &lt;grok-update&gt;&amp;', rendered)
-                self.assertNotIn('<grok-update>', rendered)
+        rendered = landing.render(landing.ROOT, 'getting-started.html')
+        page = parse(rendered)
+        self.assertEqual(page.code['grok-command'], block)
+        self.assertIn('grok-command', {b['data-copy'] for b in page.buttons})
+        self.assertIn('install-grok-build', page.ids)
+        self.assertIn('install-cursor', page.ids)
+        self.assertNotIn('aria-controls="install-grok-build"', rendered)
+        with patch.object(Path, 'read_text', changed_readme):
+            rendered = landing.render(landing.ROOT, 'getting-started.html')
+        self.assertIn('echo &lt;grok-update&gt;&amp;', rendered)
+        self.assertNotIn('<grok-update>', rendered)
 
         def missing_grok(path, *args, **kwargs):
             content = original_read(path, *args, **kwargs)
@@ -765,7 +776,7 @@ class LandingBuildTests(unittest.TestCase):
 
         with patch.object(Path, 'read_text', missing_grok):
             with self.assertRaisesRegex(ValueError, 'Missing canonical section'):
-                landing.render(landing.ROOT)
+                landing.render(landing.ROOT, 'getting-started.html')
 
     def test_grok_install_stops_on_failure_and_preserves_existing_destinations(self):
         readme_block = landing.fenced_section(
@@ -855,20 +866,18 @@ class LandingBuildTests(unittest.TestCase):
                 return content.replace(block, block + '\necho <antigravity-update>&', 1)
             return content
 
-        for name in ['index.html', 'getting-started.html']:
-            with self.subTest(template=name):
-                page = parse(landing.render(landing.ROOT, name))
-                self.assertEqual(page.code['antigravity-command'], block)
-                self.assertIn('antigravity-command', {b['data-copy'] for b in page.buttons})
-                # The switch hides only the panels it controls; Antigravity must stay visible.
-                self.assertIn('install-antigravity', page.ids)
-                self.assertIn('Experimental Antigravity support, validated through CLI', landing.render(landing.ROOT, name))
-                self.assertIn('App and IDE not separately tested', landing.render(landing.ROOT, name))
-                self.assertNotIn('aria-controls="install-antigravity"', landing.render(landing.ROOT, name))
-                with patch.object(Path, 'read_text', changed_readme):
-                    rendered = landing.render(landing.ROOT, name)
-                self.assertIn('echo &lt;antigravity-update&gt;&amp;', rendered)
-                self.assertNotIn('<antigravity-update>', rendered)
+        rendered = landing.render(landing.ROOT, 'getting-started.html')
+        page = parse(rendered)
+        self.assertEqual(page.code['antigravity-command'], block)
+        self.assertIn('antigravity-command', {b['data-copy'] for b in page.buttons})
+        self.assertIn('install-antigravity', page.ids)
+        self.assertIn('Experimental Antigravity support, validated through CLI', rendered)
+        self.assertIn('App and IDE not separately tested', rendered)
+        self.assertNotIn('aria-controls="install-antigravity"', rendered)
+        with patch.object(Path, 'read_text', changed_readme):
+            rendered = landing.render(landing.ROOT, 'getting-started.html')
+        self.assertIn('echo &lt;antigravity-update&gt;&amp;', rendered)
+        self.assertNotIn('<antigravity-update>', rendered)
 
         def missing_antigravity(path, *args, **kwargs):
             content = original_read(path, *args, **kwargs)
@@ -876,7 +885,7 @@ class LandingBuildTests(unittest.TestCase):
 
         with patch.object(Path, 'read_text', missing_antigravity):
             with self.assertRaisesRegex(ValueError, 'Missing canonical section'):
-                landing.render(landing.ROOT)
+                landing.render(landing.ROOT, 'getting-started.html')
 
     def test_claude_install_stops_on_failure_and_preserves_existing_destinations(self):
         self.check_first_install('### Install in Claude Code', '## Install in Claude Code',
@@ -1270,6 +1279,19 @@ class LandingBuildTests(unittest.TestCase):
         self.assertIn('../switching-codex-claude/', hrefs)
         self.assertIn('../switching-claude-codex/', hrefs)
 
+        example = 'https://github.com/jaredchu/context-docs-example-reading-queue'
+        export_docs = ('/docs/decisions.md', '/docs/export-requirement.md')
+        for step, revision in [('read', 'tutorial-start'), ('compare', 'main')]:
+            with self.subTest(step=step):
+                section = rendered.split(f'<section id="{step}"', 1)[1].split('</section>', 1)[0]
+                section_hrefs = [link['attrs']['href'] for link in parse(section).links]
+                docs = {href for href in section_hrefs if href.startswith(example + '/blob/')
+                        and urllib.parse.urlsplit(href).path.endswith(export_docs)}
+                self.assertEqual(docs, {
+                    f'{example}/blob/{revision}/docs/decisions.md#export-exercise',
+                    f'{example}/blob/{revision}/docs/export-requirement.md',
+                })
+
     def test_switching_walkthroughs_have_direction_specific_prompts_and_copy_controls(self):
         skills = {'codex': '$adopt-context-docs', 'claude': '/adopt-context-docs'}
         names = {'codex': 'Codex', 'claude': 'Claude Code'}
@@ -1331,7 +1353,7 @@ class LandingBuildTests(unittest.TestCase):
         self.assertEqual(continues[0], continues[1])
 
     def test_examples_hub_offers_three_cards_and_home_links_switching_through_it(self):
-        hub = landing.render_page(landing.ROOT, 'examples.html', 'Examples page')
+        hub = landing.render_examples(landing.ROOT)
         page = parse(hub)
         self.assertEqual(hub.count('<li class="example-card'), 3)
         hrefs = [link['attrs']['href'] for link in page.links]
@@ -1339,9 +1361,18 @@ class LandingBuildTests(unittest.TestCase):
             self.assertIn(target, hrefs)
         self.assertIn('switching', page.ids)
         home = landing.render(landing.ROOT)
-        resume = home[home.index('id="resume-prompt"'):home.index('id="release-details"')]
+        resume = home[home.index('id="resume-prompt"'):home.index('id="progress"')]
         self.assertIn('href="./examples/#switching"', resume)
         self.assertIn('Keep project context<br> <span>in Markdown.</span>', home)
+        for fragment in ['demo', 'demo-source-notes', 'example']:
+            self.assertIn(fragment, parse(home).ids)
+            self.assertIn(f'href="./examples/#{fragment}"', home)
+            self.assertIn(fragment, page.ids)
+        maintenance = (landing.ROOT / 'examples/maintenance.md').read_text()
+        for heading in ['## Before: existing context.md', '## After: same context.md']:
+            source = landing.fenced_section(maintenance, heading, 'markdown')
+            self.assertIn(source, unescape(hub))
+            self.assertNotIn(source, unescape(home))
 
     def test_experiments_index_lists_both_reports_newest_first_with_qualified_summaries(self):
         repo = 'https://github.com/jaredchu/context-docs/blob/main/'
@@ -1452,7 +1483,8 @@ class LandingBuildTests(unittest.TestCase):
                     return text
 
                 with patch.object(Path, 'read_text', invalid_page):
-                    with self.assertRaisesRegex(ValueError, 'only the SITE_URL marker'):
+                    expected = 'Unknown template marker' if template == 'examples.html' else 'only the SITE_URL marker'
+                    with self.assertRaisesRegex(ValueError, expected):
                         landing.build(output=output)
                 self.assertEqual(previous.read_text(), 'Keep previous build until all pages render.')
         with self.assertRaisesRegex(ValueError, 'unknown or malformed marker'):
