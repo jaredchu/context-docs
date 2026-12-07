@@ -2,10 +2,10 @@
 
 Context Docs helps people preserve decisions, current work and next steps across
 AI sessions using their project's Markdown. The
-[v0.2.10 GitHub prerelease](releases/v0.2.10.md) bundles core **0.2.10**
-and adoption **0.1.17**. This checkout prepares the next bundle, core 0.2.11
-and adoption 0.1.18, with the new install pins and
-[verification results](releases/v0.2.11.md). The earlier
+[v0.2.11 GitHub prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.11)
+bundles core **0.2.11** and experimental adoption **0.1.18**. The
+[installation guide](getting-started.md) selects this bundle. See the
+[bundle notes and verification results](releases/v0.2.11.md). The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
 
@@ -115,7 +115,7 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 
 ### Instruction consolidation
 
-The unreleased source uses core **0.2.11** and adoption **0.1.18**. Core owns the
+The v0.2.11 bundle uses core **0.2.11** and adoption **0.1.18**. Core owns the
 preservation, storage and coordination rules. The packaged standard holds the
 [shared-file handoff](../skills/context-docs/references/standard.md#shared-file-handoff)
 procedure, and adoption distinguishes a documented loading route from evidence
@@ -160,7 +160,15 @@ next action without changing project files, HEAD or the index.
 The observed routes used explicit requests in Codex CLI 0.173.0-alpha.4.1
 and direct project-file reads in Claude Code 2.1.337. This covers
 project-scoped core maintenance and same-client resumption. Adoption
-remains experimental. Publication is pending.
+remains experimental.
+
+### v0.2.11 publication
+
+The GitHub prerelease and live site shipped from `f48529d` on 2026-12-06.
+The downloadable bundle and GitHub source archives contained the 14 tested
+package files. The live Guide served the updated install commands.
+[GitHub prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.11) ·
+[Deployment workflow](https://github.com/jaredchu/context-docs/actions/runs/47612565979)
 
 ## Next actions
 
