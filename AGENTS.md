@@ -26,6 +26,16 @@
   do not turn an unchanged check into another documentation or publication task.
 - Publication requires authorization from the task; these instructions grant none.
 
+## Design and development philosophy
+
+Give AI agents real engineering work with clear acceptance checks. Build workflows that adapt as models improve, and test them with the models you use today.
+
+Keep workflows as simple as their acceptance checks allow. Test behavior
+changes with a representative task on the affected models and clients in current
+use. For each workaround, record the affected setup, the observed failure, and
+a removal check. Recheck as models and clients improve, and retire the
+workaround when the affected setups pass without it.
+
 ## Agent working rules
 
 - Keep one writer per change and hand off ownership explicitly. Reviewers return
