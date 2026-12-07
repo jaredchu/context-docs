@@ -162,6 +162,9 @@ and direct project-file reads in Claude Code 2.1.337. This covers
 project-scoped core maintenance and same-client resumption. Adoption
 remains experimental.
 
+The [website release check](https://context-docs.com/experiments/#v0211-packaged-checks)
+summarizes the packaged workflow alongside the earlier release checks.
+
 ### v0.2.11 publication
 
 The GitHub prerelease and live site shipped from `f48529d` on 2026-12-06.

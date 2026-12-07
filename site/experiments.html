@@ -7,7 +7,7 @@
   <meta name="description" content="Recent exploratory, agent-only Context Docs experiments, newest first, with short qualified summaries and links to the full reports and public evidence.">
   <meta name="theme-color" content="#fafbfc">
   <meta property="og:title" content="Context Docs experiments: recent agent-only studies">
-  <meta property="og:description" content="Two exploratory Markdown studies and an experimental Cursor and Antigravity CLI handoff field note, with links to the reports and their limits.">
+  <meta property="og:description" content="Two exploratory Markdown studies, a Cursor and Antigravity CLI handoff field note, and packaged release checks, with links to the reports and their limits.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{SITE_URL}}experiments/">
   <meta property="og:image" content="{{SITE_URL}}context-docs-overview.png">
@@ -29,7 +29,7 @@
     <p class="eyebrow">EXPERIMENTS</p>
     <h1>Recent experiments.<br><span>Read them with their limits.</span></h1>
     <p class="guide-lead">Small, exploratory studies run by the maintainer, with AI agents as writers, readers and graders. Each full report keeps every score, exclusion, dispute and qualification. The summaries below are a starting point, not a substitute.</p>
-    <p class="guide-meta">Two comparative studies · One CLI field note</p>
+    <p class="guide-meta">Two comparative studies · One CLI field note · Release checks</p>
   </header>
   <section id="cli-handoffs" class="guide-section" aria-labelledby="cli-handoffs-title">
     <p class="eyebrow">EXPERIMENTAL FIELD NOTE · <time datetime="2026-11-30">November 30, 2026</time></p>
@@ -84,8 +84,11 @@
     <p>Earlier studies, with their own methods and limits, are listed in the <a href="https://github.com/jaredchu/context-docs/blob/main/docs/evaluation-results.md">evidence overview</a>.</p>
   </section>
   <section id="release-details" class="guide-section" aria-labelledby="release-checks-title">
-    <h2 id="release-checks-title">Earlier release checks</h2>
+    <h2 id="release-checks-title">Release checks</h2>
     <p>These guided checks describe specific releases and fixtures. See the <a href="https://github.com/jaredchu/context-docs/blob/main/docs/releases/README.md">release history</a> for release details.</p>
+    <h3 id="v0211-packaged-checks">v0.2.11 adoption, maintenance and resumption</h3>
+    <p>On December 6, 2026, project-local installs in Codex CLI and Claude Code matched all 14 packaged files for core 0.2.11 and adoption 0.1.18. Each client used three fresh sessions on an equivalent synthetic project. Adoption changed only the client instruction file. Maintenance changed only shared Markdown. The read-only session recovered the decision, verification receipt, open blocker and next action without changing the project files, HEAD or index.</p>
+    <p>Codex CLI used explicit requests, and Claude Code read the project files directly. The check covers resumption within each client. Automatic loading and cross-client handoffs were outside its scope. Adoption remains experimental. <a href="https://github.com/jaredchu/context-docs/blob/52dfab2bd0e9f40424c292b9c620efce15f8ffef/docs/project-context.md#packaged-v0211-verification">Packaged verification and tested versions</a>.</p>
     <h3 id="simplification">v0.2.7 instruction simplification</h3>
     <p>The v0.2.7 release shortens repeated instructions while retaining the existing scope and safeguards. Guided checks in Codex and Claude cover refresh, repeat and re-adoption on one reused fixture. Codex's automatic-loading claim remains unverified; Claude instruction events support loading in those sessions only. General reliability and any reduction in user effort remain unestablished. Read the <a href="https://github.com/jaredchu/context-docs/blob/main/evals/simplification/2026-10-26/README.md">qualified simplification results</a>.</p>
     <h3 id="clarity">v0.2.4 clarity</h3>
