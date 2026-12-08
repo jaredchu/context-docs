@@ -554,7 +554,7 @@ class LandingBuildTests(unittest.TestCase):
         self.assertEqual(len(page.prompts), 9)
         for name, prompt in page.prompts.items():
             if name == 'prompt-adopt':
-                self.assertIn('adopt-context-docs', prompt)
+                self.assertIn('context-docs/SKILL.md and adopt Context Docs', prompt)
             else:
                 self.assertNotIn('context-docs', prompt.lower())
         self.assertNotIn('context', page.prompts['prompt-resume'].lower())
@@ -712,7 +712,7 @@ class LandingBuildTests(unittest.TestCase):
                     package = 'Released' if released else 'Unreleased'
                     self.assertIn(f'{core} · {package}', landing.render(landing.ROOT, page))
 
-    def test_previous_install_examples_and_source_prerelease_are_distinguished(self):
+    def test_current_and_experimental_install_routes_are_distinguished(self):
         original_read = Path.read_text
         retired = landing.ROOT / 'skills/adopt-context-docs'
 
@@ -725,14 +725,25 @@ class LandingBuildTests(unittest.TestCase):
         with patch.object(Path, 'read_text', no_retired_package):
             pages = [landing.render(landing.ROOT, name) for name in ('index.html', 'getting-started.html')]
         for page in pages:
-            self.assertIn('Install: published v0.2.11', page)
+            self.assertIn('Install: published v0.2.12', page)
             self.assertIn(f'Source: Core {source}', page)
         self.assertIn('v0.2.12 GitHub prerelease', pages[1])
         readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')
-        for heading, language in [('### Install in Codex', 'text'), ('### Install in Claude Code', 'sh'),
-                                  ('### Install in Grok Build (experimental)', 'sh'),
-                                  ('### Install in Antigravity (experimental)', 'sh')]:
-            self.assertIn('v0.2.11', landing.fenced_section(readme, heading, language), heading)
+        guide = (landing.ROOT / 'docs/getting-started.md').read_text(encoding='utf-8')
+        rendered = parse(pages[1])
+        for client, heading, language, release in [
+            ('codex', 'Install in Codex', 'text', 'v0.2.12'),
+            ('claude', 'Install in Claude Code', 'sh', 'v0.2.12'),
+            ('grok', 'Install in Grok Build (experimental)', 'sh', 'v0.2.11'),
+            ('antigravity', 'Install in Antigravity (experimental)', 'sh', 'v0.2.11'),
+        ]:
+            block = landing.fenced_section(readme, '### ' + heading, language)
+            self.assertIn(release, block, heading)
+            self.assertEqual(block, rendered.code[client + '-command'])
+        self.assertEqual(rendered.code['codex-command'],
+                         landing.fenced_section(guide, '## Install in Codex', 'text'))
+        self.assertIn('Adopt $context-docs', pages[1])
+        self.assertIn('context-docs/SKILL.md and adopt Context Docs', pages[1])
 
     def test_missing_package_status_does_not_claim_a_release(self):
         original_read = Path.read_text
@@ -904,14 +915,15 @@ class LandingBuildTests(unittest.TestCase):
 
     def test_claude_install_stops_on_failure_and_preserves_existing_destinations(self):
         self.check_first_install('### Install in Claude Code', '## Install in Claude Code',
-                                 '.claude/skills', 'context-docs')
+                                 '.claude/skills', 'context-docs', 'v0.2.12', {'context-docs': '0.2.12'})
 
     def test_antigravity_install_stops_on_failure_and_preserves_existing_destinations(self):
         self.check_first_install('### Install in Antigravity (experimental)',
                                  '## Antigravity (experimental)', '.agents/skills',
-                                 'context-docs-skills')
+                                 'context-docs-skills', 'v0.2.11',
+                                 {'context-docs': '0.2.11', 'adopt-context-docs': '0.1.18'})
 
-    def check_first_install(self, readme_heading, guide_heading, skills_dir, old_checkout):
+    def check_first_install(self, readme_heading, guide_heading, skills_dir, old_checkout, release, packages):
         readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')
         guide = (landing.ROOT / 'docs/getting-started.md').read_text(encoding='utf-8')
         block = landing.fenced_section(readme, readme_heading, 'sh')
@@ -926,13 +938,13 @@ class LandingBuildTests(unittest.TestCase):
             '  fail) exit 128 ;;\n'
             '  interrupt-clone) kill -TERM 0 ;;\n'
             'esac\n'
-            'for sample in context-docs:0.2.11 adopt-context-docs:0.1.18; do\n'
+            'for sample in $FAKE_PACKAGES; do\n'
             '  package="$target/skills/${sample%%:*}"\n'
             '  mkdir -p "$package/references"\n'
+            '  if [ "$FAKE_GIT_MODE" = incomplete ]; then exit 0; fi\n'
             '  printf "%s\\n" "${sample#*:}" > "$package/VERSION"\n'
             '  printf "reference\\n" > "$package/references/guide.md"\n'
             '  printf "hidden file\\n" > "$package/.fixture"\n'
-            '  if [ "$FAKE_GIT_MODE" = incomplete ]; then exit 0; fi\n'
             'done\n'
             'if [ "$FAKE_GIT_MODE" = occupied ]; then\n'
             '  existing="$FAKE_SKILLS_DIR/$FAKE_OCCUPIED_SKILL"\n'
@@ -946,7 +958,7 @@ class LandingBuildTests(unittest.TestCase):
             'printf "partial copy\\n" > "$target/partial"\n'
             'kill -TERM 0\n'
         )
-        skills = ('context-docs', 'adopt-context-docs')
+        occupied_names = ('context-docs', 'adopt-context-docs')
 
         def run(mode, prepare, occupied_skill=''):
             tmp = Path(tempfile.mkdtemp())
@@ -973,7 +985,8 @@ class LandingBuildTests(unittest.TestCase):
             git_log = tmp / 'git.log'
             env = dict(os.environ, PATH=f'{bindir}{os.pathsep}{os.environ.get("PATH", "")}',
                        TMPDIR=str(scratch), FAKE_GIT_MODE=mode, FAKE_GIT_LOG=str(git_log),
-                       FAKE_SKILLS_DIR=str(dest), FAKE_OCCUPIED_SKILL=occupied_skill)
+                       FAKE_SKILLS_DIR=str(dest), FAKE_OCCUPIED_SKILL=occupied_skill,
+                       FAKE_PACKAGES=' '.join(f'{skill}:{version}' for skill, version in packages.items()))
             # The interruption fixtures signal only the installer's isolated process group.
             result = subprocess.run(['sh', '-c', command], cwd=work, env=env,
                                     capture_output=True, text=True, timeout=30,
@@ -982,7 +995,7 @@ class LandingBuildTests(unittest.TestCase):
             return result, work, dest, git_log
 
         def stale_checkout(work, _dest):
-            for skill in skills:
+            for skill in packages:
                 stale = work / old_checkout / 'skills' / skill
                 stale.mkdir(parents=True)
                 (stale / 'VERSION').write_text('0.0.1-modified\n')
@@ -993,22 +1006,23 @@ class LandingBuildTests(unittest.TestCase):
             self.assertTrue(git_log.exists())
             self.assertFalse(dest.exists())
             self.assertEqual('', result.stdout)
-            for skill in skills:
+            for skill in packages:
                 self.assertEqual('0.0.1-modified\n',
                                  (work / old_checkout / 'skills' / skill / 'VERSION').read_text())
 
         with self.subTest('successful first installation uses a temporary source'):
             result, work, dest, git_log = run('ok', lambda work, dest: None)
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn('--branch v0.2.11', git_log.read_text())
+            self.assertIn(f'--branch {release}', git_log.read_text())
             self.assertEqual([Path(skills_dir).parts[0]], [entry.name for entry in work.iterdir()])
-            self.assertEqual('0.2.11\n0.1.18\n', result.stdout)
-            for skill, version in zip(skills, ('0.2.11', '0.1.18')):
+            self.assertEqual(''.join(version + '\n' for version in packages.values()), result.stdout)
+            self.assertEqual(set(packages), {entry.name for entry in dest.iterdir()})
+            for skill, version in packages.items():
                 self.assertEqual(version + '\n', (dest / skill / 'VERSION').read_text())
                 self.assertEqual('reference\n', (dest / skill / 'references/guide.md').read_text())
                 self.assertEqual('hidden file\n', (dest / skill / '.fixture').read_text())
 
-        for skill in skills:
+        for skill in occupied_names:
             def customized(_work, dest):
                 (dest / skill).mkdir(parents=True)
                 (dest / skill / 'SKILL.md').write_text('local customization\n')
@@ -1033,6 +1047,7 @@ class LandingBuildTests(unittest.TestCase):
                 self.assertEqual([skill], [entry.name for entry in dest.iterdir()])
                 self.assertEqual(Path('missing-skill'), (dest / skill).readlink())
 
+        for skill in packages:
             with self.subTest(skill=skill, destination='appears during clone'):
                 result, _, dest, _ = run('occupied', lambda work, dest: None, occupied_skill=skill)
                 self.assertNotEqual(result.returncode, 0)
@@ -1043,7 +1058,7 @@ class LandingBuildTests(unittest.TestCase):
             with self.subTest(failure=mode):
                 result, _, dest, _ = run(mode, lambda work, dest: None)
                 self.assertNotEqual(result.returncode, 0)
-                for skill in skills:
+                for skill in packages:
                     self.assertFalse((dest / skill).exists())
 
     def test_missing_block_does_not_steal_next_sections_command(self):
@@ -1308,15 +1323,19 @@ class LandingBuildTests(unittest.TestCase):
                 })
 
     def test_switching_walkthroughs_have_direction_specific_prompts_and_copy_controls(self):
-        skills = {'codex': '$adopt-context-docs', 'claude': '/adopt-context-docs'}
+        skills = {'codex': 'Adopt $context-docs.',
+                  'claude': 'Read the installed context-docs/SKILL.md and adopt Context Docs in this project.'}
         names = {'codex': 'Codex', 'claude': 'Claude Code'}
         evidence = 'https://github.com/jaredchu/context-docs/blob/main/docs/switching-agents-examples.md'
+        self.assertIn('Install Context Docs v0.2.12 in each client',
+                      landing.render_examples(landing.ROOT))
         starts, continues = [], []
         for outgoing, incoming in [('codex', 'claude'), ('claude', 'codex')]:
             direction = outgoing + '-' + incoming
             template = 'switching-' + direction + '.html'
             with self.subTest(direction=direction):
                 html = landing.render_page(landing.ROOT, template, template)
+                self.assertIn('Install Context Docs v0.2.12 in each client', html)
                 page = parse(html)
                 expected = {'setup-' + direction, f'prompt-{outgoing}-adopt', f'prompt-{incoming}-adopt',
                             f'prompt-{outgoing}-start', f'prompt-{incoming}-continue'}

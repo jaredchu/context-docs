@@ -2,15 +2,10 @@
 
 [Back to Context Docs](../README.md) · [Evaluation evidence](evaluation-results.md) · [Release history](releases/README.md)
 
-Install the skills once, adopt Context Docs in a project, and let its maintenance
-rule keep context current after meaningful work. No background service is installed.
-The installation examples below cover the earlier bundle **v0.2.11**:
-core **0.2.11** and its separate adoption skill **0.1.18**. The
-[release notes](releases/v0.2.11.md) retain the bundle scope and evidence limits.
-
-The **v0.2.12** prerelease includes explicit adoption in core.
-Use the [single-skill installation](releases/v0.2.12.md#install-v0212) for
-the tested project-local Codex CLI and Claude Code routes.
+Install Context Docs v0.2.12 once, adopt it in a project, and let the project
+rule keep context current after meaningful work. Codex and Claude Code use
+one skill. The experimental Grok Build and Antigravity routes below use the
+[v0.2.11 bundle](releases/v0.2.11.md).
 
 Already have a Context Docs project rule? See the [technical beta
 workflow](technical-beta.md) for the verified project-scoped install and
@@ -21,44 +16,34 @@ explicit invocation on macOS arm64.
 Ask the built-in installer:
 
 ```text
-Use $skill-installer to install both skills from jaredchu/context-docs
-at the published tag v0.2.11:
-- skills/context-docs
-- skills/adopt-context-docs
-Install them together in ~/.agents/skills/.
-Preserve existing installations and local customizations; report version
-mismatches before upgrading. Report the installed VERSION values:
-context-docs 0.2.11 and adopt-context-docs 0.1.18.
+Use $skill-installer to install skills/context-docs from
+jaredchu/context-docs at the published tag v0.2.12 into ~/.agents/skills/.
+Check for existing context-docs or adopt-context-docs installations and
+follow the upgrade guidance before replacing either. Preserve local
+customizations and report the installed VERSION, which should be 0.2.12.
 ```
 
-In v0.2.11, the adoption skill requires `context-docs` as a sibling folder. It is
-a small setup wrapper, not a standalone replacement for the core skill. The core
-skill can be installed and used by itself.
-
-For a manual installation, clone the published bundle with
-`git clone --branch v0.2.11 https://github.com/jaredchu/context-docs.git`, then copy
-both complete folders from that checkout's `skills/` into `~/.agents/skills/`.
-Read both copied `VERSION` files: core should be `0.2.11` and adoption `0.1.18`.
-For a repository-scoped installation, copy both into
-`.agents/skills/` at the project root instead. Use one scope to avoid duplicate
-skill entries. Check existing folders and review changes before upgrading; retain
-references, assets, metadata and licenses. Codex normally detects changes
-automatically; restart if they do not appear.
+For a manual installation, clone the published source with
+`git clone --branch v0.2.12 https://github.com/jaredchu/context-docs.git`.
+Copy the complete `skills/context-docs` folder into `~/.agents/skills/`, or
+into `.agents/skills/` at the project root for a project-only installation.
+Check that the installed `VERSION` reads `0.2.12`. Use one scope to avoid
+duplicate entries. For existing installations, see [Upgrading](#upgrading).
+Restart Codex if the skill does not appear.
 See the [official skill documentation](https://learn.chatgpt.com/docs/build-skills).
 
 ## Install in Claude Code
 
-Copy both folders into a skills directory Claude Code reads: `~/.claude/skills/`
-for every project, or `.claude/skills/` inside one repository. Use one scope.
-If either skill is already installed, [review the upgrade guidance](#upgrading)
-before copying files. For a first installation:
+Copy the complete `context-docs` skill folder into `~/.claude/skills/` for
+every project or `.claude/skills/` inside one project. Use one scope. If you
+have either Context Docs skill installed, [review the upgrade guidance](#upgrading).
+For a first installation:
 
 ```sh
 (
   skills_dir="$HOME/.claude/skills"
   core="$skills_dir/context-docs"
-  adoption="$skills_dir/adopt-context-docs"
-  for target in "$core" "$adoption"; do
+  for target in "$core" "$skills_dir/adopt-context-docs"; do
     if [ -e "$target" ] || [ -L "$target" ]; then
       printf 'Skill already exists: %s\n' "$target" >&2
       exit 1
@@ -67,37 +52,29 @@ before copying files. For a first installation:
 
   source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
   new_core=
-  new_adoption=
   cleanup() {
     rm -rf -- "$source_dir"
-    [ -z "$new_adoption" ] || rm -rf -- "$new_adoption"
     [ -z "$new_core" ] || rm -rf -- "$new_core"
   }
   trap cleanup EXIT
   trap 'exit 1' HUP INT TERM
 
-  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  git clone --depth 1 --branch v0.2.12 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
   mkdir -p "$skills_dir" || exit 1
   mkdir "$core" || exit 1
   new_core=$core
-  mkdir "$adoption" || exit 1
-  new_adoption=$adoption
 
   cp -R "$source_dir/skills/context-docs/." "$core/" &&
-  cp -R "$source_dir/skills/adopt-context-docs/." "$adoption/" &&
-  cat "$core/VERSION" "$adoption/VERSION" || exit 1
-  new_core= new_adoption=
+  cat "$core/VERSION" || exit 1
+  new_core=
 )
 ```
 
-The command stops if either skill already exists and removes its temporary
-checkout. For a first project-only installation, change the `skills_dir`
-assignment in the block to `skills_dir=.claude/skills` and run it from the
-project root. Expect `0.2.11` followed by `0.1.18`.
-Keep both folders side by side: the adoption skill reads its sibling core skill.
-Invoke a skill as `/context-docs` or `/adopt-context-docs`, or describe the task
-and let Claude select it. The packaged `agents/openai.yaml` is Codex metadata and
-is ignored here.
+The command checks both folder names to avoid mixing versions and removes
+its temporary checkout. For a project-only installation, change the
+`skills_dir` assignment to `skills_dir=.claude/skills` and run it from the
+project root. Expect `0.2.12`. The packaged `agents/openai.yaml` is Codex
+metadata. See [Use it](#use-it) for explicit adoption.
 
 Direct `AGENTS.md` loading requires Claude Code v2.1.277 or later with its built-in
 `agents-md` plugin enabled. By default, it loads `AGENTS.md` only when no
@@ -122,30 +99,23 @@ CLI observations and limits.
 
 ### Development-source installs
 
-For development work, deliberately select a reviewed source branch or commit and
-read its `VERSION` files before copying packages. Copying from a working checkout selects its contents rather than the published
-bundle and may include unreleased edits. Preserve existing customizations and use one installation
-scope. The everyday instructions above remain pinned to v0.2.11.
-
-Core v0.2.12 contains one package, `skills/context-docs`
-(`VERSION` `0.2.12`). Copy that complete folder; there is no
-`skills/adopt-context-docs` folder to copy. To adopt a project with it, ask
-`Adopt $context-docs` in Codex. In Claude Code, ask it to read the installed
-`context-docs/SKILL.md`, for example `.claude/skills/context-docs/SKILL.md`,
-and adopt Context Docs in this project. If you already have the v0.2.11
-adoption skill installed, see [Upgrading](#upgrading) before mixing versions.
+For development work, deliberately select a reviewed source branch or commit.
+Check `skills/context-docs/VERSION` and review changes since the published tag
+before copying the complete package. Preserve local customizations and use one
+installation scope.
 
 ## Grok Build (experimental)
 
 Install and sign in to [Grok Build](https://x.ai/build), then open a terminal
-at the root of the project you want to maintain. Grok Build uses the same
-published Context Docs bundle as the other clients.
+at the root of the project you want to maintain. This experimental route
+uses the v0.2.11 bundle with core 0.2.11 and adoption 0.1.18.
 
 **Reuse an existing installation.** Run `grok inspect` from an already
 trusted project. For a new folder you trust, `grok --trust inspect` saves
 folder trust and lists what Grok discovers. Look for both
-`context-docs` and `adopt-context-docs` and confirm they come from the same
-installation. Grok supports
+`context-docs` and `adopt-context-docs`. Before reusing them, check that the
+`VERSION` files for the discovered pair read `0.2.11` and `0.1.18`.
+Grok supports
 [project and user skill directories](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md#skill-locations),
 including `.grok/skills/`, `~/.grok/skills/`, and compatible shared locations.
 
@@ -303,29 +273,6 @@ case was observed to require review and was soft-denied.
 
 ## Use it
 
-With both skills of the published v0.2.11 bundle installed, adopt a new or
-existing project with:
-
-| Codex | Claude Code | Grok Build (experimental) | Antigravity (experimental) |
-| --- | --- | --- | --- |
-| `$adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` |
-
-This applies the core method and adds or merges a maintenance rule in the
-instruction file the project's agent actually loads, such as `AGENTS.md` or
-`CLAUDE.md`. After checking the setup, v0.2.11 records a small marker beside
-that rule:
-
-```text
-Method: context-docs
-Adopted: YYYY-MM-DD
-Entry point: path/to/context.md
-```
-
-The path reflects the project's actual entry point. Repeat runs preserve the
-original adoption date and reuse equivalent guidance. The marker records
-workflow adoption; it is not an accuracy or freshness certificate, and its
-absence alone does not prove non-adoption.
-
 ### Adopt with core 0.2.12
 
 Core 0.2.12 makes adoption an explicit operation of
@@ -345,7 +292,11 @@ It reuses equivalent existing guidance and adds no dated marker. Existing
 dates and context paths stay as they are. Audits and ordinary initialization
 or maintenance do not add maintenance rules. The report separates the
 documented loading route from evidence that this session loaded the file.
-Grok Build and Antigravity guidance still uses the published route.
+For the experimental v0.2.11 setup, use `/adopt-context-docs` in
+[Grok Build](#grok-build-experimental) or [Antigravity](#antigravity-experimental).
+The earlier setup recorded a dated adoption marker. Its
+[version-specific guide](https://github.com/jaredchu/context-docs/blob/v0.2.11/docs/getting-started.md#use-it)
+describes the marker.
 
 After adoption, a loaded project maintenance rule tells the agent to maintain
 context after meaningful changes during normal work. You do not need to mention
@@ -679,10 +630,10 @@ same method. No forced directory migration or universal document-size limit.
 
 ## Upgrading
 
-Replace the packages in the scope your client already uses. A core-only
-installation can stay core-only. If you use `adopt-context-docs`, replace both
-packages from the same bundle and keep them side by side. Existing projects keep
-their maintenance rules, adoption dates and context paths.
+For Codex and Claude Code, upgrade to the single v0.2.12 skill in the scope
+your client already uses. The experimental Grok Build and Antigravity
+routes follow the [v0.2.11 upgrade steps](https://github.com/jaredchu/context-docs/blob/v0.2.11/docs/getting-started.md#upgrading).
+Existing project instructions and context stay in place.
 
 1. **Find the active skills directory.** Use the path your client loads for
    this installation. Keep the same directory when replacing the packages.
@@ -691,37 +642,37 @@ their maintenance rules, adoption dates and context paths.
    | --- | --- | --- |
    | Codex | `.agents/skills/` | `~/.agents/skills/` |
    | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-   | Grok Build | `.grok/skills/` | `~/.grok/skills/` or the shared directory already in use |
-   | Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` or the [existing CLI-only location](#antigravity-experimental) |
 
    These steps apply to copied package folders. If an installer manages your
    folders or symlinks, use that installer's replacement procedure for the same
    scope, version and selected packages. Check where any shared link points
-   before changing its source, since it may serve other clients. A project's
-   `.agents/skills/` can also be shared by Codex and Antigravity.
+   before changing its source, since it may serve other clients.
+
+   If an experimental client discovers the same v0.2.11 pair and you still
+   use that route, keep the pair in its existing location. Use v0.2.12 in
+   a separate project or installation location only after confirming each
+   client discovers its intended version. If both routes need the same
+   location, keep the shared install on v0.2.11.
 
 2. **Prepare the pinned replacement.** From a directory outside the target
    project and all active skill directories, clone the release into a new folder.
 
    ```sh
-   git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git context-docs-v0.2.11
+   git clone --depth 1 --branch v0.2.12 https://github.com/jaredchu/context-docs.git context-docs-v0.2.12
    ```
 
    Continue only after the clone succeeds. In that checkout, verify
-   `skills/context-docs/VERSION` is `0.2.11`. If you use adoption, also verify
-   `skills/adopt-context-docs/VERSION` is `0.1.18`. Review your local customizations
+   `skills/context-docs/VERSION` is `0.2.12`. Review your local customizations
    and carry forward only the changes you still need.
 
-3. **Back up and replace the selected folders.** Move the old `context-docs`
-   folder, and `adopt-context-docs` if you use it, to a backup location outside
-   the directories your client scans. Copy the corresponding complete folders
-   from `context-docs-v0.2.11/skills/` into the vacated paths. Include packaged
-   references, assets, metadata and licenses. If a copy fails, move any partial
-   replacement aside and restore the backups to their original paths.
+3. **Back up and replace.** Move the old `context-docs` folder and any
+   `adopt-context-docs` folder to a backup outside the directories your client
+   scans. Copy the complete `context-docs-v0.2.12/skills/context-docs` folder
+   into the original core path. If the copy fails, move any partial replacement
+   aside and restore the backups to their original paths.
 
-4. **Verify the active copies.** Read the installed `VERSION` files and confirm
-   the client uses the intended installation. If it still sees the old copy,
-   start a fresh session and check which skill path it loads.
+4. **Verify the active copy.** Check its `VERSION` and confirm the client uses
+   the intended installation. Start a fresh session to check discovery if needed.
 
 ### Retiring the separate adoption skill
 

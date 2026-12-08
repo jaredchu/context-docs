@@ -82,24 +82,21 @@ cases show how to hand off the same project through saved Markdown.
 For a project that already has a Context Docs rule, use the [technical beta
 setup and invocation guide](docs/technical-beta.md).
 
-Install [core 0.2.12](docs/releases/v0.2.12.md#install-v0212) in the project you
-want to maintain. Already installed? Skip to [Use it](#use-it). The installation
-examples below cover the earlier **v0.2.11** bundle with core **0.2.11** and
-adoption **0.1.18**.
+Install [Context Docs v0.2.12](docs/releases/v0.2.12.md#install-v0212) for
+Codex or Claude Code. If you already have core 0.2.12, skip to [Use it](#use-it).
+For an earlier version, see [Upgrading](docs/getting-started.md#upgrading).
+The experimental Grok Build and Antigravity routes use the v0.2.11 bundle.
 
 ### Install in Codex
 
 Ask Codex:
 
 ```text
-Use $skill-installer to install both skills from jaredchu/context-docs
-at the published tag v0.2.11:
-- skills/context-docs
-- skills/adopt-context-docs
-Install them together in ~/.agents/skills/.
-Preserve existing installations and local customizations; report version
-mismatches before upgrading. Report the installed VERSION values:
-context-docs 0.2.11 and adopt-context-docs 0.1.18.
+Use $skill-installer to install skills/context-docs from
+jaredchu/context-docs at the published tag v0.2.12 into ~/.agents/skills/.
+Check for existing context-docs or adopt-context-docs installations and
+follow the upgrade guidance before replacing either. Preserve local
+customizations and report the installed VERSION, which should be 0.2.12.
 ```
 
 [Manual installation and project-only setup →](docs/getting-started.md#install-in-codex)
@@ -112,8 +109,7 @@ For a first installation, run these commands in a terminal:
 (
   skills_dir="$HOME/.claude/skills"
   core="$skills_dir/context-docs"
-  adoption="$skills_dir/adopt-context-docs"
-  for target in "$core" "$adoption"; do
+  for target in "$core" "$skills_dir/adopt-context-docs"; do
     if [ -e "$target" ] || [ -L "$target" ]; then
       printf 'Skill already exists: %s\n' "$target" >&2
       exit 1
@@ -122,33 +118,28 @@ For a first installation, run these commands in a terminal:
 
   source_dir=$(mktemp -d "${TMPDIR:-/tmp}/context-docs.XXXXXX") || exit 1
   new_core=
-  new_adoption=
   cleanup() {
     rm -rf -- "$source_dir"
-    [ -z "$new_adoption" ] || rm -rf -- "$new_adoption"
     [ -z "$new_core" ] || rm -rf -- "$new_core"
   }
   trap cleanup EXIT
   trap 'exit 1' HUP INT TERM
 
-  git clone --depth 1 --branch v0.2.11 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
+  git clone --depth 1 --branch v0.2.12 https://github.com/jaredchu/context-docs.git "$source_dir" || exit 1
   mkdir -p "$skills_dir" || exit 1
   mkdir "$core" || exit 1
   new_core=$core
-  mkdir "$adoption" || exit 1
-  new_adoption=$adoption
 
   cp -R "$source_dir/skills/context-docs/." "$core/" &&
-  cp -R "$source_dir/skills/adopt-context-docs/." "$adoption/" &&
-  cat "$core/VERSION" "$adoption/VERSION" || exit 1
-  new_core= new_adoption=
+  cat "$core/VERSION" || exit 1
+  new_core=
 )
 ```
 
-If either skill is already installed, [review the upgrade guidance](docs/getting-started.md#upgrading)
-before copying files. [Project-only setup and instruction loading →](docs/getting-started.md#install-in-claude-code)
-The command stops if either skill already exists and removes its temporary
-checkout. Expect `0.2.11` followed by `0.1.18`.
+If you have either Context Docs skill installed, [review the upgrade guidance](docs/getting-started.md#upgrading).
+The command checks both folder names to avoid mixing versions. It removes its
+temporary checkout and prints `0.2.12`.
+[Project-only setup and instruction loading →](docs/getting-started.md#install-in-claude-code)
 
 ### Install in Grok Build (experimental)
 
@@ -246,26 +237,17 @@ follow the [upgrade steps](docs/getting-started.md#upgrading).
 
 ### 1. Set up your project
 
-Open your project in your coding agent. With the published v0.2.11 bundle,
-invoke its adoption skill:
+Open your project in your coding agent. In Codex, ask `Adopt $context-docs`.
+In Claude Code, ask it to read the installed `context-docs/SKILL.md` and adopt
+Context Docs in this project.
 
-| Codex | Claude Code | Grok Build (experimental) | Antigravity (experimental) |
-| --- | --- | --- | --- |
-| `$adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` |
+Adoption adds or reuses a maintenance rule and records the context entry point
+in the project instructions your agent loads. It fits the project's existing
+layout and reports any uncertainty about instruction loading. Installation
+and upgrade alone leave project instructions as they are.
 
-Adoption applies the context workflow and adds or reuses a maintenance rule in
-the project instructions your agent loads. It preserves equivalent existing
-rules and the project’s documentation layout, and reports when it cannot
-confirm instruction loading.
-
-Core 0.2.12 includes explicit adoption.
-Ask `Adopt $context-docs` in Codex. In Claude Code, ask it to read the installed
-`context-docs/SKILL.md` and adopt Context Docs in this project. Explicit
-adoption adds one maintenance rule and one context entry-point line without a
-dated marker, and preserves existing markers. Audits and ordinary
-initialization do not add project instructions. Grok Build and Antigravity
-keep the published route above. Installation and upgrade alone do not rewrite
-existing project setups.
+For the experimental v0.2.11 setup, use `/adopt-context-docs` in [Grok
+Build](#install-in-grok-build-experimental) or [Antigravity](#install-in-antigravity-experimental).
 
 If setup or saved context seems wrong, use the
 [read-only troubleshooting prompt](docs/getting-started.md#troubleshoot-setup-and-saved-context).
