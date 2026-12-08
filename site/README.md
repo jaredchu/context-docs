@@ -509,6 +509,20 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### v0.2.12 single-skill installation
+
+On December 8, 2026, [source `622bf23`](https://github.com/jaredchu/context-docs/commit/622bf237133bc846756d52134674de85c0f0b9ac)
+made v0.2.12 the default for Codex and Claude Code in the Guide and walkthroughs.
+The [Landing page workflow](https://github.com/jaredchu/context-docs/actions/runs/48037879903)
+deployed Worker version `60674285-c396-4dcf-84c4-c9704ff9f649`.
+
+All 52 site tests passed. Both CI manifests and the 21 uploaded files matched
+the local build. All 20 canonical HTTPS resources returned 200. Ten matched
+exactly and ten pages matched after removing the injected Cloudflare analytics
+beacon. The legacy Reading Queue route returned 301 to the canonical example.
+The live Codex and Claude Code commands select v0.2.12. The experimental Grok
+Build and Antigravity commands select v0.2.11.
+
 ### Website audit fixes
 
 On December 6, 2026, commit `da79160` made the Guide the install entry

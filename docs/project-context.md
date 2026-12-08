@@ -5,9 +5,11 @@ AI sessions using their project's Markdown. The
 [v0.2.12 scoped technical beta](https://github.com/jaredchu/context-docs/releases/tag/v0.2.12)
 contains core **0.2.12**. Its
 [single-skill installation and verification](releases/v0.2.12.md) cover the
-tested project-local routes. The [v0.2.11 bundle](releases/v0.2.11.md)
-paired core **0.2.11** with adoption **0.1.18** for the earlier install
-examples. The earlier
+tested project-local routes. GitHub's default branch and the [live
+Guide](https://context-docs.com/getting-started/) use that single skill for
+Codex and Claude Code. The [v0.2.11 bundle](releases/v0.2.11.md) pairs core
+**0.2.11** with adoption **0.1.18** for experimental Grok Build and Antigravity.
+The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
 
@@ -38,7 +40,7 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
     shows work-item handoffs. Core 0.2.10 adds a shared
     [ticket lifecycle](../skills/context-docs/references/tickets.md) for filing
     completed tickets and reopening them in projects that opt in.
-- **Completed in candidate source, 2026-12-08.** All three simplifications
+- **Released in the v0.2.12 beta, 2026-12-08.** All three simplifications
   passed their scoped [client checks](#simplification-checks). See the
   [decision](project-decisions.md#simplify-adoption-progress-and-local-only-setup).
   1. [Fold adoption into core](tickets/fold-adoption-into-context-docs.md).
@@ -61,6 +63,10 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
   release and installed upgrades each use their own authorization.
 
 ## Current state
+
+The December 8 [default-branch and website rollout](releases/v0.2.12.md#default-branch-and-website-rollout)
+passed deployment and package checks. The [skills.sh core listing](releases/v0.2.12.md#discovery-verification)
+matches the v0.2.12 skill text.
 
 - **Client support:** Codex and Claude Code have standalone instructions.
   [Grok Build](getting-started.md#grok-build-experimental) and
@@ -224,9 +230,6 @@ HEAD and the index matched before and after both resumption sessions.
 
 ## Next actions
 
-- The [core 0.2.12 prerelease](releases/v0.2.12.md) is available on GitHub.
-  The live installation guide still selects v0.2.11 pending the separate
-  default-branch and website rollout.
 - Maintain the standalone workflow in ordinary use and address concrete issues
   with focused checks. The [unfamiliar-user trial materials](../evals/user-feedback/README.md#prepared-material-set-r1)
   are available for separately scoped follow-up. The
