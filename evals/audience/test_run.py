@@ -157,13 +157,20 @@ class Controls(unittest.TestCase):
 
     def test_build_disables_auto_memory_and_records_unique_identity(self):
         paths = ['skills/' + name + '/VERSION' for name in run.smoke.SKILLS]
+        # Simulate a checkout matching the pinned two-package candidate. The
+        # retired adoption package exists only at its published tag.
+        historical = run.smoke.skills_root()
+        def pinned(name):
+            return (historical / name.removeprefix('skills/')).read_bytes()
         def command(args, **kwargs):
             if args[:2] == ['git', 'ls-tree']: return '\n'.join(paths)
-            if args[:2] == ['git', 'show']: return (run.ROOT / args[2].split(':', 1)[1]).read_bytes()
+            if args[:2] == ['git', 'show']: return pinned(args[2].split(':', 1)[1])
             if args == ['claude', '--version']: return 'mocked-cli-version'
             self.fail('Unexpected subprocess: ' + str(args))
         protocols = []
-        with patch.object(run.subprocess, 'check_output', side_effect=command), patch('builtins.print'):
+        with patch.object(run.subprocess, 'check_output', side_effect=command), \
+                patch.object(run, 'working_package_text', side_effect=lambda name: pinned(name).decode()), \
+                patch('builtins.print'):
             for name in ('first', 'second'):
                 destination = self.root / name
                 run.build(destination)
@@ -176,6 +183,17 @@ class Controls(unittest.TestCase):
                     self.assertFalse(json.loads(path.read_text())['autoMemoryEnabled'])
                     self.assertEqual(protocol['control_hashes'][path.name], run.sha(path.read_bytes()))
         self.assertNotEqual(protocols[0]['build_id'], protocols[1]['build_id'])
+
+    def test_retired_working_package_is_reported_as_a_mismatch(self):
+        self.assertIsNone(run.working_package_text('skills/adopt-context-docs/VERSION'))
+        def command(args, **kwargs):
+            if args[:2] == ['git', 'ls-tree']: return 'skills/adopt-context-docs/VERSION'
+            if args[:2] == ['git', 'show']: return b'0.1.18\n'
+            self.fail('Unexpected subprocess: ' + str(args))
+        with patch.object(run.subprocess, 'check_output', side_effect=command):
+            with self.assertRaisesRegex(ValueError, 'differs from candidate pin'):
+                run.build(self.root / 'retired')
+        self.assertFalse((self.root / 'retired').exists())
 
     def test_old_manifest_rejected_without_launch(self):
         path = self.root / 'protocol.json'; path.write_text('{"kind":"old"}')

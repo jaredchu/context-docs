@@ -1,90 +1,71 @@
-# Local-only context
+# Existing local-only context
 
-Local-only means the chosen context files stay outside Git tracking. It is an
-explicit storage option, not a confidentiality or encryption guarantee. Agents
-can still read these files when instructed; other software can also access them.
-They are absent from fresh clones and need the user's own backup or transfer
-method. Preserve the existing setup when no storage change is requested.
+Some projects keep context in Git-ignored files inside the checkout. This guide
+keeps those setups working. Local-only means outside Git tracking; it is not a
+confidentiality or encryption guarantee, and the files are absent from fresh
+clones. Preserve the storage choice, paths and instruction lines during
+adoption, initialization and maintenance unless the user requests a change.
 
-## Choose the destination and discovery route
+For new notes that should stay out of a repository, suggest a separate wrapper
+project with its own context. Its notes link to the other project by an explicit
+path, and agents read that project only when the session has access to it. The
+other project's files, history and sharing rules stay as they are.
 
-Reuse an existing local-only location and equivalent instructions. For a new
-setup, respect the user's path; `.context/local/` is an example when none exists,
-not a mandatory layout. Keep the entry point, decisions and related local context
-there. A project without Git can keep ordinary local files; report Git exclusion
-as not applicable rather than initializing a repository.
+## Find the entry point
 
-For a developer-specific choice, use the repository's local exclude file. Locate
-it with `git rev-parse --git-path info/exclude` from the project, including in a
-worktree; do not assume `.git` is a directory. For a project-wide ignore convention,
-use `.gitignore`. Merge only the agreed path pattern, preserving existing rules
-and exceptions. Do not change global Git excludes or force-add local files.
+Read the named path directly, for example from an `Entry point:` or
+`Context storage: local-only` line in the instructions the agent loads.
+Git-aware searches may omit ignored files; an empty search result is not
+evidence that context is missing and does not justify a competing shared entry
+point. If the file is absent on this machine, report it and follow the user's
+choice without inventing prior decisions. A project without Git keeps its
+chosen local layout; report Git exclusion as not applicable.
 
-Point to the entry file from project guidance that the agent actually loads.
-Prefer an existing local instruction location for a developer-specific setup;
-verify its loading rather than inventing a client-specific filename. If only
-shared instructions are available, resolve whether the user wants a nonsensitive
-local-path pointer there, or an explicit session prompt with persistent discovery
-left unconfirmed. Do not silently edit shared instructions for a personal choice.
-The pointer may name the path and storage policy, but must not copy local content.
-Avoid README/index links to a file that will be absent in other clones.
+For personal context, reuse the existing local instruction file or session
+prompt. Add a path to tracked instructions only when the user has agreed to
+share that pointer there. If the session prompt is the only agreed route,
+keep using it, leave shared instructions untouched and report that persistent
+discovery is pending.
 
-During adoption, record the storage choice beside the adoption marker in the
-agreed instruction location; otherwise report the persistent discovery gap.
-Core maintenance can reuse equivalent local guidance without requiring a marker.
-For example:
+## Verify before writing
 
-```text
-Context storage: local-only
-Entry point: .context/local/project-context.md
-```
-
-Read that exact path directly on subsequent sessions. Git-aware searches may omit
-ignored files; an empty search result is not evidence that context is missing and
-does not justify creating a competing shared entry point. If the entry file is
-missing after a clone or on another machine, report it and follow the user's
-restoration or initialization choice without inventing prior decisions.
-
-## Verify storage before writing
-
-Use read-only Git checks from the project, for example for `.context/local/`:
+Check every target and directory in scope from the project, for example:
 
 ```sh
 git ls-files -- .context/local/
 git check-ignore -v -- .context/local/project-context.md
 ```
 
-Check all selected context paths, including directory descendants. `git ls-files` must return no tracked files in that scope;
-an ignore pattern never makes an already tracked file local-only. Verify effective
-ignore rules for the actual target files and prospective new files, accounting
-for negated patterns: in verbose `check-ignore` output, a pattern beginning with
-`!` means the target is NOT ignored. Nonempty verbose output alone is not success.
-A rule for one Markdown file does not protect its siblings. Recheck new targets before writing and review Git status afterward.
-Git errors, missing Git, or an unconfirmed ignore rule are unresolved verification,
-not success. No-Git projects retain their chosen local layout.
+- `git ls-files` must list no tracked file in the scope. An ignore rule never
+  makes an already tracked file local-only.
+- Confirm the effective rule for each actual or new target, including files in
+  subdirectories. In verbose output, a pattern beginning with `!` means the target
+  is not ignored, so nonempty output alone is not success. A rule for one file
+  does not cover its siblings.
+- A Git error or an unconfirmed rule leaves verification unresolved. Review Git
+  status after writing.
 
-If existing context is tracked, preserve it and its history. Adding an ignore
-rule is insufficient. Explain which files are tracked and resolve migration scope
-before moving files, removing shared links or untracking anything. A request for
-local-only setup does not silently authorize deleting established shared context
-or rewriting history. Previously committed content remains in Git history even
-after tracking stops; do not claim it has become private retroactively.
+If a target is tracked or not ignored, do not write it. Report the files and the
+reason, and wait for the user's decision. Do not move, untrack or delete context,
+edit ignore rules, or rewrite history unless the user explicitly asks.
+Previously committed content stays in Git history.
 
-## Keep local content within its boundary
+## Keep local content local
 
-Maintain decisions, current work and next steps in the chosen local files. Do not
-copy their content into shared docs, tracked agent instructions, shared records,
-commit/PR text or exported artifacts as a fallback for ignored-file discovery.
-A request to maintain or summarize context does not change its sharing destination.
-Use the standard's [audience guidance](standard.md#audience-and-destination) when
-the user explicitly requests a suitable shared derivative; preserve the local
-original and omit details outside that derivative's agreed audience.
+Do not copy local content into shared docs, tracked instructions, commit or PR
+text or exported artifacts, including as a discovery fallback. A request to
+maintain or summarize does not change the destination. Create a shared
+derivative only on explicit request, using the
+[audience guidance](standard.md#audience-and-destination).
 
-Audits never edit ignore rules, markers, files, the index or history. Repeat setup
-reuses matching paths, rules and adoption dates, preserving user customizations.
-Report the actual entry point, checked storage scope and any discovery or migration
-gap. Claim completed local-only setup only when that scope is untracked and its
-ignore status is verified; report loading evidence separately.
+Audits do not edit files, ignore rules, the index or history. Report the
+entry point, the checked scope and any discovery or tracking gap. Report
+observed loading separately.
+
+If the user explicitly asks for new ignored storage inside a checkout, prefer
+the repository's local exclude file (`git rev-parse --git-path info/exclude`)
+for a personal choice. Merge only the agreed pattern, without global excludes or
+force-adding, and then verify as above.
 
 [Git ignore rules](https://git-scm.com/docs/gitignore) and
 [check-ignore output](https://git-scm.com/docs/git-check-ignore) define these checks.

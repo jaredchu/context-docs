@@ -7,7 +7,7 @@ No installed upgrade, publication, deployment or new native behavior trial ran.
 
 ## What changes
 
-The [packaged guide](../../skills/context-docs/references/progress.md) now asks for
+The [packaged guide](https://github.com/jaredchu/context-docs/blob/v0.2.1/skills/context-docs/references/progress.md) now asks for
 an explicit visual path, preserves unknowns and parallel conditions, and puts
 prerequisites beside blocked work. Source keys in text diagrams map to real
 Markdown links outside the fence. The [example](../../examples/progress.md) shows

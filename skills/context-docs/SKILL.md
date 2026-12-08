@@ -1,6 +1,6 @@
 ---
 name: context-docs
-description: Create, audit, and maintain project context documents and Markdown progress views for continuity across AI sessions. Use when establishing context conventions, refreshing project state, visualizing progress toward a documented goal, consolidating stale context, or managing existing or requested Markdown tickets. Adapt to existing layouts and preserve decisions and evidence. Not for general copyediting or storing conversation transcripts.
+description: Create, audit, maintain and explicitly adopt project context documents for continuity across AI sessions. Use when establishing context conventions, adopting Context Docs with an ongoing maintenance rule in project instructions, refreshing project state and next actions, consolidating stale context, or managing existing or requested Markdown tickets. Adapt to existing layouts and preserve decisions and evidence. Not for general copyediting or storing conversation transcripts.
 ---
 
 # Context Docs
@@ -20,45 +20,85 @@ or customer data only when necessary and appropriate for the authorized audience
 ## Choose the operation
 
 - **Audit:** report concrete gaps and source locations; leave project files unchanged.
+  An adoption audit reports recommendations without editing instructions or documents.
 - **Initialize:** reuse suitable files or sections. Read [the standard](references/standard.md)
   for document roles. If an entry point is missing, adapt [the template](assets/project-context.md),
   fill it from project evidence, remove unused prompts, and link shared context
   from the README or documentation index.
   For shared context, if neither exists, a short README pointing to the supported
   context is enough; it does not require inventing a broader project mission.
-  For local-only context, use the local discovery route below instead.
+  Existing local-only context keeps its own discovery route; see storage below.
   When initializing from earlier notes, check relevant project sources before
   importing claims about current implementation or configuration. Carry forward
   decisions and unresolved work without treating the notes as proof of current state.
+  Initialization does not add maintenance rules or other setup to project instructions.
 - **Maintain:** update affected canonical sections from completed work and evidence.
   Consult the standard when roles, conflicting statuses or restructuring need it.
   Ordinary document repairs are included; proposed product decisions are not approved
   by a maintenance request. A review without permission to edit remains an audit.
+  See [keep status findable](#keep-status-findable).
+- **Adopt:** only on an explicit request to adopt Context Docs or set up its
+  ongoing use, such as `Adopt $context-docs` in Codex. Follow
+  [explicit adoption](#explicit-adoption).
 - **Markdown tickets:** For ticket work in a project that already uses Markdown
   tickets, or when the user asks to use them, read the [ticket lifecycle](references/tickets.md).
-  Keep ticket details in the ticket and link relevant work from the existing
-  progress view. Routine context maintenance needs only the tickets it touches.
+  Keep item details in the ticket and link it from the existing context where it
+  helps someone resume. Routine context maintenance needs only the tickets it touches.
 
-## Visualize progress in Markdown
+## Explicit adoption
 
-When documented, keep the goal, meaningful advances, blockers and next action
-findable in the existing layout during initialization and maintenance. Use the
-[progress guide](references/progress.md) for requested views and adoption's
-default inline view when documented context supports it.
-For a visualization request, show a compact visual path through the documented
-work, with dependencies, blockers and the next action visible. A flat status
-table alone is insufficient; keep the view readable in plain Markdown.
-Favor a concise overview with links to detailed evidence, following the guide;
-preserve decisions, rationale, blockers, approval boundaries and unresolved work,
-with qualifications that affect the meaning of a status or next action.
-Refresh an existing view when relevant facts change; no repeated invocation is
-needed when the loaded project rule already authorizes ongoing maintenance.
+Adoption sets up ongoing use in one project. It runs only on an explicit request,
+for example `Adopt $context-docs` in Codex, or a request to read this skill file
+and adopt Context Docs. Audits, initialization and maintenance never install it.
+An audit-only adoption request reports recommendations and edits nothing.
 
-Use the existing context section or a linked Markdown file when that improves
-navigation or the user requests it. Keep each detail authoritative in one place
-and link summaries to their sources. Preserve storage boundaries, layouts and
-setup rules; do not create a parallel tracker, web app or runtime dependency.
-An audit can assess progress clarity and leaves files unchanged.
+1. Initialize missing context or maintain existing documents as described above,
+   preserving the project's layout, storage choice and context paths.
+2. Identify the instruction file the client uses for this project, such as
+   `AGENTS.md` or `CLAUDE.md`. When the project keeps several, put new guidance
+   in the one in effect and reach it from the others through their supported
+   import or reference instead of copying it. A rule in an unloaded file does nothing.
+3. Reuse equivalent existing maintenance guidance and context pointers as written.
+   Otherwise merge one concise maintenance rule and one entry-point pointer,
+   relative to that file, in local terminology without client-specific
+   invocation syntax. For personal Git-ignored context, follow the
+   [local discovery route](references/local-only.md#find-the-entry-point)
+   before adding a rule or pointer to a shared instruction file. For example:
+
+   > Use the context-docs skill for documentation audits and after meaningful
+   > changes to project facts, decisions, procedures, blockers or next actions.
+   > Read the skill before maintenance. Preserve project rules, document roles and
+   > decision status. Check the diff and links, keep audits read-only, and make
+   > no edits when nothing durable changed.
+   > Context entry point: docs/project-context.md
+
+4. Add no adoption marker or date. Preserve existing marker lines such as
+   `Method:`, `Adopted:`, `Entry point:` and `Context storage:` with their
+   values and positions. Change an entry point only when its canonical location
+   moves. Equivalent guidance counts as adopted with or without a marker; a
+   repeat with no new facts makes no edits.
+5. Report the instruction file used and the client's documented route for loading
+   it separately from observed loading. Without evidence from this session,
+   report automatic loading as unconfirmed; an existing rule, a direct read or
+   documentation alone does not confirm it.
+
+Use the installed skill as it is. Do not install or copy packages, or change
+global instructions. Earlier releases shipped a separate `adopt-context-docs`
+skill; treat a request to use it as a request for this operation, and leave
+its installed copy in place unless an authorized upgrade retires it.
+
+## Keep status findable
+
+When documented, keep the goal, relevant outcomes, blockers and next action
+findable in the existing context. If the project already has an inline or linked
+overview, such as a status list, table, path or progress file, update it from
+evidence in its current format, location and links when relevant facts change.
+Do not create a separate progress view, display format or tracker by default,
+including during adoption or initialization. Answer a requested summary or a
+comparison with past attempts from the context and its evidence under the rules
+below; compare attempts only with relevant dated records or Git history, and
+call repetition unknown without them. Keep item details in their tickets and
+project-wide facts in their authoritative location, linked rather than copied.
 
 ## Make the smallest useful update
 
@@ -80,12 +120,13 @@ before retrying. For cross-session or cross-client transfers, use the
 
 ### Storage and audience
 
-Preserve the existing storage choice unless the user requests a change. For an
-explicit local-only (Git-ignored) request, or maintenance of an existing local-only
-setup, read the [local-only guide](references/local-only.md). Verify tracking and
-ignore status before writing, read the named entry point directly even when searches
-omit ignored files, and keep its content out of shared destinations. An audit reports
-storage gaps without changing files, Git state or settings.
+Preserve the existing storage choice unless the user requests a change. When
+context is kept in Git-ignored files, or the user asks to keep notes out of the
+repository, read the [local-only guide](references/local-only.md). Read the named
+entry point directly even when searches omit ignored files, verify tracking and
+ignore status before writing, and keep its content out of shared destinations.
+If a target is tracked, report why before changing it. An audit reports storage
+gaps without changing files, Git state or settings.
 
 Select details for the intended reader and actual sharing destination using the
 [audience and destination guidance](references/standard.md#audience-and-destination).

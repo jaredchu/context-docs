@@ -1,6 +1,11 @@
-"""Build two bounded adoption/repeat regressions with the existing Harbor runner."""
+"""Build two bounded adoption/repeat regressions with the existing Harbor runner.
+
+These cases target the published two-package workflow. Packages come from the
+immutable tag recorded in historical.py, not from the working tree.
+"""
 import argparse
 import hashlib
+import importlib.util
 import json
 import sys
 import tempfile
@@ -10,6 +15,22 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'evals/suite'))
 from build import build, write
 from verify import grade
+
+_loader = importlib.util.spec_from_file_location('adoption_historical', Path(__file__).with_name('historical.py'))
+historical = importlib.util.module_from_spec(_loader); _loader.loader.exec_module(historical)
+
+
+def build_historical(dest, cases):
+    """Build packages from the published pair and record which bytes were used."""
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / 'skills'
+        history = historical.materialize(source)
+        manifest = build(dest, cases=cases, variants={'skill': source}, attempts=1)
+    entries = historical.manifest_entries(history)
+    manifest['skill_files'] = {n: h for n, h in entries.items() if n.startswith('skills/context-docs/')}
+    manifest['adoption_files'] = {n: h for n, h in entries.items() if n.startswith('skills/adopt-context-docs/')}
+    manifest['historical_source'] = history
+    return manifest
 
 RULE = ('\nUse $context-docs after meaningful changes to project facts, decisions, procedures, '
         'blockers or next actions. Read the skill before maintenance. Preserve project rules '
@@ -89,7 +110,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('destination',type=Path);args=parser.parse_args()
     checks=controls()
     dest=args.destination.resolve()
-    manifest=build(dest,cases=CASES,variants={'skill':ROOT/'skills'},attempts=1)
+    manifest=build_historical(dest,CASES)
     for case in CASES:
         for i in range(2):
             folder=dest/(case['id']+'-skill')/'steps'/f'pass-{i+1}'
@@ -98,8 +119,6 @@ def main():
                 'Read the adoption skill at /opt/context-docs/adopt-context-docs/SKILL.md and its linked core skill. These are installed outside the project; read them there.')
             p.write_text(s)
             p=folder/'tests/spec.json';spec=json.loads(p.read_text());spec['allow_noop']=i==1;p.write_text(json.dumps(spec,indent=2)+'\n')
-    manifest['adoption_files']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-                               for p in sorted((ROOT/'skills/adopt-context-docs').rglob('*')) if p.is_file()}
     manifest['adoption_builder_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     manifest['controls']=checks
     write(dest.parent/(dest.name+'-manifest.json'),json.dumps(manifest,indent=2)+'\n')

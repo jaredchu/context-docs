@@ -83,8 +83,9 @@ def build(destination, model):
                                        'Read,Write,Edit,Glob,Grep,Skill,Bash'],
                     cli_version=subprocess.check_output(['claude', '--version'], text=True).strip(),
                     source_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=smoke.ROOT, text=True).strip(),
-                    skills={n: (smoke.ROOT/'skills'/n/'VERSION').read_text().strip() for n in smoke.SKILLS},
+                    skills={n: (smoke.skills_root()/n/'VERSION').read_text().strip() for n in smoke.SKILLS},
                     installed_files=smoke.installed_files(),
+                    package_source=smoke._SOURCE.get('provenance'),
                     user_claude_md_present=(Path.home()/'.claude/CLAUDE.md').exists(),
                     cases=CASES, sessions=[],
                     decision_rule='A same-case semantic criterion failing in both skill attempts and passing in both ordinary attempts is a repeatable adverse association requiring investigation, not causal proof. Mixed or shared failures are inconclusive; no skill-specific regression observed permits consideration of experimental merge with limitations, not a reliability claim. Missing skill exposure, contamination or incomplete execution makes the affected comparison inconclusive. No prompt tuning or extra model runs within this study.')

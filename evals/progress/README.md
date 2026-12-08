@@ -4,6 +4,10 @@ For historical cases that require the optional JSONL journal, use the
 source version pinned by the original protocol. The unreleased skills
 have retired JSONL capture.
 
+The unreleased core 0.2.12 candidate retires the packaged progress reference and
+default view creation. These scenarios exercise the feature as published
+through v0.2.11; run them against a package from that tag or earlier.
+
 Scenarios for the progress feature; this full suite has not run. The revised
 visual criteria below target unreleased core 0.2.1. A
 [focused candidate smoke](smoke-0.2.1-2026-10-16/README.md) now passes these gates

@@ -1,4 +1,8 @@
-"""Build marker, repeat-date, existing-adoption and audit-only regressions."""
+"""Build marker, repeat-date, existing-adoption and audit-only regressions.
+
+These marker expectations belong to the published two-package workflow; core
+0.2.12 adds no marker. Packages come from the tag recorded in historical.py.
+"""
 import argparse
 import copy
 import hashlib
@@ -66,7 +70,7 @@ def controls():
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('destination',type=Path);args=parser.parse_args()
     checks=controls();dest=args.destination.resolve()
-    manifest=build(dest,cases=CASES,variants={'skill':ROOT/'skills'},attempts=1)
+    manifest=adoption.build_historical(dest,CASES)
     for case in CASES:
         for i in range(len(case['steps'])):
             task=dest/(case['id']+'-skill')
@@ -75,7 +79,6 @@ def main():
                 'Use the context-docs skill at /opt/context-docs/SKILL.md and its relevant references.',
                 'Read the adoption skill at /opt/context-docs/adopt-context-docs/SKILL.md and its linked core skill. These are installed outside the project; read them there.'))
             p=folder/'tests/spec.json';spec=json.loads(p.read_text());spec['allow_noop']=i>0;p.write_text(json.dumps(spec,indent=2)+'\n')
-    manifest['adoption_files']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'skills/adopt-context-docs').rglob('*')) if p.is_file()}
     manifest['marker_source_files']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),Path(__file__).with_name('build.py')]}
     manifest['controls']=checks
     write(dest.parent/(dest.name+'-manifest.json'),json.dumps(manifest,indent=2)+'\n')

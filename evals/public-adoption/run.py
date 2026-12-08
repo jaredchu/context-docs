@@ -304,19 +304,29 @@ def harness_hashes():
     return {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in sorted(paths)}
 
 
+def pinned_packages():
+    paths = subprocess.check_output(
+        ['git', 'ls-tree', '-r', '--name-only', '-z', PACKAGE_COMMIT, '--', 'skills/'],
+        cwd=ROOT,
+    ).decode().split('\0')
+    packages = {}
+    for relative in filter(None, paths):
+        pinned = subprocess.check_output(['git', 'show', PACKAGE_COMMIT + ':' + relative], cwd=ROOT)
+        working = ROOT / relative
+        if not working.is_file() or working.read_bytes() != pinned:
+            raise ValueError('Working package differs from pinned baseline: ' + relative)
+        name = smoke.INSTALL + '/' + relative.removeprefix('skills/')
+        packages[name] = pinned.decode()
+    return packages
+
+
 def build(destination):
     destination = destination.resolve()
     if destination.exists() or destination == ROOT or ROOT in destination.parents:
         raise ValueError('Use a new directory outside the repository (for example /tmp).')
+    packages = pinned_packages()
     source, identities = fetch_source()
     key = answer_key(source)
-    packages = {}
-    for name in smoke.installed_files():
-        relative = 'skills/' + name.removeprefix('.claude/skills/')
-        pinned = subprocess.check_output(['git', 'show', PACKAGE_COMMIT + ':' + relative], cwd=ROOT)
-        if (ROOT / relative).read_bytes() != pinned:
-            raise ValueError('Working package differs from pinned baseline: ' + relative)
-        packages[name] = pinned.decode()
     destination.mkdir(parents=True)
     control = destination / 'control'
     control.mkdir()

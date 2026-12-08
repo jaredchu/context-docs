@@ -35,6 +35,12 @@ def harness_hashes():
     return {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in sorted(paths)}
 
 
+def working_package_text(name):
+    """Working-tree text for a pinned package file, or None when it is absent (for example, retired)."""
+    path = ROOT / name
+    return path.read_bytes().decode() if path.is_file() else None
+
+
 def build(destination):
     if destination.exists() or destination == ROOT or ROOT in destination.parents:
         raise ValueError('Choose a fresh directory outside the repository.')
@@ -43,7 +49,7 @@ def build(destination):
             raise ValueError('Ancestor instruction file; use a clean evaluation location.')
     paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', PIN, '--', 'skills'], cwd=ROOT, text=True).splitlines()
     packages = {'.claude/' + n: subprocess.check_output(['git', 'show', PIN + ':' + n], cwd=ROOT).decode() for n in paths}
-    if any((ROOT / n.removeprefix('.claude/')).read_bytes().decode() != text for n, text in packages.items()):
+    if any(working_package_text(n.removeprefix('.claude/')) != text for n, text in packages.items()):
         raise ValueError('Working package differs from candidate pin.')
     destination.mkdir(parents=True)
     control = destination / 'control'; control.mkdir()

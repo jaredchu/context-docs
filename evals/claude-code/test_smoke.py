@@ -20,7 +20,7 @@ class SmokeTests(unittest.TestCase):
     def test_generated_bytecode_is_excluded_from_fixture_and_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / 'source'
-            shutil.copytree(smoke.ROOT / 'skills', root / 'skills',
+            shutil.copytree(smoke.skills_root(), root / 'skills',
                             ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
             assets = root / 'skills/context-docs/assets'
             cache = assets / '__pycache__'
@@ -29,7 +29,7 @@ class SmokeTests(unittest.TestCase):
             (assets / 'legacy.pyc').write_bytes(b'\xcb\x00')
             (assets / 'legacy.pyo').write_bytes(b'\xcb\x00')
             destination = Path(tmp) / 'project'
-            with patch.object(smoke, 'ROOT', root):
+            with patch.object(smoke, 'skills_root', return_value=root / 'skills'):
                 smoke.materialize(destination, self.audit['case'])
                 manifest = smoke.installed_files()
                 files = smoke.snapshot(destination)
@@ -69,6 +69,16 @@ class SmokeTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             smoke.run(self.destination)
         return called, json.loads((self.destination / 'trials.json').read_text())[0]['steps'][0]
+
+    def test_packages_come_from_the_published_tag_not_the_working_tree(self):
+        installed = smoke.installed_files()
+        retired = smoke.INSTALL + '/adopt-context-docs/SKILL.md'
+        self.assertIn(retired, installed)
+        self.assertEqual('0.1.18', (smoke.skills_root() / 'adopt-context-docs/VERSION').read_text().strip())
+        self.assertNotIn(smoke.ROOT, smoke.skills_root().parents)
+        protocol = json.loads((self.destination / 'protocol.json').read_text())
+        self.assertEqual(protocol['package_source']['tag'], smoke.historical.TAG)
+        self.assertEqual(protocol['package_source']['files']['adopt-context-docs/SKILL.md'], installed[retired])
 
     def test_run_uses_frozen_prompt_model_criteria_and_installation(self):
         with patch.object(smoke, 'trajectories', side_effect=AssertionError('live fixtures used')), \

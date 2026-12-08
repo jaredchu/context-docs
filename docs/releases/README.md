@@ -12,6 +12,10 @@ including an isolated skills.sh refresh and full page-content verification.
 
 ## v0.2.x
 
+- **[v0.2.12](v0.2.12.md):** core 0.2.12 folds explicit adoption into
+  `context-docs` and retires the separate adoption skill. See the
+  [changelog](../../CHANGELOG.md#context-docs-0212) and the
+  [upgrade note](../getting-started.md#retiring-the-separate-adoption-skill).
 - **[v0.2.11](v0.2.11.md):** bundle with core 0.2.11 in a [scoped technical
   beta](../technical-beta.md) and experimental adoption 0.1.18. Adoption
   requires core 0.2.11 or later and its packaged references.
@@ -85,8 +89,8 @@ including an isolated skills.sh refresh and full page-content verification.
 
 The linked notes describe when features were introduced. The JSONL and auto
 logging rows describe older packages through v0.2.8. Local-only Markdown remains
-available in current source. Core and adoption have separate versions, so retain
-both complete sibling packages.
+available in current source. Through v0.2.11, core and adoption have separate
+versions, so retain both complete sibling packages from the same bundle.
 
 | Feature | Introduced core / adoption | Bundle notes |
 | --- | --- | --- |

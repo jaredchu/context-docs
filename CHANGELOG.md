@@ -11,7 +11,7 @@ Every entry states what was actually tested. A static check or an authored examp
 is not a behavioral evaluation, and adopting a version is an implementation choice,
 not a demonstrated accuracy gain.
 
-The latest bundle is described in the [v0.2.11 release notes](docs/releases/v0.2.11.md).
+The latest published bundle is described in the [v0.2.11 release notes](docs/releases/v0.2.11.md).
 Previous [v0.2.10 release notes](docs/releases/v0.2.10.md) are retained.
 Previous [v0.2.9 release notes](docs/releases/v0.2.9.md) are retained.
 Previous [v0.2.8 release notes](docs/releases/v0.2.8.md) are retained.
@@ -28,7 +28,51 @@ Earlier [v0.1.6 release notes](docs/releases/v0.1.6.md) are retained.
 Earlier contents and validation are summarized in the [v0.1.5 release notes](docs/releases/v0.1.5.md),
 with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3.md) notes retained.
 
-## context-docs 0.2.11 — Unreleased
+## context-docs 0.2.12
+
+Experimental prerelease for 2026-12-08. See the [release notes](docs/releases/v0.2.12.md).
+Previous bundle [v0.2.11](docs/releases/v0.2.11.md).
+
+- Make explicit adoption an operation of `context-docs`, requested with
+  `Adopt $context-docs` in Codex or an explicit read of the skill file in
+  Claude Code. It merges one maintenance rule and one entry-point line into the
+  instructions the client uses, adds no dated marker, and preserves existing
+  markers, dates, equivalent instructions and context paths. Audits and ordinary
+  initialization do not install instructions. Reports separate the documented
+  loading route from observed loading.
+- Retire the separate `adopt-context-docs` package (last version 0.1.18) from
+  the source tree and the next bundle. The
+  [upgrade guide](docs/getting-started.md#retiring-the-separate-adoption-skill)
+  explains the replacement invocation and how to retire an installed copy
+  during an authorized upgrade. The published v0.2.11 route and evidence remain.
+- Retire the packaged progress reference and its default view creation,
+  display format and stall workflow. Maintenance keeps the goal, outcomes,
+  blockers and next action findable and updates an existing overview in its
+  current format. Requested summaries and comparisons use ordinary context and
+  evidence guidance. The opt-in ticket lifecycle is unchanged. The guide and
+  website no longer promote a progress view; the
+  [earlier progress guidance](docs/getting-started.md#progress-in-markdown)
+  links the v0.2.11 reference, and the historical example and release notes
+  keep their original scope.
+- Reduce local-only guidance to compatibility for existing Git-ignored
+  context: read the named entry point directly; check actual tracking and
+  effective ignore rules, including descendants and negated patterns; keep
+  local content out of shared destinations; and report a tracked target and the
+  reason instead of moving or untracking it. Storage choices survive adoption
+  and maintenance. The README, guide and website drop the new local-only setup
+  prompt and describe a separate wrapper project that links to another project
+  by path. The `#local-only` anchor and the older journal upgrade note remain.
+- Harnesses written for the two-package workflow now read it from tag v0.2.11
+  and record its provenance; they do not evaluate the candidate.
+- Static package and link checks, offline evaluation controls and 53 site
+  tests passed. Eleven fresh sessions checked the candidate's explicit adoption,
+  repeat adoption, initialization, audit, Markdown overview maintenance and
+  storage compatibility. See the [scope and observations](docs/project-context.md#simplification-checks).
+- Clean replacement of v0.2.11, rollback, repeat adoption and read-only
+  resumption passed in disposable Codex CLI and Claude Code projects.
+  [Upgrade checks](docs/releases/v0.2.12.md#candidate-and-upgrade-checks)
+
+## context-docs 0.2.11 — 2026-12-06 (technical beta prerelease)
 
 - Give authorization and privacy a dedicated section and keep preservation,
   evidence and single-writer rules in core. Move the cross-session and
@@ -40,7 +84,7 @@ with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3
 - The packaged core passed shared Markdown maintenance and fresh read-only
   resumption in Codex CLI and Claude Code. [Packaged verification](docs/releases/v0.2.11.md#packaged-verification)
 
-## adopt-context-docs 0.1.18 — Unreleased
+## adopt-context-docs 0.1.18 — 2026-12-06 (last release; retired in source)
 
 - Reuse core's maintenance rules and distinguish a documented instruction route
   from evidence of automatic loading in a session. Require core 0.2.11 or later

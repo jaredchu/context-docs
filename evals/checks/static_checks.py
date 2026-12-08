@@ -12,11 +12,14 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = {'context-docs': ['references/standard.md', 'assets/project-context.md',
                            'assets/decision-record.md',
-                           'references/local-only.md', 'references/progress.md',
-                           'LICENSE', 'VERSION'],
-          'adopt-context-docs': ['LICENSE', 'VERSION']}
-SKILL_DEPENDENCIES = {'adopt-context-docs': ['context-docs']}
-README_VERSION_LABELS = {'context-docs': 'core skill', 'adopt-context-docs': 'adoption skill'}
+                           'references/local-only.md', 'references/tickets.md',
+                           'LICENSE', 'VERSION']}
+# Packages may link only inside themselves unless a sibling dependency is declared here.
+SKILL_DEPENDENCIES = {}
+README_VERSION_LABELS = {'context-docs': 'core skill'}
+# Retired packages stay available at their published tag, never in the active tree.
+RETIRED_SKILLS = {'adopt-context-docs': 'v0.2.11'}
+RETIRED_FILES = {'skills/context-docs/references/progress.md': 'v0.2.11'}
 # Frozen skill copies used as evaluation fixtures. Their relative resource links
 # resolve only after a study builder assembles a complete package, as recorded in
 # evals/concise/README.md. Keep this list exact rather than skipping a directory.
@@ -131,7 +134,7 @@ def check_skills(failures):
         version = (skill / 'VERSION')
         if version.is_file() and not re.fullmatch(r'\d+\.\d+\.\d+\n', version.read_text()):
             failures.append(f'skills/{name}: VERSION must hold one semantic version line')
-        # Check nested references too. Only adoption may depend on the sibling core.
+        # Check nested references too. Only a declared dependency may be a sibling target.
         allowed_roots = [skill.resolve()] + [
             (ROOT / 'skills' / dependency).resolve()
             for dependency in SKILL_DEPENDENCIES.get(name, [])]
@@ -146,6 +149,16 @@ def check_skills(failures):
                         or not any(resolved.is_relative_to(root) for root in allowed_roots)):
                     failures.append(f'{source.relative_to(ROOT)}: link {target} must resolve '
                                     'inside the package or a declared sibling dependency')
+    # Every shipped SKILL.md must belong to a declared package; retired files must stay out.
+    for document in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+        if document.parent.name not in set(SKILLS) | set(RETIRED_SKILLS):
+            failures.append(f'skills/{document.parent.name}: undeclared installable package')
+    for name, tag in RETIRED_SKILLS.items():
+        if any(path.is_file() for path in (ROOT / 'skills' / name).rglob('*')):
+            failures.append(f'skills/{name}: retired package files belong at tag {tag}, not the active tree')
+    for relative, tag in RETIRED_FILES.items():
+        if (ROOT / relative).exists():
+            failures.append(f'{relative}: retired file belongs at tag {tag}, not the active package')
     return f'{len(SKILLS)} installable skill packages'
 
 

@@ -49,10 +49,12 @@ For website publication, use the [deployment checklist](site/README.md#deploymen
 Committing verification records and context updates does not by itself require
 another deployment.
 
-- [ ] Record the published commit and both skill versions. Fetch both public
-  [core](https://www.skills.sh/jaredchu/context-docs/context-docs) and
-  [adoption](https://www.skills.sh/jaredchu/context-docs/adopt-context-docs) pages
-  before the refresh to establish their current content.
+- [ ] Record the published commit and each released skill version. Fetch the public
+  [core](https://www.skills.sh/jaredchu/context-docs/context-docs) page before the
+  refresh to establish its current content. Through v0.2.11, also fetch the
+  [adoption](https://www.skills.sh/jaredchu/context-docs/adopt-context-docs) page.
+  A release without that package records the listing's state as historical and
+  does not install it.
 - [ ] Snapshot existing installed skill files and symlinks, including resolved
   targets. Create a temporary project and temporary HOME; keep npm configuration,
   caches, temporary files and agent state there. Enforce filesystem writes within
@@ -61,17 +63,19 @@ another deployment.
 - [ ] In that isolated environment, run one install with the recorded CLI version:
 
   ```sh
-  skills add jaredchu/context-docs --skill context-docs adopt-context-docs --agent codex --yes --json
+  skills add jaredchu/context-docs --skill context-docs --agent codex --yes --json
   ```
 
-  Enable telemetry only in the child environment, preserving the user's existing
-  settings. Mark an automated run truthfully (`CI=1`; preserve agent detection).
-  Use project scope; do not run a global install or `skills update`. Compare all
-  installed package files with the release's tracked files, including both
-  `VERSION` files, excluding generated files such as Python bytecode.
+  Add `adopt-context-docs` to `--skill` only for a release that still ships it
+  (v0.2.11 and earlier). Enable telemetry only in the child environment,
+  preserving the user's existing settings. Mark an automated run truthfully
+  (`CI=1`; preserve agent detection). Use project scope; do not run a global
+  install or `skills update`. Compare all installed package files with the
+  release's tracked files, including each `VERSION` file, excluding generated
+  files such as Python bytecode.
 - [ ] Observe the original install telemetry response without replaying the event
   or changing its payload. HTTP 200 establishes request acceptance only.
-- [ ] Fetch both public pages again and compare their full rendered `SKILL.md`
+- [ ] Fetch the same public pages again and compare their full rendered `SKILL.md`
   text with the published release, including collapsed content. Account for
   Markdown rendering and omitted frontmatter; infer versions from matched content
   when the pages do not display them. Page availability, an unchanged introduction

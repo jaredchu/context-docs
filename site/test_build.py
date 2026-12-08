@@ -484,7 +484,8 @@ class LandingBuildTests(unittest.TestCase):
                     self.assertIn(text, main_path)
         guide = Structure()
         guide.feed(landing.render(landing.ROOT, 'getting-started.html'))
-        self.assertEqual([href for href, _ in guide.toc_links][-3:], ['#progress', '#local-only', '#questions'])
+        self.assertEqual([href for href, _ in guide.toc_links][-3:],
+                         ['#troubleshoot-setup-and-saved-context', '#local-only', '#questions'])
         for href, parent in guide.toc_links:
             self.assertEqual(parent, 'li', href)
             self.assertEqual(len(guide.ids.get(href[1:], [])), 1, href)
@@ -583,8 +584,21 @@ class LandingBuildTests(unittest.TestCase):
         rendered = unescape(landing.render(landing.ROOT, 'getting-started.html'))
         guide = (landing.ROOT / 'docs/getting-started.md').read_text(encoding='utf-8')
         heading = '## Local-only context (excluded from Git)'
-        self.assertIn(landing.fenced_section(guide, heading, 'text'), rendered)
+        prompt = landing.fenced_section(guide, heading, 'text')
+        self.assertIn(prompt, rendered)
+        self.assertTrue(prompt.startswith('Read .context/local/project-context.md'))
+        self.assertNotIn('adopt-context-docs', prompt)
         self.assertNotIn('auto-logging-prompt', rendered)
+        # Compatibility only: no new local-only setup prompt, but existing context and
+        # the wrapper alternative are described under the preserved anchor.
+        section = rendered[rendered.index('id="local-only"'):rendered.index('id="questions"')]
+        self.assertNotIn('adopt-context-docs', section)
+        for text in ['Already keep context out of Git?', 'untracked and ignored',
+                     'which file and why', 'wrapper project', 'access to both folders']:
+            self.assertIn(text, section)
+        local = guide.split(heading + '\n', 1)[1].split('\n## ', 1)[0]
+        self.assertNotIn('adopt-context-docs', local)
+        self.assertIn('wrapper project', local)
         original_read = Path.read_text
 
         def forbid_private_sources(path, *args, **kwargs):
@@ -596,13 +610,10 @@ class LandingBuildTests(unittest.TestCase):
         with patch.object(Path, 'read_text', forbid_private_sources):
             landing.render(landing.ROOT, 'getting-started.html')
 
-    def test_progress_prompt_uses_canonical_public_sources_in_the_guide(self):
-        readme = (landing.ROOT / 'README.md').read_text()
-        prompt = landing.fenced_section(readme, '### 4. Visualize progress in Markdown', 'text')
+    def test_progress_is_no_longer_promoted_but_its_anchors_remain(self):
         original_read = Path.read_text
         public_inputs = {
-            'README.md', 'examples/progress.md', 'docs/getting-started.md',
-            'skills/context-docs/VERSION', 'skills/adopt-context-docs/VERSION',
+            'README.md', 'docs/getting-started.md', 'skills/context-docs/VERSION',
             'site/index.html', 'site/getting-started.html',
         }
         public_inputs |= {'site/vendor/tabler/' + name + '.svg' for name in landing.ICONS}
@@ -614,26 +625,19 @@ class LandingBuildTests(unittest.TestCase):
         with patch.object(Path, 'read_text', public_sources_only):
             home = landing.render(landing.ROOT)
             guide = landing.render(landing.ROOT, 'getting-started.html')
-        self.assertNotIn(prompt, unescape(home))
-        self.assertIn('href="./getting-started/#progress"', home)
-        self.assertIn(prompt, unescape(guide))
-        self.assertIn('id="progress"', guide)
-
-    def test_guide_shows_the_canonical_visual_with_clickable_source_map(self):
-        example = landing.fenced_section((landing.ROOT / 'examples/progress.md').read_text(),
-                                         '## Example Markdown view', 'text')
-        rendered = landing.render(landing.ROOT, 'getting-started.html')
-        self.assertIn(example, unescape(rendered))
-        outside_diagrams = re.sub(r'<pre\b[^>]*>.*?</pre>', '', rendered, flags=re.S)
-        for anchor in ['source-goal-and-decisions', 'source-checks-and-open-work']:
-            self.assertIn('href="https://github.com/jaredchu/context-docs/blob/main/examples/progress.md#'
-                          + anchor + '"', outside_diagrams)
+        for page in [home, guide]:
+            self.assertEqual(page.count('id="progress"'), 1)
+            self.assertNotIn('progress-prompt', page)
+            self.assertNotIn('examples/progress.md', page)
+        self.assertNotIn('href="./getting-started/#progress"', home)
+        self.assertNotIn('href="#progress"', guide)
+        self.assertIn('docs/getting-started.md#progress-in-markdown', guide)
+        self.assertIn("Core 0.2.12 updates the project's existing context by default.", guide)
 
     def test_missing_required_examples_preserve_previous_public_artifact(self):
         original_read = Path.read_text
         cases = [('getting-started.html', marker) for marker in
-                 ['PROGRESS_PROMPT', 'PROGRESS_EXAMPLE', 'REFRESH_PROMPT',
-                  'VERIFY_RESUME_PROMPT', 'TROUBLESHOOT_PROMPT']]
+                 ['REFRESH_PROMPT', 'VERIFY_RESUME_PROMPT', 'TROUBLESHOOT_PROMPT']]
         cases += [('examples.html', marker) for marker in
                   ['DEMO_NOTES', 'DEMO_CONTEXT', 'DEMO_RESUME', 'EXAMPLE_BEFORE', 'EXAMPLE_AFTER']]
         for name, marker in cases:
@@ -708,16 +712,27 @@ class LandingBuildTests(unittest.TestCase):
                     package = 'Released' if released else 'Unreleased'
                     self.assertIn(f'{core} · {package}', landing.render(landing.ROOT, page))
 
-    def test_core_source_version_different_from_installed_version_is_unreleased(self):
-        readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')
-        install = landing.fenced_section(readme, '### Install in Codex', 'text')
-        published = re.search(r'^context-docs (\d+\.\d+\.\d+)\b', install, re.M)
-        self.assertIsNotNone(published, 'Missing published core version in the install instructions')
+    def test_previous_install_examples_and_source_prerelease_are_distinguished(self):
+        original_read = Path.read_text
+        retired = landing.ROOT / 'skills/adopt-context-docs'
+
+        def no_retired_package(path, *args, **kwargs):
+            self.assertNotIn(retired, [path, *path.parents])
+            return original_read(path, *args, **kwargs)
+
         source = (landing.ROOT / 'skills/context-docs/VERSION').read_text(encoding='utf-8').strip()
-        if source != published[1]:
-            for template in ('index.html', 'getting-started.html'):
-                with self.subTest(template=template):
-                    self.assertIn('Experimental · Unreleased', landing.render(landing.ROOT, template))
+        self.assertFalse(retired.joinpath('SKILL.md').exists())
+        with patch.object(Path, 'read_text', no_retired_package):
+            pages = [landing.render(landing.ROOT, name) for name in ('index.html', 'getting-started.html')]
+        for page in pages:
+            self.assertIn('Install: published v0.2.11', page)
+            self.assertIn(f'Source: Core {source}', page)
+        self.assertIn('v0.2.12 GitHub prerelease', pages[1])
+        readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')
+        for heading, language in [('### Install in Codex', 'text'), ('### Install in Claude Code', 'sh'),
+                                  ('### Install in Grok Build (experimental)', 'sh'),
+                                  ('### Install in Antigravity (experimental)', 'sh')]:
+            self.assertIn('v0.2.11', landing.fenced_section(readme, heading, language), heading)
 
     def test_missing_package_status_does_not_claim_a_release(self):
         original_read = Path.read_text
@@ -1139,7 +1154,7 @@ class LandingBuildTests(unittest.TestCase):
         html = landing.render(landing.ROOT, 'getting-started.html')
         page = parse(html)
         self.assertEqual(page.code['troubleshoot-prompt'], prompt)
-        section = html[html.index('id="troubleshoot-setup-and-saved-context"'):html.index('id="progress"')]
+        section = html[html.index('id="troubleshoot-setup-and-saved-context"'):html.index('id="local-only"')]
         disclosure = re.search(r'<details id="troubleshoot-prompt-details"[^>]*>.*?</details>', section, re.S)[0]
         self.assertNotRegex(disclosure.split('>', 1)[0], r'\bopen\b')
         self.assertIn('id="troubleshoot-prompt"', disclosure)
@@ -1361,7 +1376,7 @@ class LandingBuildTests(unittest.TestCase):
             self.assertIn(target, hrefs)
         self.assertIn('switching', page.ids)
         home = landing.render(landing.ROOT)
-        resume = home[home.index('id="resume-prompt"'):home.index('id="progress"')]
+        resume = home[home.index('id="resume-prompt"'):home.index('id="examples"')]
         self.assertIn('href="./examples/#switching"', resume)
         self.assertIn('Keep project context<br> <span>in Markdown.</span>', home)
         for fragment in ['demo', 'demo-source-notes', 'example']:

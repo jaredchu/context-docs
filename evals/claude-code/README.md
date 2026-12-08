@@ -14,6 +14,11 @@ scratch writes retain their original scores. New observations do not retroactive
 prove what earlier sessions loaded. Earlier authentication, input-contamination,
 parser and factual failures also remain recorded without rescoring.
 
+The trajectories target the published two-package workflow. Since core 0.2.12
+retired `adopt-context-docs`, `smoke.py` and `paired.py` install that pair from
+tag v0.2.11 through [the adoption harness helper](../adoption/historical.py) and
+record its provenance in the protocol; they never copy the working tree.
+
 This is a smoke test, not a comparison: there is no ordinary-maintenance arm, no
 reader phase and one attempt per session. It can show that the skill loads and
 behaves acceptably on this client, or that it does not. It cannot establish

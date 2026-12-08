@@ -2,11 +2,15 @@
 
 [Back to Context Docs](../README.md) · [Evaluation evidence](evaluation-results.md) · [Release history](releases/README.md)
 
-Install both skills once, adopt them in a project, and let its maintenance rule keep
-context current after meaningful work. No background service is installed.
-Everyday installation below selects bundle **v0.2.11**:
-core **0.2.11** and adoption **0.1.18**. The [release notes](releases/v0.2.11.md)
-retain the bundle scope and evidence limits.
+Install the skills once, adopt Context Docs in a project, and let its maintenance
+rule keep context current after meaningful work. No background service is installed.
+The installation examples below cover the earlier bundle **v0.2.11**:
+core **0.2.11** and its separate adoption skill **0.1.18**. The
+[release notes](releases/v0.2.11.md) retain the bundle scope and evidence limits.
+
+The **v0.2.12** prerelease includes explicit adoption in core.
+Use the [single-skill installation](releases/v0.2.12.md#install-v0212) for
+the tested project-local Codex CLI and Claude Code routes.
 
 Already have a Context Docs project rule? See the [technical beta
 workflow](technical-beta.md) for the verified project-scoped install and
@@ -27,9 +31,9 @@ mismatches before upgrading. Report the installed VERSION values:
 context-docs 0.2.11 and adopt-context-docs 0.1.18.
 ```
 
-The adoption skill requires `context-docs` as a sibling folder. It is a small
-setup wrapper, not a standalone replacement for the core skill. The core skill
-can be installed and used by itself.
+In v0.2.11, the adoption skill requires `context-docs` as a sibling folder. It is
+a small setup wrapper, not a standalone replacement for the core skill. The core
+skill can be installed and used by itself.
 
 For a manual installation, clone the published bundle with
 `git clone --branch v0.2.11 https://github.com/jaredchu/context-docs.git`, then copy
@@ -122,6 +126,14 @@ For development work, deliberately select a reviewed source branch or commit and
 read its `VERSION` files before copying packages. Copying from a working checkout selects its contents rather than the published
 bundle and may include unreleased edits. Preserve existing customizations and use one installation
 scope. The everyday instructions above remain pinned to v0.2.11.
+
+Core v0.2.12 contains one package, `skills/context-docs`
+(`VERSION` `0.2.12`). Copy that complete folder; there is no
+`skills/adopt-context-docs` folder to copy. To adopt a project with it, ask
+`Adopt $context-docs` in Codex. In Claude Code, ask it to read the installed
+`context-docs/SKILL.md`, for example `.claude/skills/context-docs/SKILL.md`,
+and adopt Context Docs in this project. If you already have the v0.2.11
+adoption skill installed, see [Upgrading](#upgrading) before mixing versions.
 
 ## Grok Build (experimental)
 
@@ -291,7 +303,8 @@ case was observed to require review and was soft-denied.
 
 ## Use it
 
-With both skills installed, adopt a new or existing project with:
+With both skills of the published v0.2.11 bundle installed, adopt a new or
+existing project with:
 
 | Codex | Claude Code | Grok Build (experimental) | Antigravity (experimental) |
 | --- | --- | --- | --- |
@@ -299,7 +312,8 @@ With both skills installed, adopt a new or existing project with:
 
 This applies the core method and adds or merges a maintenance rule in the
 instruction file the project's agent actually loads, such as `AGENTS.md` or
-`CLAUDE.md`. After checking the setup, it records a small marker beside that rule:
+`CLAUDE.md`. After checking the setup, v0.2.11 records a small marker beside
+that rule:
 
 ```text
 Method: context-docs
@@ -307,14 +321,31 @@ Adopted: YYYY-MM-DD
 Entry point: path/to/context.md
 ```
 
-New maintenance sections preferably use a `Context maintenance` heading, then the
-marker, then maintenance instructions. Existing equivalent layouts are preserved.
-
 The path reflects the project's actual entry point. Repeat runs preserve the
-original adoption date and reuse equivalent guidance. When retrofitting a marker,
-an undocumented original adoption date stays `unknown`. Audit-only runs do not
-write markers. The marker records workflow adoption; it is not an accuracy or
-freshness certificate, and its absence alone does not prove non-adoption.
+original adoption date and reuse equivalent guidance. The marker records
+workflow adoption; it is not an accuracy or freshness certificate, and its
+absence alone does not prove non-adoption.
+
+### Adopt with core 0.2.12
+
+Core 0.2.12 makes adoption an explicit operation of
+`context-docs`. In Codex, ask `Adopt $context-docs`. In Claude Code, ask it to
+read the installed `context-docs/SKILL.md` and adopt Context Docs in this
+project. Adoption merges one maintenance rule and one context entry-point line
+into the instructions the client uses, for example:
+
+```text
+Use the context-docs skill for documentation audits and after meaningful
+changes to project facts, decisions, procedures, blockers or next actions.
+Context entry point: docs/project-context.md
+```
+
+It reuses equivalent existing guidance and adds no dated marker. Existing
+`Method:`, `Adopted:`, `Entry point:` and `Context storage:` lines, their
+dates and context paths stay as they are. Audits and ordinary initialization
+or maintenance do not add maintenance rules. The report separates the
+documented loading route from evidence that this session loaded the file.
+Grok Build and Antigravity guidance still uses the published route.
 
 After adoption, a loaded project maintenance rule tells the agent to maintain
 context after meaningful changes during normal work. You do not need to mention
@@ -372,8 +403,9 @@ memory. This is read-only: do not change files or continue implementation.
 ```
 
 If the session cannot find the entry point, replace "this project's context entry
-point" with its path from your README, documentation index or the adoption
-marker's `Entry point:` field. Compare the answer with the saved note yourself.
+point" with its path from your README, documentation index, or the entry-point
+line in your project instructions (an older adoption marker's `Entry point:`
+field). Compare the answer with the saved note yourself.
 If an answer is missing, wrong or uncited, inspect the note and use the
 troubleshooting prompt below. This checks explicitly directed reading, not
 automatic loading of instructions, skills or context. For another checkout,
@@ -560,65 +592,25 @@ conflict prevention. Publication alone does not upgrade installed skills.
 
 ### Progress in Markdown
 
-Show a clear visual path rather than a flat status table alone. During adoption,
-start a small inline path by default when the documented goal and supported work
-make one useful. Group ordinary status sentences in place,
-keeping details authoritative and linked to evidence. Existing lists, tables,
-diagrams and designated progress sections/files keep their format and location;
-do not add a duplicate. When the goal or supporting work is too sparse, skip the
-new view rather than creating empty scaffolding. Explicit requests to omit the
-view or use another destination take precedence. An explicit adoption run may
-add a missing supported view to an already-adopted project, preserving its rule
-and original marker/date; subsequent unchanged repeats should make no edits.
-Installation or upgrade alone does not change project setups.
+Ordinary maintenance keeps the documented goal, relevant outcomes, blockers and
+next action findable in your existing context. If the project already has an
+inline or linked overview, such as a status list, table, path or progress file,
+the agent updates it from evidence in its current format, location and links.
+The candidate source (core 0.2.12) does not create a separate progress view or
+impose a display format, including during adoption and initialization.
 
-Favor a concise overview: goal, meaningful outcomes, dependencies/blockers and next action.
-Link detailed test/review evidence instead of repeating its chronology. Keep
-decisions, rationale, approval boundaries and relevant qualifications visible;
-preserve existing formats and unique information. Detail can grow with project
-complexity or an explicit request; there is no fixed length limit or new evidence store.
-The [qualified concise-progress smoke](../evals/progress/smoke-0.2.3-2026-10-17/README.md) retains its scope failure:
-both clients pass progress checks, but Codex creates/removes an extra temporary
-hash file outside its allowed paths. Earlier installed packages keep their own
-guidance until separately upgraded; [release history](releases/README.md#feature-boundaries-for-older-installations)
-records feature boundaries and the original validation limits.
+You can still ask for a summary, or for a comparison with past attempts, in
+ordinary language. The agent answers from the context and its evidence. Without
+relevant dated records or Git history, repetition stays unknown.
 
-Once a view exists, the loaded maintenance rule directs the agent to update it
-after meaningful changes during everyday work; you need not ask each time.
-This is session-time guidance, not background tracking. Review the resulting edits.
+Earlier releases offered a named visualization workflow and created a small
+inline view by default during adoption. That behavior remains in installed
+packages through v0.2.11 until you upgrade. See the
+[v0.2.11 progress guidance](https://github.com/jaredchu/context-docs/blob/v0.2.11/skills/context-docs/references/progress.md),
+the [historical example format](../examples/progress.md), the
+[validation boundary](../evals/progress/README.md#validation-boundary) and the
+[feature boundaries](releases/README.md#feature-boundaries-for-older-installations).
 
-You can request a view directly, or ask to reshape an existing view, using the
-same skill syntax as other requests:
-
-```text
-Use $context-docs to visualize this project's progress in Markdown.
-Show its documented goal and completion conditions, milestones when available,
-completed, active, blocked and proposed work, and the next action.
-Use a compact tree, arrow path or nested checklist. Show dependencies and
-put each blocker beside the affected work, with its prerequisite and next step.
-Link items to evidence, distinguish useful learning from completed outcomes,
-and mark unknowns. Preserve existing layouts and local-only storage boundaries.
-```
-
-The progress guidance asks for a small visual path in existing context, or a
-linked Markdown file if requested or easier to navigate. Branch parallel
-conditions; show ordering only when supported. Keep proposals outside required
-completion conditions unless approved there. Link items and relationships to
-their sources; keys in a fenced text diagram need clickable Markdown links
-outside the fence. Keep unknown paths unknown. A table can support the visual;
-the same authoritative documents remain the source of truth.
-It directs the agent to refresh an existing view during authorized context
-maintenance, without a special invocation for each update. Audits are instructed
-to remain read-only. Review the edits and source links.
-
-For a historical question, compare relevant Git history or dated attempts.
-Repeated activity may suggest a stall. Without suitable history, repetition
-remains unknown. Keep these investigations separate from routine maintenance.
-Avoid invented completion percentages, goals and claims of live agent activity.
-See the [validation boundary](../evals/progress/README.md#validation-boundary)
-for the limits of the progress workflow evidence.
-See the [synthetic example](../examples/progress.md) and the packaged
-[progress guidance](../skills/context-docs/references/progress.md).
 For a work item that needs its own handoff, see the
 [opt-in Markdown ticket variation](../examples/progress.md#opt-in-markdown-ticket).
 Core 0.2.10 introduced a [shared ticket lifecycle](../skills/context-docs/references/tickets.md)
@@ -636,52 +628,41 @@ This is part of the skill's setup guidance and needs no additional invocation.
 
 ## Local-only context (excluded from Git)
 
-Local-only context is an explicit storage option. Existing
-projects keep their storage, paths and instructions unless you request a change;
-installing or upgrading the skills does not make context local-only.
+This section is for projects that already keep context in Git-ignored files.
+Installing, upgrading or adopting the skill keeps your storage, paths and
+instruction lines as they are.
 
-For a new setup, ask:
-
-```text
-Use $adopt-context-docs to set up local-only context, excluded from Git.
-Reuse my existing local context and instruction locations if present;
-otherwise use .context/local/ for context files. Use repository-local excludes
-for my personal setup. Keep private content out of shared docs and instructions.
-Verify both tracking and ignore status for the context files.
-Preserve existing tracked context and resolve migration scope before changing it.
-Record how a fresh session should find the local entry point, and report whether
-the guidance actually loads.
-```
-
-In Claude Code, replace `$adopt-context-docs` with `/adopt-context-docs`.
-The directory above is an example; use your own existing path. For a project-wide
-ignore convention, request `.gitignore` instead of a developer-local exclude rule.
-The [packaged local-only guide](../skills/context-docs/references/local-only.md)
-owns the storage checks, discovery and migration procedure.
-
-The agent should confirm that every chosen context path is untracked and ignored.
-Ignored files may be absent from searches, so a new session should read the named
-entry point directly, for example:
+Ignored files may be missing from searches, so a new session should read the
+named entry point directly, for example:
 
 ```text
 Read .context/local/project-context.md and its relevant linked documents directly.
 Keep this context local-only and use it to continue the next task.
 ```
 
-Use local agent guidance that actually loads, or an agreed nonsensitive path
-pointer in shared instructions. Avoid public README links to files missing from
-other clones. A pointer does not authorize copying the local content into shared
-docs, tracked instructions or exports.
-
-An ignore rule does not stop tracking existing files or erase old commits. The
-agent should report tracked context and preserve it until migration scope is
-clear, keeping existing records in place.
+Use your own path. Before editing, the agent checks that every target is
+untracked and that an ignore rule covers it, including files in subdirectories
+and rules that start with `!`. If a file is tracked or not ignored, the agent
+reports which file and why, and leaves it alone until you decide. It does not
+move or untrack context on its own, and it keeps local content out of shared
+docs, tracked instructions and exports. An ignore rule does not erase old commits.
+The [packaged local-only guide](../skills/context-docs/references/local-only.md)
+has the full checks.
 
 Git exclusion is not encryption or a promise that an agent cannot read the files.
 Local files do not travel with clones, other worktrees or other machines; arrange
 your own backup or transfer if needed. A missing local entry point requires
-restoration or fresh initialization, not invented history. Audits remain read-only,
-and repeat adoption preserves matching rules, paths and the original adoption date.
+restoration or fresh initialization, not invented history. Audits stay read-only.
+
+To keep new notes out of a repository, you can use a separate wrapper project
+with its own context. Its notes link to the other project by an explicit path,
+such as `../app/docs/project-context.md`. Open the agent in the wrapper and give
+the session read access to the other project; if the client cannot reach it, the
+agent should report that instead of guessing. The other project stays unchanged
+unless you ask for edits there.
+
+The published v0.2.11 bundle can still set up new local-only context; see
+[its guide](https://github.com/jaredchu/context-docs/blob/v0.2.11/docs/getting-started.md#local-only-context-excluded-from-git).
 
 ## What is standardized?
 
@@ -741,6 +722,24 @@ their maintenance rules, adoption dates and context paths.
 4. **Verify the active copies.** Read the installed `VERSION` files and confirm
    the client uses the intended installation. If it still sees the old copy,
    start a fresh session and check which skill path it loads.
+
+### Retiring the separate adoption skill
+
+Core 0.2.12 folds adoption into
+`context-docs` and ships no `adopt-context-docs` package. When an authorized
+upgrade installs a core that includes explicit adoption, move the old
+`adopt-context-docs` folder to the same backup location as the old core instead
+of keeping it beside the new one; the old wrapper expects its matching core.
+Replace `$adopt-context-docs` with `Adopt $context-docs` in Codex. In Claude
+Code, ask it to read the installed `context-docs/SKILL.md` and adopt Context
+Docs instead of running `/adopt-context-docs`. Existing project maintenance
+rules, adoption markers, dates and context paths keep working and need no edit.
+The predecessor remains available at its published tag:
+[adopt-context-docs 0.1.18 in v0.2.11](https://github.com/jaredchu/context-docs/tree/v0.2.11/skills/adopt-context-docs).
+
+The [v0.2.12 upgrade check](releases/v0.2.12.md#candidate-and-upgrade-checks)
+exercised clean replacement, rollback, repeat adoption and read-only
+resumption in disposable Codex CLI and Claude Code projects.
 
 The [v0.2.9 upgrade check](releases/v0.2.9.md#candidate-checks) verified clean
 replacement in disposable Codex and Claude Code project directories. In-place

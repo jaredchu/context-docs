@@ -130,8 +130,10 @@ def prepare(destination):
               'model_trials': 0, 'sessions': len(cases['sessions']),
               'subject_seconds': sum(c['seconds'] for c in cases['sessions']),
               'baseline_revision': BASELINE, 'candidate_revision': source.stdout.decode().strip(),
+              # Core 0.2.12 retired adopt-context-docs; record only packages the candidate ships.
               'candidate_versions': {n: candidate['skills/' + n + '/VERSION'].decode().strip()
-                                     for n in ('context-docs', 'adopt-context-docs')},
+                                     for n in ('context-docs', 'adopt-context-docs')
+                                     if 'skills/' + n + '/VERSION' in candidate},
               'plan_sha256': digest((REPO / 'docs/v1.0.0-validation-plan.md').read_bytes()),
               'candidate_approved': False, 'package_delta_from_v0.1.9': delta,
               'packages': manifests,

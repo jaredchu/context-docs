@@ -13,8 +13,13 @@ explicitly load the adoption skill; automatic selection is not tested.
 
 ## Reproduce
 
-For the exact published v0.1.0 run, use commit `d0febcf`. Current builds use the
-current installed-source package; historical results retain their frozen hashes.
+For the exact published v0.1.0 run, use commit `d0febcf`. Core 0.2.12 retires the
+separate adoption package and adds no dated marker, so current builds read the
+published v0.2.11 pair from its Git tag through [historical.py](historical.py),
+never from the working tree. Each manifest records the tag, commit and file
+hashes under `historical_source`. The tag must be available locally; CI fetches
+tags. Historical results retain their frozen hashes. These cases do not evaluate
+the candidate's explicit adoption operation.
 
 Requires the same Docker, uv and subscription-login setup as the
 [core suite](../suite/README.md). Choose fresh output directories for each run.

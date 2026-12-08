@@ -68,7 +68,7 @@ assessment does not invent one.
 | Standing project instructions | Adoption adds or reuses a maintenance rule in loaded AGENTS.md/CLAUDE.md | An authorized persistent edit, requiring disclosure and instruction-hierarchy review; uninstalling a plugin leaves the project rule in place |
 
 The canonical [core skill](../skills/context-docs/SKILL.md),
-[adoption skill](../skills/adopt-context-docs/SKILL.md) and
+[adoption skill](https://github.com/jaredchu/context-docs/blob/v0.2.5/skills/adopt-context-docs/SKILL.md) and
 [audience/destination guidance](../skills/context-docs/references/standard.md#audience-and-destination)
 establish those workflow boundaries. They do not override Anthropic policy.
 The host agent may process content through its own service; absence of a separate

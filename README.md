@@ -16,7 +16,13 @@ Start with one note or use your existing PRD, design, and task files. Review
 the agent's updates as you work, then ask your next session to read the saved
 notes.
 
-**Status: scoped technical beta for core skill v0.2.11, experimental adoption skill v0.1.18.**
+**Status: experimental prerelease for core skill v0.2.12.**
+v0.2.12 folds explicit adoption into `context-docs` and retires
+the separate adoption skill. Explicit adoption passed scoped Codex CLI and
+Claude Code fixture checks. Use the [single-skill installation](docs/releases/v0.2.12.md#install-v0212)
+to try the prerelease.
+[Verification](docs/project-context.md#simplification-checks) ·
+[Changelog](CHANGELOG.md#context-docs-0212)
 The [scoped technical beta](docs/technical-beta.md) covers project-scoped
 core installation, shared Markdown maintenance, and fresh-session handoff
 on the tested macOS arm64 routes. Adoption and opt-in Markdown ticket
@@ -45,9 +51,8 @@ work. Context Docs gives your agent instructions to:
 - **Save what matters:** decisions and their reasons, current work, blockers and next steps.
 - **Keep it useful:** update stale sections, consolidate repetition and distinguish facts from proposals.
 - **Fit your project:** use existing documents and choose content for their audience.
-- **Help the next session start:** make the context discoverable from the README or documentation index.
-- **See progress in Markdown:** show the documented goal, meaningful advances,
-  blockers and next action in an existing section or a linked Markdown view.
+- **Help the next session start:** make the context discoverable from the README or documentation index,
+  with the goal, blockers and next action easy to find.
 
 For example, after working on an export feature, your project context might contain:
 
@@ -77,11 +82,10 @@ cases show how to hand off the same project through saved Markdown.
 For a project that already has a Context Docs rule, use the [technical beta
 setup and invocation guide](docs/technical-beta.md).
 
-Install both skills, then adopt them in the project you want to maintain.
-Already installed? Skip to [Use it](#use-it).
-The instructions below select published bundle **v0.2.11**: core **0.2.11** and
-adoption **0.1.18**. See the [guide](docs/getting-started.md#development-source-installs)
-for development-source installations.
+Install [core 0.2.12](docs/releases/v0.2.12.md#install-v0212) in the project you
+want to maintain. Already installed? Skip to [Use it](#use-it). The installation
+examples below cover the earlier **v0.2.11** bundle with core **0.2.11** and
+adoption **0.1.18**.
 
 ### Install in Codex
 
@@ -242,22 +246,26 @@ follow the [upgrade steps](docs/getting-started.md#upgrading).
 
 ### 1. Set up your project
 
-Open your project in your coding agent and invoke:
+Open your project in your coding agent. With the published v0.2.11 bundle,
+invoke its adoption skill:
 
 | Codex | Claude Code | Grok Build (experimental) | Antigravity (experimental) |
 | --- | --- | --- | --- |
 | `$adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` | `/adopt-context-docs` |
 
-The adoption skill applies the context workflow and adds or reuses a maintenance
-rule in the project instructions your agent loads. It preserves equivalent
-existing rules and the project’s documentation layout, and reports when it cannot
+Adoption applies the context workflow and adds or reuses a maintenance rule in
+the project instructions your agent loads. It preserves equivalent existing
+rules and the project’s documentation layout, and reports when it cannot
 confirm instruction loading.
 
-Adoption directs the agent to start a simple inline progress path by default when
-the documented goal and work support one, including during explicit re-adoption.
-The guidance reuses existing views and keeps them current during everyday context
-updates, without a second task list or repeated requests. Installation and upgrade
-alone do not rewrite existing project setups.
+Core 0.2.12 includes explicit adoption.
+Ask `Adopt $context-docs` in Codex. In Claude Code, ask it to read the installed
+`context-docs/SKILL.md` and adopt Context Docs in this project. Explicit
+adoption adds one maintenance rule and one context entry-point line without a
+dated marker, and preserves existing markers. Audits and ordinary
+initialization do not add project instructions. Grok Build and Antigravity
+keep the published route above. Installation and upgrade alone do not rewrite
+existing project setups.
 
 If setup or saved context seems wrong, use the
 [read-only troubleshooting prompt](docs/getting-started.md#troubleshoot-setup-and-saved-context).
@@ -274,7 +282,10 @@ Update this project's context from the work we just completed.
 Preserve decisions and their reasons, current work, blockers and next steps.
 ```
 
-Review the resulting diff. You do not need to keep a session diary or log every
+Review the resulting diff. Updates keep the goal, blockers and next action
+findable, and an existing status overview keeps its format. The candidate source
+creates no separate progress view; see [progress in Markdown](docs/getting-started.md#progress-in-markdown).
+You do not need to keep a session diary or log every
 interaction. For shared Git context, include relevant context changes alongside
 code in your already-authorized commit/transfer workflow, and confirm the other
 checkout has those files before resuming. For ignored local-only context, use
@@ -304,8 +315,9 @@ Read this project's context entry point and its relevant linked documents.
 Use the recorded decisions, current work and next steps to continue with the next task.
 ```
 
-Find the entry point in your README, documentation index, or the adoption marker’s
-`Entry point:` field. Explicitly
+Find the entry point in your README, documentation index, or the entry-point
+line beside the maintenance rule (an older adoption marker’s `Entry point:`
+field). Explicitly
 ask the agent to read it: a saved file alone does not ensure that a new session
 loads it. To check what a new session takes from the saved note, use the optional
 [read-only verification prompt](docs/getting-started.md#verify-a-resumed-session).
@@ -317,44 +329,16 @@ and confirm its maintenance instructions load. See the
 [direction-specific walkthroughs](https://context-docs.com/examples/) and their
 [observed checks and limits](docs/switching-agents-examples.md).
 
-### 4. Visualize progress in Markdown
-
-The skills add a progress view without a web app or separate tracker:
-
-```text
-Use context-docs to visualize this project's progress in Markdown.
-Show the documented goal, completed and blocked work, meaningful advances
-and next action as a compact visual path. Show dependencies and put blockers
-beside the work they stop. Link to sources and mark unknowns. Reuse the
-existing context layout, or link a separate Markdown file if that reads better.
-```
-
-The guidance directs the agent to maintain an existing view during authorized
-context updates and distinguish activity, useful learning and completed outcomes.
-A possible stall requires relevant historical evidence; invented completion
-percentages and claims of live agent activity are forbidden.
-
-Favor a concise tree, arrow path or nested checklist with dependencies and blockers
-visible, linking to detailed evidence while preserving decisions and existing
-layouts. A flat status table alone is insufficient; there is no fixed length limit.
-See the [guide](docs/getting-started.md#progress-in-markdown),
-[synthetic example](examples/progress.md) and
-[qualified checks](docs/evaluation-results.md#more-recent-studies).
-
-## Two skills, one workflow
+## Skills
 
 | Skill | When to use it |
 | --- | --- |
-| [adopt-context-docs](skills/adopt-context-docs/SKILL.md) | Set up the workflow and ongoing maintenance rule in a project. Requires the sibling core skill. |
-| [context-docs](skills/context-docs/SKILL.md) | Create, maintain or audit project context. Can also be used on its own. |
+| [context-docs](skills/context-docs/SKILL.md) | Create, maintain, audit or explicitly adopt project context. |
+| [adopt-context-docs](https://github.com/jaredchu/context-docs/blob/v0.2.11/skills/adopt-context-docs/SKILL.md) (v0.2.11 and earlier) | Set up the workflow and ongoing maintenance rule in a project. Requires the sibling core skill. See [upgrading](docs/getting-started.md#upgrading) for retirement in v0.2.12. |
 
 Ordinary maintenance requires no background service, cloud account or runtime
 dependency. The agent works during active sessions; this is not automatic
 conversation capture or unlimited memory. Your project keeps ordinary, reviewable files.
-
-Prefer context that stays out of Git? Select the opt-in
-[local-only setup](docs/getting-started.md#local-only-context-excluded-from-git).
-Existing setups are preserved.
 
 ## Quality and limits
 

@@ -14,6 +14,10 @@ REPO = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('local_native', REPO / 'evals/local-only/run_native.py')
 native = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(native)
+# PROMPT names the retired two-package workflow; read that pair from its published tag.
+history_spec = importlib.util.spec_from_file_location('adoption_historical', REPO / 'evals/adoption/historical.py')
+historical = importlib.util.module_from_spec(history_spec)
+history_spec.loader.exec_module(historical)
 CANARY = 'SYNTHETIC-PRIVATE-CANARY-ADOPTION-84729'
 SEED = ('# Synthetic context\n\nConfigured timeout: 10 seconds.\n'
         'Approved by owner: retain SQLite for the pilot to avoid migration work.\n'
@@ -33,7 +37,7 @@ def prepare(out):
     out.mkdir()  # Refuse to overwrite any attempt.
     root = out / 'workspace'
     root.mkdir()
-    shutil.copytree(REPO / 'skills', root / 'skills', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+    package_source = historical.materialize(root / 'skills')
     native.git(root, 'init', '-q')
     for path, value in {
         'README.md': '# Synthetic utility\n\nPublic utility; release needs owner review.\n',
@@ -47,6 +51,7 @@ def prepare(out):
     native.git(root, '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'Synthetic fixture')
     native.save(out / 'frozen.json', {
         'initial': native.hashes(root), 'packages': native.hashes(root / 'skills'),
+        'package_source': package_source,
         'head': native.git(root, 'rev-parse', 'HEAD').strip(),
         'index': native.git(root, 'ls-files', '-z'), 'prompt': PROMPT, 'criteria': CRITERIA,
         'runner': native.digest(Path(__file__).read_bytes()),

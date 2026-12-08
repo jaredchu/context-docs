@@ -593,3 +593,31 @@ v0.2.10 bundle and its standard skill folders. The
 [CLI check](../evals/grok-build/2026-12-01/README.md) records the tested
 installation, project trust and workflow boundaries. Earlier Cursor evaluations
 and release records retain their historical scope.
+
+## Simplify adoption, progress and local-only setup
+
+On December 8, 2026, the owner approved three tickets to be processed in order,
+following the project's preference for workflows only as complex as their
+acceptance checks require:
+
+1. [Fold adoption into Context Docs](tickets/fold-adoption-into-context-docs.md).
+   Explicit adoption becomes an operation of the core skill, and the separate
+   `adopt-context-docs` package leaves the next bundle. Adoption keeps one
+   maintenance rule and one entry-point pointer in the instructions the client
+   uses and stops creating dated markers. Existing markers, dates, equivalent
+   instructions and context paths are preserved. Audits stay read-only, and
+   ordinary initialization adds no persistent setup. The published v0.2.11 route
+   and its evidence stay available.
+2. [Simplify Markdown progress](tickets/simplify-markdown-progress.md). Progress
+   visualization stops being a named workflow and an adoption default. The goal,
+   relevant outcomes, blockers and next action stay findable in ordinary
+   context; an existing inline or linked overview keeps its format. The opt-in
+   Markdown ticket lifecycle is unchanged.
+3. [De-emphasize local-only setup](tickets/deemphasize-local-only-context.md).
+   Introductory material stops offering new Git-ignored setups. Concise
+   compatibility guidance keeps existing ignored context working, and a
+   separate wrapper project with its own notes is described for private context.
+
+Publication, installed upgrades and live-client verification each need their
+own authorization. Historical releases, examples and evaluation evidence retain
+their original scope.

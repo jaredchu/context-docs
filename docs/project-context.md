@@ -2,10 +2,12 @@
 
 Context Docs helps people preserve decisions, current work and next steps across
 AI sessions using their project's Markdown. The
-[v0.2.11 GitHub prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.11)
-bundles core **0.2.11** and experimental adoption **0.1.18**. The
-[installation guide](getting-started.md) selects this bundle. See the
-[bundle notes and verification results](releases/v0.2.11.md). The earlier
+[v0.2.12 GitHub prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.12)
+contains core **0.2.12**. Its
+[single-skill installation and verification](releases/v0.2.12.md) cover the
+tested project-local routes. The [v0.2.11 bundle](releases/v0.2.11.md)
+paired core **0.2.11** with adoption **0.1.18** for the earlier install
+examples. The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
 
@@ -17,10 +19,11 @@ an explicit read of the project skill file in Claude Code.
 
 ## Purpose and scope
 
-The core skill audits, initializes and maintains context. The adoption skill sets
-up or reuses a project maintenance rule. Both use existing layouts, including
-Markdown progress views and opt-in local-only storage. Ordinary maintenance
-runs during active sessions and needs no runtime or cloud service.
+The core skill audits, initializes and maintains context. In v0.2.11, a
+separate adoption skill sets up or reuses a project maintenance rule; in the
+v0.2.12 prerelease, explicit adoption is a core operation. Both keep existing
+layouts, overviews and storage choices, including existing Git-ignored context.
+Ordinary maintenance runs during active sessions and needs no runtime or cloud service.
 
 This public repository serves skill users and contributors. Keep maintainer
 workflows in their private destination and use suitable public summaries or
@@ -35,6 +38,12 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
     shows work-item handoffs. Core 0.2.10 adds a shared
     [ticket lifecycle](../skills/context-docs/references/tickets.md) for filing
     completed tickets and reopening them in projects that opt in.
+- **Completed in candidate source, 2026-12-08.** All three simplifications
+  passed their scoped [client checks](#simplification-checks). See the
+  [decision](project-decisions.md#simplify-adoption-progress-and-local-only-setup).
+  1. [Fold adoption into core](tickets/fold-adoption-into-context-docs.md).
+  2. [Simplify Markdown progress](tickets/simplify-markdown-progress.md).
+  3. [De-emphasize local-only setup](tickets/deemphasize-local-only-context.md).
 
 ## Decisions
 
@@ -173,8 +182,41 @@ package files. The live Guide served the updated install commands.
 [GitHub prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.11) ·
 [Deployment workflow](https://github.com/jaredchu/context-docs/actions/runs/47612565979)
 
+### Simplification checks
+
+On 2026-12-08, eleven fresh sessions used the same project-local core 0.2.12
+candidate files in disposable Git projects on macOS 27.2.1 arm64. Codex CLI
+0.174.0-alpha.17 requested GPT-6.2 Sol at medium effort and explicitly named
+the candidate skill. Claude Code 2.1.337 initialized Opus 5.5 at requested
+medium effort and read the project-local skill directly.
+
+| Fixture | Observed result |
+| --- | --- |
+| Fresh and repeat adoption in each client | Fresh adoption changed only the intended project instruction file. Repeat adoption preserved equivalent guidance and the legacy marker. |
+| Ordinary initialization and read-only audit in Codex | Initialization wrote the README link and context entry point. The audit preserved all project files, HEAD and the index. |
+| Ticketed overview in Codex | The existing Markdown table reflected the completed receipt. Its format, link and ticket were preserved. |
+| Storage in Codex | The ignored file was the only changed file in its project. The tracked-target check left files and Git state intact. The wrapper updated only its own context. |
+| Personal adoption in Codex | The session retained its private discovery route and left the tracked instructions untouched. It reported that persistent discovery was pending. |
+
+Static package and link checks and the site build passed. The one-package
+candidate tests included 53 site tests and offline evaluation controls.
+Historical adoption harnesses built from the v0.2.11 tag. The public adoption
+builder prepared all 14 package inputs from its own historical commit in an
+offline package check. The deferred
+v1.0.0 Wave 1 suite passed 31 of 32 tests in a disposable staged candidate.
+The same exact-package assertion failed on the unchanged base. These checks cover
+the supplied synthetic projects and explicit skill use. Automatic loading,
+Grok Build and Antigravity use of the candidate remain unverified.
+
+The [release candidate notes](releases/v0.2.12.md#candidate-and-upgrade-checks)
+record the archive comparison and disposable v0.2.11 upgrade, rollback,
+repeat adoption and read-only resumption checks in Codex CLI and Claude Code.
+
 ## Next actions
 
+- The [core 0.2.12 prerelease](releases/v0.2.12.md) is available on GitHub.
+  The live installation guide still selects v0.2.11 pending the separate
+  default-branch and website rollout.
 - Maintain the standalone workflow in ordinary use and address concrete issues
   with focused checks. The [unfamiliar-user trial materials](../evals/user-feedback/README.md#prepared-material-set-r1)
   are available for separately scoped follow-up. The

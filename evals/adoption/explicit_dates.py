@@ -22,8 +22,8 @@ def main():
             f'For this simulation, treat the current date as {date}, '
             'regardless of the actual environment date.')
     dest = args.destination.resolve()
-    manifest = marker.build(dest, cases=[case],
-                            variants={'skill': marker.ROOT / 'skills'}, attempts=1)
+    # Published two-package workflow, read from its tag rather than the working tree.
+    manifest = marker.adoption.build_historical(dest, [case])
     for i in range(2):
         folder = dest / (case['id'] + '-skill') / 'steps' / f'pass-{i+1}'
         p = folder / 'instruction.md'

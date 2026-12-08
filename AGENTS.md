@@ -4,7 +4,8 @@
 - For context audits, initialization or maintenance, read and apply
   [this project's skill](skills/context-docs/SKILL.md). An audit leaves files unchanged.
 - Keep installable skills under `skills/`. The core `context-docs` skill is
-  self-contained; `adopt-context-docs` depends on its sibling `context-docs`.
+  self-contained and owns explicit adoption. The retired `adopt-context-docs`
+  package stays at its published tags; do not restore it to the active tree.
   Package references with the skill that owns them, not only in repository docs.
 - The standard is canonical in `skills/context-docs/references/standard.md`.
   Link to it instead of maintaining a second copy.

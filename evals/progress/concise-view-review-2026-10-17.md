@@ -5,7 +5,7 @@ Claude Opus 5.5 performs bounded read-only artifact review.
 
 ## Change and checks
 
-The [core progress guide](../../skills/context-docs/references/progress.md#keep-the-overview-concise)
+The [core progress guide](https://github.com/jaredchu/context-docs/blob/v0.2.3/skills/context-docs/references/progress.md#keep-the-overview-concise)
 owns the preference for a small overview with linked canonical evidence. Adoption
 follows it. Preserve decisions/rationale, blockers, approval boundaries, relevant
 qualifications and existing layouts; no fixed line limit, template or new evidence

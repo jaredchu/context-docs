@@ -13,6 +13,9 @@ has no /output directory and uses its own skill locations.
 
 Mechanical checks and skill invocation are recorded here. Semantic review is
 separate and must be supplied explicitly, as in every other study.
+
+The trajectories target the published two-package workflow. Packages come from
+the immutable tag recorded in evals/adoption/historical.py, not the working tree.
 """
 import argparse
 import hashlib
@@ -66,8 +69,20 @@ def load(name, path):
 routing = load('routing_cases', ROOT / 'evals/adoption/instructions.py')
 adoption = load('adoption_cases', ROOT / 'evals/adoption/build.py')
 marker = load('marker_cases', ROOT / 'evals/adoption/marker.py')
+historical = adoption.historical
 
 SKILLS = ('context-docs', 'adopt-context-docs')
+_SOURCE = {}
+
+
+def skills_root():
+    """The published pair these trajectories target, materialized once per process."""
+    if 'path' not in _SOURCE:
+        _SOURCE['temporary'] = tempfile.TemporaryDirectory()
+        root = Path(_SOURCE['temporary'].name) / 'skills'
+        _SOURCE['provenance'] = historical.materialize(root)
+        _SOURCE['path'] = root
+    return _SOURCE['path']
 INSTALL = '.claude/skills'
 # Claude Code invokes a skill as a slash command or selects it from the
 # description. Both paths are exercised: named for routing, unnamed for discovery.
@@ -145,8 +160,9 @@ def trajectories():
 
 
 def installed_files():
-    return {f'{INSTALL}/{path.relative_to(ROOT / "skills")}': hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((ROOT / 'skills').rglob('*'))
+    source = skills_root()
+    return {f'{INSTALL}/{path.relative_to(source)}': hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(source.rglob('*'))
             if path.is_file() and '__pycache__' not in path.parts
             and path.suffix not in ('.pyc', '.pyo')}
 
@@ -155,7 +171,7 @@ def install_skills(destination):
     # Test imports can create bytecode beside the optional helper. It is not
     # package content and must not enter frozen text fixtures or their manifest.
     for name in SKILLS:
-        shutil.copytree(ROOT / 'skills' / name, destination / INSTALL / name,
+        shutil.copytree(skills_root() / name, destination / INSTALL / name,
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
 
 
@@ -296,8 +312,9 @@ def build(destination, model=None, trajectory_ids=None):
     protocol = dict(kind='claude-code-smoke', schema_version=2, model=model or 'client default',
                     client='claude-code', cli_version=subprocess.run(['claude', '--version'],
                     capture_output=True, text=True).stdout.strip(),
-                    skills={name: (ROOT / 'skills' / name / 'VERSION').read_text().strip() for name in SKILLS},
+                    skills={name: (skills_root() / name / 'VERSION').read_text().strip() for name in SKILLS},
                     installed_files=installed_files(), allowed_tools=TOOLS,
+                    package_source=_SOURCE.get('provenance'),
                     session_timeout_seconds=600,
                     setting_sources='project', permission_mode='acceptEdits',
                     user_claude_md_present=(Path.home() / '.claude/CLAUDE.md').exists(),

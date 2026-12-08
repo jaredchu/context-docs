@@ -9,16 +9,16 @@ enough. Projects can use this workflow through their normal Context Docs rule.
 
 Record scope, completion criteria, status and the next action in the ticket.
 Include the blocker and what would unblock it when relevant. Link the ticket from
-the existing progress view where it helps someone resume. Label proposals as
-proposed. Update task details in the ticket and project outcomes in the progress
-view. Keep audits read-only.
+the existing context or overview where it helps someone resume. Label proposals as
+proposed. Update task details in the ticket and project outcomes where the project
+records them. Keep audits read-only.
 
 ## Close and file
 
 Close when the ticket's completion criteria have been met. Record the outcome
 and link its evidence. Remove the link from active work and retain any references
 needed to understand project outcomes or find the closed ticket. Refresh the
-progress view if the project-level outcome changes.
+project-level context or overview if the outcome changes it.
 
 Move completed tickets into a `done/` subfolder of the existing ticket directory
 when requested or when the project already uses that convention. For a project

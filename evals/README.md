@@ -350,7 +350,8 @@ editor, interactive sessions, fresh installation or repeatability.
 The [Markdown progress scenarios](progress/README.md) cover source-backed views,
 outcomes versus learning/activity, optional linked files, repeat maintenance,
 unknowns, local-only storage and read-only audits. They are authored cases for
-the development feature, not completed native evaluations.
+the feature as published through v0.2.11, not completed native evaluations. The
+unreleased core 0.2.12 candidate retires that feature.
 
 ## Refresh after outside work
 
@@ -378,10 +379,14 @@ adoption finding: old notes report a 10-second timeout while configuration sets
 20. Its controls reject stale copying and loss of decisions, blockers or the
 local sharing boundary; native trials and semantic review are reported separately.
 
-Use the [adoption regression](adoption/README.md) for `adopt-context-docs` changes.
-It checks initial adoption and repeated use on projects with no documentation and
-with existing rules, a custom layout and uncommitted work. Core maintenance studies
-do not establish the adoption wrapper's behavior.
+The [adoption regression](adoption/README.md) covers the published
+`adopt-context-docs` workflow. It checks initial adoption and repeated use on
+projects with no documentation and with existing rules, a custom layout and
+uncommitted work. Core 0.2.12 retires that package, so these builders, the
+[Claude Code smoke test](claude-code/README.md) and the source-selection runner
+read the v0.2.11 pair from its published tag and record its provenance. They do
+not evaluate the candidate's explicit adoption, which has no harness here yet.
+Core maintenance studies do not establish adoption behavior.
 
 ## Optional event journal
 

@@ -9,6 +9,38 @@ from unittest.mock import patch
 import run
 
 
+class PinnedPackageControls(unittest.TestCase):
+    def test_pinned_inventory_matches_its_own_working_tree(self):
+        files = {
+            'skills/adopt-context-docs/SKILL.md': b'old adoption\n',
+            'skills/context-docs/references/event-journal.md': b'old journal\n',
+        }
+
+        def git(command, *, cwd):
+            self.assertEqual(cwd, root)
+            if command[1] == 'ls-tree':
+                self.assertIn(run.PACKAGE_COMMIT, command)
+                return ('\0'.join(files) + '\0').encode()
+            self.assertEqual(command[1], 'show')
+            commit, relative = command[2].split(':', 1)
+            self.assertEqual(commit, run.PACKAGE_COMMIT)
+            return files[relative]
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative, content in files.items():
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+            with patch.object(run, 'ROOT', root), patch.object(run.subprocess, 'check_output', git):
+                self.assertEqual(run.pinned_packages(), {
+                    '.claude/' + relative: content.decode() for relative, content in files.items()
+                })
+                (root / 'skills/adopt-context-docs/SKILL.md').unlink()
+                with self.assertRaisesRegex(ValueError, 'Working package differs from pinned baseline'):
+                    run.pinned_packages()
+
+
 class GraderControls(unittest.TestCase):
     def setUp(self):
         self.initial = {'CLAUDE.md': run.NEW, 'README.md': '# Upstream\n',

@@ -7,7 +7,8 @@ second copy. Client loading rules are external behavior: these fixtures state
 which file is in effect in the request, rather than detecting a client.
 
 This builder runs static grader controls only. Model sessions and semantic
-review must be executed and reported separately.
+review must be executed and reported separately. The cases target the published
+two-package workflow; packages come from the tag recorded in historical.py.
 """
 import argparse
 import hashlib
@@ -127,7 +128,8 @@ def main():
     args = parser.parse_args()
     checks = controls()
     dest = args.destination.resolve()
-    manifest = build(dest, cases=CASES, variants={'skill': ROOT / 'skills'}, attempts=1)
+    manifest = adoption.build_historical(dest, CASES)
+    packaged = manifest['historical_source']['files']
     for case in CASES:
         for i in range(len(case['steps'])):
             task = dest / (case['id'] + '-skill')
@@ -142,12 +144,8 @@ def main():
             spec = json.loads(p.read_text()); spec['allow_noop'] = i > 0
             spec['external_reference_roots'] = ['/opt/context-docs']
             spec['external_references'] = {
-                '/opt/context-docs/' + str(source.relative_to(ROOT / 'skills')):
-                    hashlib.sha256(source.read_bytes()).hexdigest()
-                for source in sorted((ROOT / 'skills').rglob('*')) if source.is_file()}
+                '/opt/context-docs/' + name: digest for name, digest in packaged.items()}
             p.write_text(json.dumps(spec, indent=2) + '\n')
-    manifest['adoption_files'] = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                                 for p in sorted((ROOT / 'skills/adopt-context-docs').rglob('*')) if p.is_file()}
     manifest['instructions_builder_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     manifest['controls'] = checks
     write(dest.parent / (dest.name + '-manifest.json'), json.dumps(manifest, indent=2) + '\n')

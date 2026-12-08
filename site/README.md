@@ -1,7 +1,7 @@
 # Landing page
 
 A static introduction for prospective Context Docs users. The Python standard-library
-build reads installation commands and save/resume/progress prompts from the root [README](../README.md), before/after
+build reads installation commands and save/resume prompts from the root [README](../README.md), before/after
 content from the [maintenance example](../examples/maintenance.md), and package
 versions from their `VERSION` files. Edit those sources for shared content; edit
 [index.html](index.html), [styles.css](styles.css) and [main.js](main.js) for presentation.
@@ -89,8 +89,8 @@ replaces its disposable output directory to prevent stale files being published.
 It never copies the repository, context docs, journals, or evaluation exports.
 
 In source, the [Examples page](examples.html) renders the selected fictional
-CSV handoff and maintenance blocks. The [Guide](getting-started.html) owns the
-progress walkthrough and prompt. The [Experiments index](experiments.html)
+CSV handoff and maintenance blocks. The [Guide](getting-started.html) keeps a
+short note on existing progress views and the `#progress` anchor. The [Experiments index](experiments.html)
 links earlier release checks to their original evidence. Old homepage
 fragments provide links to the new destinations.
 
@@ -142,10 +142,11 @@ The demo was deployed from `d8c624c` on October 19, 2026. The
 eight served files against the build and desktop/mobile rendering with JavaScript
 disabled. No installed upgrade or new agent evaluation was part of deployment.
 
-Both pages also show the text tree from the public [progress example](../examples/progress.md),
-with clickable source links outside the diagram. The build extracts its canonical
-fenced block; it does not read project context or study outputs. The diagram scrolls
-within its box on narrow screens to preserve branch alignment.
+Through v0.2.11, both pages also showed the text tree from the public
+[progress example](../examples/progress.md), with clickable source links outside
+the diagram. The unreleased candidate source removes that promotion and the
+build no longer reads the example; both pages keep a `#progress` anchor for old links.
+The v0.2.3 paragraph below describes the published pages of that time.
 
 The v0.2.3 copy explains concise overviews with linked evidence, retaining
 meaningful outcomes, decisions, blockers, approval boundaries and existing layouts.
@@ -195,7 +196,7 @@ deployment from `d74e69d`; all eight live public files match that build. Verific
 checks HTTPS bytes and metadata, not a new live-browser rendering or agent trial.
 
 The [getting-started template](getting-started.html) owns the beginner walkthrough.
-Its installation commands, save/resume/progress prompts, synthetic example and versions
+Its installation commands, save/resume prompts, synthetic example and versions
 come from the same canonical sources as the landing page. The detailed
 [installation reference](../docs/getting-started.md) remains in the repository;
 the site's refresh and local-only setup prompts are extracted from its public

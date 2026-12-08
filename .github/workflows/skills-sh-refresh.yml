@@ -62,7 +62,9 @@ jobs:
               state.write_text(json.dumps(expected))
           else:
               expected = json.loads(state.read_text())
-          pending = {'context-docs', 'adopt-context-docs'}
+          # The default branch ships only the core skill. The retired
+          # adopt-context-docs listing stays historical and is not refreshed.
+          pending = {'context-docs'}
           deadline = time.monotonic() + (0 if preflight else 300)
           while True:
               for skill in sorted(pending):
@@ -83,7 +85,7 @@ jobs:
           if not pending:
               status = 'Already in sync; no install needed' if preflight else 'Verified after one refresh install'
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-                  summary.write(f'{status}: both pages agree with the GitHub snapshot ({expected}) at displayed precision.\n')
+                  summary.write(f'{status}: the core page agrees with the GitHub snapshot ({expected}) at displayed precision.\n')
           elif not preflight:
               raise SystemExit('Star count verification did not pass for: ' + ', '.join(sorted(pending)))
           PY
@@ -105,10 +107,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/skills-refresh"
           cd "$RUNNER_TEMP/skills-refresh"
           timeout 120s node "$RUNNER_TEMP/skills-cli/node_modules/skills/bin/cli.mjs" \
-            add jaredchu/context-docs --skill context-docs adopt-context-docs \
+            add jaredchu/context-docs --skill context-docs \
             --agent codex --yes --json
 
-      - name: Verify both public star counts after refresh
+      - name: Verify the public star count after refresh
         if: steps.before.outputs.refresh_required == 'true'
         shell: bash
         run: python3 "$RUNNER_TEMP/verify-skills-stars.py" after

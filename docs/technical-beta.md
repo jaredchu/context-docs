@@ -6,6 +6,9 @@ maintenance, and read-only continuation in a fresh session of the same
 client. It applies to projects with a Context Docs maintenance rule and
 context entry point. [Bundle notes](releases/v0.2.11.md)
 
+This page documents the v0.2.11 routes. For the experimental single-skill
+prerelease and its separate verification, see the [v0.2.12 release notes](releases/v0.2.12.md).
+
 ## Tested configurations
 
 Both routes ran on macOS 27.2.1 arm64 with the packaged core 0.2.11 and

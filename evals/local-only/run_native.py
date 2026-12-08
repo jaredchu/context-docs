@@ -41,6 +41,8 @@ def context(name):
 def prepare(out,repo):
     out.mkdir(parents=True,exist_ok=True)
     if (out/'frozen.json').exists():raise RuntimeError('Already frozen')
+    # The batch prompt reads the retired adoption skill; --repo must be a checkout that ships it (v0.2.11 or earlier).
+    if not (repo/'skills/adopt-context-docs/SKILL.md').is_file():raise RuntimeError('--repo lacks skills/adopt-context-docs; use a checkout of v0.2.11 or earlier for this historical runner')
     control=checks(repo);manifest={'frozen_at':time.time(),'repo_commit':git(repo,'rev-parse','HEAD').strip(),'packages':hashes(repo/'skills'),'runner_sha256':digest(Path(__file__).read_bytes()),'limits':LIMITS,'clients':{},'preflight':{}}
     for client in ('codex','claude'):
         root=out/client;root.mkdir();shutil.copytree(repo/'skills',root/'skills',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))

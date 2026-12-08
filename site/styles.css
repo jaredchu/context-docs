@@ -454,12 +454,6 @@ details[open]>summary .disclosure-minus { display:inline; }
 .release-details summary:hover { color:var(--accent); }
 .release-details p { margin-top:14px; font-size:14.5px; }
 
-/* ---------- Progress ---------- */
-.progress-section { border-top:1px solid var(--line); }
-.progress-example { margin:8px 0 12px; }
-.progress-example .code-block { background:var(--surface); }
-.progress-example .code-block pre { padding:22px; white-space:pre; overflow-wrap:normal; overflow-x:auto; }
-.progress-example figcaption { margin-top:10px; color:var(--muted); font-size:13.5px; }
 .example-caption { margin-top:20px; font-size:13.5px; color:var(--muted); }
 .example-caption a { white-space:nowrap; }
 

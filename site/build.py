@@ -156,21 +156,17 @@ def render(root, template_name='index.html'):
         'SAVE_PROMPT': fenced_section(readme, '### 2. Save decisions, current work and next steps', 'text'),
         'RESUME_PROMPT': fenced_section(readme, '### 3. Resume with the saved context', 'text'),
         'CORE_VERSION': core_version,
-        'ADOPTION_VERSION': (root / 'skills/adopt-context-docs/VERSION').read_text(encoding='utf-8').strip(),
         'CORE_STATUS': core_status,
         'PACKAGE_STATUS': package_status,
     }
     if template_name == 'getting-started.html':
         guide = (root / 'docs/getting-started.md').read_text(encoding='utf-8')
-        progress = (root / 'examples/progress.md').read_text(encoding='utf-8')
         values.update({
             'CODEX_INSTALL': fenced_section(readme, '### Install in Codex', 'text'),
             'CLAUDE_INSTALL': fenced_section(readme, '### Install in Claude Code', 'sh'),
             'ANTIGRAVITY_INSTALL': fenced_section(readme, '### Install in Antigravity (experimental)', 'sh'),
             'GROK_INSTALL': fenced_section(readme, '### Install in Grok Build (experimental)', 'sh'),
             'QUICK_EXAMPLE': fenced_section(readme, '## What you get', 'markdown'),
-            'PROGRESS_PROMPT': fenced_section(readme, '### 4. Visualize progress in Markdown', 'text'),
-            'PROGRESS_EXAMPLE': fenced_section(progress, '## Example Markdown view', 'text'),
             'REFRESH_PROMPT': fenced_section(guide, '### Refresh after outside work', 'text'),
             'LOCAL_ONLY_PROMPT': fenced_section(guide, '## Local-only context (excluded from Git)', 'text'),
             'VERIFY_RESUME_PROMPT': fenced_section(guide, '### Verify a resumed session', 'text'),
