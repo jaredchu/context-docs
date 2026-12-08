@@ -30,7 +30,7 @@ with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3
 
 ## context-docs 0.2.12
 
-Experimental prerelease for 2026-12-08. See the [release notes](docs/releases/v0.2.12.md).
+Scoped technical beta for 2026-12-08. See the [release notes](docs/releases/v0.2.12.md).
 Previous bundle [v0.2.11](docs/releases/v0.2.11.md).
 
 - Make explicit adoption an operation of `context-docs`, requested with

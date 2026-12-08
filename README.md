@@ -16,17 +16,17 @@ Start with one note or use your existing PRD, design, and task files. Review
 the agent's updates as you work, then ask your next session to read the saved
 notes.
 
-**Status: experimental prerelease for core skill v0.2.12.**
+**Status: scoped technical beta for core skill v0.2.12.**
 v0.2.12 folds explicit adoption into `context-docs` and retires
 the separate adoption skill. Explicit adoption passed scoped Codex CLI and
 Claude Code fixture checks. Use the [single-skill installation](docs/releases/v0.2.12.md#install-v0212)
 to try the prerelease.
 [Verification](docs/project-context.md#simplification-checks) ·
 [Changelog](CHANGELOG.md#context-docs-0212)
-The [scoped technical beta](docs/technical-beta.md) covers project-scoped
-core installation, shared Markdown maintenance, and fresh-session handoff
-on the tested macOS arm64 routes. Adoption and opt-in Markdown ticket
-guidance remain experimental. See the [bundle notes](docs/releases/v0.2.11.md).
+The [scoped technical beta](docs/technical-beta.md#v0212-scope) covers
+project-scoped installation, explicit adoption, shared Markdown maintenance
+and fresh same-client read-only resumption on the tested Codex CLI and Claude
+Code routes. See the [v0.2.12 release notes](docs/releases/v0.2.12.md).
 The [v0.2.9 release](docs/releases/v0.2.9.md) retired optional JSONL
 event capture. See the [upgrade note](docs/getting-started.md#older-jsonl-journal-setups)
 for existing records.

@@ -2,7 +2,7 @@
 
 Context Docs helps people preserve decisions, current work and next steps across
 AI sessions using their project's Markdown. The
-[v0.2.12 GitHub prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.12)
+[v0.2.12 scoped technical beta](https://github.com/jaredchu/context-docs/releases/tag/v0.2.12)
 contains core **0.2.12**. Its
 [single-skill installation and verification](releases/v0.2.12.md) cover the
 tested project-local routes. The [v0.2.11 bundle](releases/v0.2.11.md)
@@ -11,11 +11,11 @@ examples. The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
 
-The [scoped technical beta](technical-beta.md) covers project-scoped core
-installation, shared Markdown maintenance, and read-only same-client handoff on
-the tested macOS arm64 configurations. The maintainer accepted programmatic
-checks as the gate. The verified routes use `$context-docs` in Codex CLI and
-an explicit read of the project skill file in Claude Code.
+The [scoped technical beta](technical-beta.md#v0212-scope) covers
+project-scoped core installation, explicit adoption, shared Markdown maintenance
+and read-only same-client resumption on the tested macOS arm64 configurations.
+The verified routes use `$context-docs` in Codex CLI and an explicit read of
+the project skill file in Claude Code.
 
 ## Purpose and scope
 
@@ -211,6 +211,16 @@ Grok Build and Antigravity use of the candidate remain unverified.
 The [release candidate notes](releases/v0.2.12.md#candidate-and-upgrade-checks)
 record the archive comparison and disposable v0.2.11 upgrade, rollback,
 repeat adoption and read-only resumption checks in Codex CLI and Claude Code.
+
+### v0.2.12 beta maintenance and resumption
+
+On 2026-12-08, Codex CLI 0.174.0-alpha.17 and Claude Code 2.1.337 each
+used a project-local copy of the released nine-file package on macOS
+27.2.1 arm64. With an explicit skill request or read, each client updated
+only `context.md` from a synthetic staging receipt. A fresh read-only
+session in each client recovered the approved retry ceiling, its rationale,
+the new receipt, the open blocker and the next action. Project files,
+HEAD and the index matched before and after both resumption sessions.
 
 ## Next actions
 

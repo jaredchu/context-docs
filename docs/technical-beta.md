@@ -1,13 +1,34 @@
 # Context Docs technical beta
 
+## v0.2.12 scope
+
+The [v0.2.12 prerelease](releases/v0.2.12.md) covers project-scoped installation
+of the single core skill, explicit adoption, shared Markdown maintenance and
+read-only resumption in a fresh session of the same client. The tested
+configurations were Codex CLI 0.174.0-alpha.17 and Claude Code 2.1.337 on
+macOS 27.2.1 arm64, using an explicit skill request or direct read.
+
+Use the [v0.2.12 installation](releases/v0.2.12.md#install-v0212), then
+`Adopt $context-docs` in Codex or ask Claude Code to read the installed
+skill and adopt Context Docs. Use the maintenance and resume prompts below
+with the installed core skill.
+
+See the [adoption checks](project-context.md#simplification-checks),
+[paired maintenance and resumption](project-context.md#v0212-beta-maintenance-and-resumption)
+and [disposable upgrade checks](releases/v0.2.12.md#candidate-and-upgrade-checks).
+Automatic skill selection, user-scoped installs, cross-client handoff, Grok
+Build and Antigravity are outside this beta scope. The local-only and ticketed
+fixtures are separate observations.
+
+## v0.2.11 reference
+
 The v0.2.11 bundle pairs core 0.2.11 with experimental adoption 0.1.18.
 The technical beta covers project-scoped core installation, shared Markdown
 maintenance, and read-only continuation in a fresh session of the same
 client. It applies to projects with a Context Docs maintenance rule and
 context entry point. [Bundle notes](releases/v0.2.11.md)
 
-This page documents the v0.2.11 routes. For the experimental single-skill
-prerelease and its separate verification, see the [v0.2.12 release notes](releases/v0.2.12.md).
+The remaining sections document the v0.2.11 tests and paired-package setup.
 
 ## Tested configurations
 
