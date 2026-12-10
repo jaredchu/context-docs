@@ -509,6 +509,19 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### Handoff evidence reuse note
+
+On December 10, 2026, the [handoff evidence reuse note](https://context-docs.com/experiments/#handoff-evidence-reuse)
+was deployed from [`98db642`](https://github.com/jaredchu/context-docs/commit/98db642503789cce439c2c830d49ed5adcc0f5a3)
+as Worker version `db00f413-da8d-42e1-84da-df9a8a28aed5`.
+[Landing page workflow](https://github.com/jaredchu/context-docs/actions/runs/48455395919)
+
+All 52 site tests passed. Both CI manifests and all 21 uploaded files
+matched the local build. All 20 canonical HTTPS resources matched, ten
+exactly and ten after accounting for the injected Cloudflare analytics
+beacon and its adjacent newline. The live note matched the approved copy.
+The Reading Queue route still resolved to the canonical example.
+
 ### v0.2.12 single-skill installation
 
 On December 8, 2026, [source `622bf23`](https://github.com/jaredchu/context-docs/commit/622bf237133bc846756d52134674de85c0f0b9ac)

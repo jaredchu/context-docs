@@ -87,6 +87,11 @@ matches the v0.2.12 skill text.
   [Reading Queue app record](reading-queue-example.md) covers its separate deployment
   and walkthrough checks. [Search indexing and AI citations](../site/README.md#search-discovery)
   remain unestablished.
+  - **Handoff evidence reuse note published on 2026-12-10.** One synthetic,
+    fixed-order pair tied on repeat checks. The comparison used a worked
+    example. Explicit invalidation conditions are a proposed follow-up.
+    [Experiment](https://context-docs.com/experiments/#handoff-evidence-reuse)
+    · [Deployment receipt](../site/README.md#handoff-evidence-reuse-note)
   - **Website audit fixes published on 2026-12-06.** The Reading Queue audit
     links to `tutorial-start`. Its comparison keeps `tutorial-complete` and
     links to later clarifications on `main`. The homepage points to the
