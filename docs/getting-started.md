@@ -2,14 +2,37 @@
 
 [Back to Context Docs](../README.md) · [Evaluation evidence](evaluation-results.md) · [Release history](releases/README.md)
 
-Install Context Docs v0.2.12 once, adopt it in a project, and let the project
-rule keep context current after meaningful work. Codex and Claude Code use
-one skill. The experimental Grok Build and Antigravity routes below use the
-[v0.2.11 bundle](releases/v0.2.11.md).
+Freehand is the focus of Context Docs development and verification. Install
+Context Docs v0.2.12, adopt it in a project, and let that project's rule guide
+context updates after meaningful work. Other agents may work on a best-effort
+basis. Their earlier instructions and evidence remain available below.
 
-Already have a Context Docs project rule? See the [technical beta
-workflow](technical-beta.md) for the verified project-scoped install and
-explicit invocation on macOS arm64.
+## Install in Freehand
+
+1. Install [Freehand](https://github.com/microsoft/FreeHand) and configure
+   a model. See the [Freehand CLI check](project-context.md#freehand-cli-check)
+   for the tested configuration.
+2. Clone the published source outside the project you want to maintain with
+   `git clone --depth 1 --branch v0.2.12 https://github.com/jaredchu/context-docs.git`.
+   Copy the complete `skills/context-docs` folder into the target project's
+   `.agents/skills/` directory. Check that its `VERSION` reads `0.2.12`.
+   If that folder already has the skill, reuse a matching copy and review
+   existing customizations before replacing an older copy.
+3. Run `freehand` from the project root and accept the folder-trust prompt if
+   you trust the project. From that root, `freehand skills` should list
+   `context-docs`. The listing confirms discovery.
+4. In a fresh Freehand session in that project, ask it to read and apply the
+   installed `.agents/skills/context-docs/SKILL.md` and adopt Context Docs.
+   Ask it to reuse the existing documentation where it fits. Review the diff
+   and check that the rule and entry point are in the project instructions
+   Freehand loads. Then [save and resume](#use-it) using the project's Markdown.
+
+If you are moving from another agent, keep the same checkout and context
+entry point. A project-local `.agents/skills/context-docs` copy can be reused
+in Freehand. In a trusted project, Freehand 0.1.5 uses the root `AGENTS.md`
+when present and falls back to `CLAUDE.md` in its absence. If the maintenance
+rule lives elsewhere, point the instructions Freehand loads to the existing
+context. See [Freehand's instruction loading code](https://github.com/microsoft/FreeHand/blob/v0.1.5/src/freehand/session.py#L913-L924).
 
 ## Install in Codex
 
@@ -91,11 +114,11 @@ than inferring loading solely from filenames. See the
 [Claude Code skill](https://code.claude.com/docs/en/skills) and
 [memory](https://code.claude.com/docs/en/memory) documentation.
 
-Other agents can use the same instructions when they support `SKILL.md` folders,
-or read the [standard](../skills/context-docs/references/standard.md) directly.
+Agents that understand `SKILL.md` folders can try the same instructions or
+read the [standard](../skills/context-docs/references/standard.md) directly.
 The [Grok Build guidance](#grok-build-experimental) and
-[experimental Antigravity support](#antigravity-experimental) retain their separate
-CLI observations and limits.
+[Antigravity guidance](#antigravity-experimental) describe earlier CLI
+experiments and their limits.
 
 ### Development-source installs
 
@@ -161,7 +184,8 @@ and repeatability across CLI versions remain untested. See the
 <a id="antigravity-provisional"></a>
 ## Antigravity (experimental)
 
-**Experimental Antigravity support, validated through CLI; App and IDE not separately tested.**
+**Earlier Antigravity experiment.** The checks used the CLI. App and IDE were
+untested.
 Bounded CLI results remain mixed. The [original `agy 1.5.7` trial](../evals/antigravity/2026-11-17/README.md)
 did not complete adoption, refresh or audit. The [scoped follow-up on `agy 1.5.9`](../evals/antigravity/2026-11-17-scoped-rerun/README.md)
 retains those failures and the new outcomes: a denied-shell adoption control
@@ -276,8 +300,9 @@ case was observed to require review and was soft-denied.
 ### Adopt with core 0.2.12
 
 Core 0.2.12 makes adoption an explicit operation of
-`context-docs`. In Codex, ask `Adopt $context-docs`. In Claude Code, ask it to
-read the installed `context-docs/SKILL.md` and adopt Context Docs in this
+`context-docs`. Use the [Freehand adoption request](#install-in-freehand).
+For the earlier Codex route, ask `Adopt $context-docs`. In Claude Code, ask it
+to read the installed `context-docs/SKILL.md` and adopt Context Docs in this
 project. Adoption merges one maintenance rule and one context entry-point line
 into the instructions the client uses, for example:
 
@@ -629,6 +654,10 @@ A project with `context.md` and one with `docs/project-context.md` can follow th
 same method. No forced directory migration or universal document-size limit.
 
 ## Upgrading
+
+If you are switching to Freehand, start with its
+[project-local setup](#install-in-freehand). The steps below cover the earlier
+clients and package layouts.
 
 For Codex and Claude Code, upgrade to the single v0.2.12 skill in the scope
 your client already uses. The experimental Grok Build and Antigravity

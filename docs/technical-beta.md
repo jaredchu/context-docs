@@ -1,5 +1,9 @@
 # Context Docs technical beta
 
+This page records the client configurations checked for earlier releases. For
+current setup, see the [Freehand guide](getting-started.md#install-in-freehand).
+Other client routes are available on a best-effort basis.
+
 ## v0.2.12 scope
 
 The [v0.2.12 prerelease](releases/v0.2.12.md) covers project-scoped installation

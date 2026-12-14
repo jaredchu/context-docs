@@ -31,7 +31,7 @@
     <h1>Start here.<br><span>Keep what matters.</span></h1>
     <p class="guide-lead">Install Context Docs, adopt it in one project, and give the next session a useful place to start.</p>
     <div class="hero-actions guide-actions"><a class="button primary" href="#install">Install Context Docs <span aria-hidden="true">[[icon:arrow-down]]</span></a><a class="text-link" href="#resume">How the next session starts <span aria-hidden="true">[[icon:arrow-down]]</span></a></div>
-    <p class="guide-meta">For Codex, Claude Code, experimental Grok Build and Antigravity support<br>Install: published v0.2.12<br>Source: Core {{CORE_VERSION}} · {{CORE_STATUS}} · {{PACKAGE_STATUS}}</p>
+    <p class="guide-meta">Freehand is the primary client<br>Install: published v0.2.12<br>Source: Core {{CORE_VERSION}} · {{CORE_STATUS}} · {{PACKAGE_STATUS}}</p>
     <p><a href="https://github.com/jaredchu/context-docs/releases/tag/v0.2.12">v0.2.12 GitHub prerelease</a> · <a href="https://github.com/jaredchu/context-docs/blob/main/docs/releases/README.md">Release history</a></p>
   </header>
   <aside class="guide-note"><strong>Prefer a runnable project?</strong><p>Follow the <a href="../examples/reading-queue/">Reading Queue walkthrough</a>: run a small app, save a requirement, resume in a new session and verify a real feature change. <a href="../examples/">All examples</a> also cover switching between Codex and Claude Code.</p></aside>
@@ -40,12 +40,17 @@
     <article class="guide-content" aria-label="Getting started instructions">
       <section id="install" class="guide-section">
         <p class="eyebrow">STEP 01</p><h2>Install Context Docs.</h2>
-        <p>Start with a project you can edit and one supported client. Context Docs runs locally without a cloud account or background service.</p>
+        <section id="install-freehand" class="client-panel" aria-labelledby="freehand-label">
+          <h3 id="freehand-label">Install in Freehand</h3>
+          <p>Install <a href="https://github.com/microsoft/FreeHand">Freehand</a> and configure a model. Copy the complete <code>skills/context-docs</code> directory from the <a href="https://github.com/jaredchu/context-docs/tree/v0.2.12/skills/context-docs">v0.2.12 tag</a> into <code>.agents/skills/</code> at your project root. Reuse a matching installation if you already have one.</p>
+          <p>Start <code>freehand</code> in that root and trust the folder if you trust its contents. Run <code>freehand skills</code> from the same root to check discovery. See the <a href="https://github.com/jaredchu/context-docs/blob/main/docs/getting-started.md#install-in-freehand">full setup instructions</a> and the <a href="https://github.com/jaredchu/context-docs/blob/main/docs/project-context.md#freehand-cli-check">Freehand CLI check</a>.</p>
+        </section>
+        <h3>Earlier setup routes</h3>
+        <p>Other clients may work on a best-effort basis. These instructions preserve the setup paths for the previous client checks.</p>
         <aside class="guide-note">
-          <strong>Tested technical beta setup</strong>
-          <p>The v0.2.12 beta covers project-local installation, explicit adoption, shared Markdown maintenance and read-only resumption in a fresh session of the same client. Follow the <a href="https://github.com/jaredchu/context-docs/blob/main/docs/technical-beta.md">tested setup and invocation steps</a> for Codex CLI and Claude Code on macOS arm64.</p>
+          <strong>Original v0.2.12 beta checks</strong>
+          <p>The <a href="https://github.com/jaredchu/context-docs/blob/main/docs/technical-beta.md#v0212-scope">recorded beta setup</a> covers project-local installation, explicit adoption, shared Markdown maintenance and fresh read-only resumption in Codex CLI and Claude Code on macOS arm64.</p>
         </aside>
-        <h3>General installation</h3>
         <p>The Codex and Claude Code commands install the single <strong>context-docs</strong> skill at user scope. For an install limited to one project, follow the <a href="https://github.com/jaredchu/context-docs/blob/v0.2.12/docs/releases/v0.2.12.md#install-v0212">project-local steps</a>. The experimental Grok Build and Antigravity commands install the older v0.2.11 bundle in the project.</p>
         <aside class="guide-note"><strong>Already installed?</strong><p>Follow <a href="https://github.com/jaredchu/context-docs/blob/main/docs/getting-started.md#upgrading">the upgrade guidance</a> for existing skills, backups, and rollback. The <a href="https://github.com/jaredchu/context-docs/blob/main/docs/getting-started.md">installation reference</a> also covers other installation scopes and how to handle collisions.</p></aside>
         <div class="client-switch" role="group" hidden aria-label="Choose your coding agent"><button type="button" data-client="codex" aria-pressed="true" aria-controls="install-codex">Codex</button><button type="button" data-client="claude" aria-pressed="false" aria-controls="install-claude">Claude Code</button></div>
@@ -65,7 +70,8 @@
       </section>
       <section id="adopt" class="guide-section">
         <p class="eyebrow">STEP 02</p><h2>Set up one project.</h2>
-        <p>Start your coding agent in <strong>the project you want to maintain</strong>. For v0.2.12, use the request for your client:</p>
+        <p>Start a fresh Freehand session in the project and ask it to read and apply the installed <code>.agents/skills/context-docs/SKILL.md</code>, adopt Context Docs and reuse the existing documentation where it fits.</p>
+        <p>For the earlier v0.2.12 routes, use the request for your client.</p>
         <div class="guide-commands"><div><h3>In Codex</h3><code>Adopt $context-docs</code></div><div><h3>In Claude Code</h3><code>Read the installed context-docs/SKILL.md and adopt Context Docs in this project.</code></div></div>
         <p>With the experimental v0.2.11 bundle, use <code>/adopt-context-docs</code> in Grok Build or Antigravity.</p>
         <p>The agent inspects existing documentation, reuses a suitable context entry point or creates one, and adds or reuses a maintenance rule in project instructions. It should fit the project's layout, rather than move everything into a new structure.</p>

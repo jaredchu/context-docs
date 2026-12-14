@@ -12,6 +12,8 @@
 - Preserve the distinction between observed facts, owner decisions and proposals.
 - Keep guidance applicable to varied project layouts. Do not add a universal
   rule for an isolated example without a demonstrated need.
+- Use Freehand as the primary client for workflow development and validation.
+  See the [support decision](docs/project-decisions.md#freehand-first-support).
 - Validate skill metadata, packaged reference links and affected evaluation
   scenarios with `python3 evals/checks/static_checks.py`; CI runs it on every push.
   Report static checks separately from actual agent evaluations.
