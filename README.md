@@ -2,9 +2,10 @@
 
 **Keep decisions, current work and next steps in your project.**
 
-Context Docs gives Codex and Claude Code reusable instructions for saving
-decisions, blockers, and next steps in project Markdown so a fresh session can
-pick up the work.
+Context Docs gives your agent reusable instructions for saving decisions,
+blockers and next steps in project Markdown so a fresh session can pick up
+the work. Freehand is the focus of development and verification. Other agents
+may work on a best-effort basis.
 
 [Get started](#get-started)
 
@@ -18,12 +19,11 @@ notes.
 
 **Status: scoped technical beta for core skill v0.2.12.**
 v0.2.12 folds explicit adoption into `context-docs` and retires
-the separate adoption skill. Explicit adoption passed scoped Codex CLI and
-Claude Code fixture checks. Use the [single-skill installation](docs/releases/v0.2.12.md#install-v0212)
+the separate adoption skill. Use the [Freehand setup guide](docs/getting-started.md#install-in-freehand)
 to try the prerelease.
-[Verification](docs/project-context.md#simplification-checks) ·
+[Freehand CLI check](docs/project-context.md#freehand-cli-check) ·
 [Changelog](CHANGELOG.md#context-docs-0212)
-The [scoped technical beta](docs/technical-beta.md#v0212-scope) covers
+The original [scoped technical beta checks](docs/technical-beta.md#v0212-scope) cover
 project-scoped installation, explicit adoption, shared Markdown maintenance
 and fresh same-client read-only resumption on the tested Codex CLI and Claude
 Code routes. See the [v0.2.12 release notes](docs/releases/v0.2.12.md).
@@ -41,7 +41,7 @@ unlinked-note coverage gap remains; the separate installed check names the note
 explicitly. See [results and qualifications](docs/evaluation-results.md#more-recent-studies).
 Publication and installation are separate actions. See [release history](docs/releases/README.md) for earlier
 versions, feature boundaries and retained evidence.
-For Codex and Claude Code · Experimental Grok Build support · Experimental Antigravity support · Plain Markdown · [MIT licensed](LICENSE)
+Plain Markdown · [MIT licensed](LICENSE)
 
 ## What you get
 
@@ -79,13 +79,15 @@ cases show how to hand off the same project through saved Markdown.
 
 ## Get started
 
-For a project that already has a Context Docs rule, use the [technical beta
-setup and invocation guide](docs/technical-beta.md).
+Follow the [Freehand setup guide](docs/getting-started.md#install-in-freehand)
+to install the published v0.2.12 skill and adopt it in one project. If a
+project already uses Context Docs, reuse its saved Markdown and check that
+Freehand loads the project instructions containing its maintenance rule.
 
-Install [Context Docs v0.2.12](docs/releases/v0.2.12.md#install-v0212) for
-Codex or Claude Code. If you already have core 0.2.12, skip to [Use it](#use-it).
-For an earlier version, see [Upgrading](docs/getting-started.md#upgrading).
-The experimental Grok Build and Antigravity routes use the v0.2.11 bundle.
+The earlier setup routes are available below for best-effort use. Codex and
+Claude Code use the v0.2.12 skill. Grok Build and Antigravity use the
+experimental v0.2.11 bundle. For an earlier installed version, see
+[Upgrading](docs/getting-started.md#upgrading).
 
 ### Install in Codex
 
@@ -181,7 +183,8 @@ Grok Build replaced Cursor in the current setup. [Earlier Cursor guidance](docs/
 <a id="install-in-antigravity-provisional"></a>
 ### Install in Antigravity (experimental)
 
-**Experimental Antigravity support, validated through CLI; App and IDE not separately tested.**
+**Earlier Antigravity experiment.** The checks used the CLI. App and IDE were
+untested.
 Bounded CLI results retain completion, loading and final-answer limitations.
 The unchanged v0.2.7 bundle was checked
 in project `.agents/skills/`. A denied-shell control and a later scoped attempt
@@ -237,9 +240,10 @@ follow the [upgrade steps](docs/getting-started.md#upgrading).
 
 ### 1. Set up your project
 
-Open your project in your coding agent. In Codex, ask `Adopt $context-docs`.
-In Claude Code, ask it to read the installed `context-docs/SKILL.md` and adopt
-Context Docs in this project.
+Open Freehand in your project and ask it to read the installed
+`.agents/skills/context-docs/SKILL.md` and adopt Context Docs. In Codex, the
+earlier equivalent is `Adopt $context-docs`. In Claude Code, ask it to read
+the installed `context-docs/SKILL.md` and adopt Context Docs.
 
 Adoption adds or reuses a maintenance rule and records the context entry point
 in the project instructions your agent loads. It fits the project's existing

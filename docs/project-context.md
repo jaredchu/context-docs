@@ -4,16 +4,15 @@ Context Docs helps people preserve decisions, current work and next steps across
 AI sessions using their project's Markdown. The
 [v0.2.12 scoped technical beta](https://github.com/jaredchu/context-docs/releases/tag/v0.2.12)
 contains core **0.2.12**. Its
-[single-skill installation and verification](releases/v0.2.12.md) cover the
-tested project-local routes. GitHub's default branch and the [live
-Guide](https://context-docs.com/getting-started/) use that single skill for
-Codex and Claude Code. The [v0.2.11 bundle](releases/v0.2.11.md) pairs core
-**0.2.11** with adoption **0.1.18** for experimental Grok Build and Antigravity.
+[single-skill package](releases/v0.2.12.md) is used in the
+[Freehand setup guide](getting-started.md#install-in-freehand). The
+[v0.2.11 bundle](releases/v0.2.11.md) paired core **0.2.11** with adoption
+**0.1.18** for the Grok Build and Antigravity experiments.
 The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
 
-The [scoped technical beta](technical-beta.md#v0212-scope) covers
+The original [scoped technical beta checks](technical-beta.md#v0212-scope) cover
 project-scoped core installation, explicit adoption, shared Markdown maintenance
 and read-only same-client resumption on the tested macOS arm64 configurations.
 The verified routes use `$context-docs` in Codex CLI and an explicit read of
@@ -26,6 +25,10 @@ separate adoption skill sets up or reuses a project maintenance rule; in the
 v0.2.12 prerelease, explicit adoption is a core operation. Both keep existing
 layouts, overviews and storage choices, including existing Git-ignored context.
 Ordinary maintenance runs during active sessions and needs no runtime or cloud service.
+
+Freehand is the primary client for development, documentation and verification.
+Other agents may work on a best-effort basis. See the
+[support decision](project-decisions.md#freehand-first-support).
 
 This public repository serves skill users and contributors. Keep maintainer
 workflows in their private destination and use suitable public summaries or
@@ -68,11 +71,12 @@ The December 8 [default-branch and website rollout](releases/v0.2.12.md#default-
 passed deployment and package checks. The [skills.sh core listing](releases/v0.2.12.md#discovery-verification)
 matches the v0.2.12 skill text.
 
-- **Client support:** Codex and Claude Code have standalone instructions.
+- **Client support.** Start with the
+  [Freehand project setup](getting-started.md#install-in-freehand). The
+  guide retains the earlier Codex and Claude Code routes and the
   [Grok Build](getting-started.md#grok-build-experimental) and
-  [Antigravity](getting-started.md#antigravity-experimental) have experimental
-  CLI support. Antigravity App and IDE were not separately tested.
-- **Installation:** The [Claude Code](getting-started.md#install-in-claude-code)
+  [Antigravity](getting-started.md#antigravity-experimental) CLI experiments.
+- **Earlier installation checks.** The [Claude Code](getting-started.md#install-in-claude-code)
   and [Antigravity](getting-started.md#antigravity-experimental) first-install
   commands use temporary checkouts and guard existing skills. The [upgrade
   steps](getting-started.md#upgrading) preserve the active scope and package
@@ -223,6 +227,24 @@ The [release candidate notes](releases/v0.2.12.md#candidate-and-upgrade-checks)
 record the archive comparison and disposable v0.2.11 upgrade, rollback,
 repeat adoption and read-only resumption checks in Codex CLI and Claude Code.
 
+### Freehand CLI check
+
+On December 15, 2026, one synthetic Git project used the published
+v0.2.12 package in `.agents/skills/`. The installed files matched the tag.
+Three fresh headless Freehand 0.1.5 sessions on macOS 27.2.1 arm64 requested
+`gpt-6.3-astra` at high effort. Freehand reported the requested model. The
+disposable profile had project trust recorded before launch.
+
+| Check | Observed result |
+| --- | --- |
+| Discovery and explicit adoption | `freehand skills` listed the project-local skill. The session received the existing `AGENTS.md` at startup, read the skill and its standard, reused the context entry point, added the rule to `AGENTS.md` and reconciled a stale claim against the staging receipt. |
+| Maintenance during work | The fresh session received the new rule at startup. A request to record the staging result named only the receipt. Freehand read the skill, updated the receipt and context, and preserved the approved decision, rationale, links and next action. |
+| Read-only resumption | A fresh session recovered the approved four-attempt ceiling, its rationale, the new staging result, the rollout blocker and the next action with source links. The test wrapper denied project writes. Project and Git file hashes matched before and after. |
+
+These results cover one trusted project-local CLI route. Coverage of the
+interactive trust prompt, user-scope installation, upgrades, and Freehand's
+desktop and browser interfaces remains open.
+
 ### v0.2.12 beta maintenance and resumption
 
 On 2026-12-08, Codex CLI 0.174.0-alpha.17 and Claude Code 2.1.337 each
@@ -235,11 +257,11 @@ HEAD and the index matched before and after both resumption sessions.
 
 ## Next actions
 
-- Maintain the standalone workflow in ordinary use and address concrete issues
-  with focused checks. The [unfamiliar-user trial materials](../evals/user-feedback/README.md#prepared-material-set-r1)
+- Use the standalone workflow in Freehand and check concrete issues as they
+  arise in ordinary work. The [unfamiliar-user trial materials](../evals/user-feedback/README.md#prepared-material-set-r1)
   are available for separately scoped follow-up. The
   [comparison protocol](../evals/discrimination-protocol.md) remains a separate proposal.
-- [v1.0.0 validation](v1.0.0-readiness.md) and
+- [v1.0.0 validation](v1.0.0-readiness.md) needs a revised client scope. It and
   [Codex plugin runtime work](project-decisions.md#codex-plugin-runtime-deferral)
   remain deferred. The [older plugin candidate](plugin-candidate.md) retains its
   bounded Claude result and unresolved eligibility, activation and upgrade questions.

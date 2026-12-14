@@ -1,8 +1,8 @@
 # GitHub discovery
 
-Reviewed November 9, 2026. The repository's topics, About description, homepage
-and README introduction describe the supported workflow and help visitors find
-the project. Search ranking, traffic gains and indexing latency are not measured.
+This records the November 9, 2026 discovery update. The client descriptions
+below predate the [Freehand-first decision](project-decisions.md#freehand-first-support).
+Search ranking, traffic gains and indexing latency are unmeasured.
 
 ## Repository metadata
 

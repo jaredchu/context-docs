@@ -621,3 +621,16 @@ acceptance checks require:
 Publication, installed upgrades and live-client verification each need their
 own authorization. Historical releases, examples and evaluation evidence retain
 their original scope.
+
+## Freehand-first support
+
+On December 15, 2026, the owner selected Freehand as the primary client for
+Context Docs as part of a move to using Freehand for everyday work. Focus
+development, setup guidance and release verification on Freehand. Other
+agents may work on a best-effort basis, with compatibility and coverage
+limited to the results documented for each release.
+
+The portable skill and project Markdown remain the basis for the workflow.
+Keep earlier setup routes and evidence available for readers who use them.
+The earlier multi-client [stable support proposal](v1.0.0-support.md) predates
+this decision and will need a revised scope before stable validation.
