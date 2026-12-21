@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SKILLS = {'context-docs': ['references/standard.md', 'assets/project-context.md',
                            'assets/decision-record.md',
                            'references/local-only.md', 'references/tickets.md',
+                           'references/adoption.md', 'references/upgrades.md',
                            'LICENSE', 'VERSION']}
 # Packages may link only inside themselves unless a sibling dependency is declared here.
 SKILL_DEPENDENCIES = {}

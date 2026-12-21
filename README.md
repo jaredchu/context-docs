@@ -17,12 +17,12 @@ Start with one note or use your existing PRD, design, and task files. Review
 the agent's updates as you work, then ask your next session to read the saved
 notes.
 
-**Status: scoped technical beta for core skill v0.2.12.**
+**Status: unreleased core skill v0.2.13; published technical beta v0.2.12.**
 v0.2.12 folds explicit adoption into `context-docs` and retires
 the separate adoption skill. Use the [Freehand setup guide](docs/getting-started.md#install-in-freehand)
-to try the prerelease.
+to install the published v0.2.12 beta.
 [Freehand CLI check](docs/project-context.md#freehand-cli-check) ·
-[Changelog](CHANGELOG.md#context-docs-0212)
+[Changelog](CHANGELOG.md)
 The original [scoped technical beta checks](docs/technical-beta.md#v0212-scope) cover
 project-scoped installation, explicit adoption, shared Markdown maintenance
 and fresh same-client read-only resumption on the tested Codex CLI and Claude
