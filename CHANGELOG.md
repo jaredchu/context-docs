@@ -41,6 +41,9 @@ with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3
   resumptions recovered the required facts. Six candidate-only checks covered
   audits, no-op refresh, setup and ignored notes. Separately, repository static
   checks and the offline evaluation and site test suites passed.
+- [Candidate upgrade checks](docs/releases/v0.2.13.md#upgrade-checks) covered
+  project-local file replacement and rollback, then repeat adoption of the
+  upgraded copy in Freehand.
 
 ## context-docs 0.2.12
 

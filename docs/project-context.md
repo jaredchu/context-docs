@@ -263,6 +263,12 @@ received the rule and pointer in its startup instructions before reading
 last case; no journal operation was observed. These checks do not cover
 other clients, live upgrades or concurrent writers.
 
+The [December 25 upgrade checks](releases/v0.2.13.md#upgrade-checks)
+used the revised adoption guide, which explicitly prohibits package removal.
+Both tracked and ignored project-local copies passed simulated rollback and
+repeat adoption. A separate ignored-copy project passed a handoff update and
+fresh read-only resumption.
+
 ### Freehand CLI check
 
 On December 15, 2026, one synthetic Git project used the published
