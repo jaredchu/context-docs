@@ -17,12 +17,13 @@ Start with one note or use your existing PRD, design, and task files. Review
 the agent's updates as you work, then ask your next session to read the saved
 notes.
 
-**Status: unreleased core skill v0.2.13; published technical beta v0.2.12.**
-v0.2.12 folds explicit adoption into `context-docs` and retires
-the separate adoption skill. Use the [Freehand setup guide](docs/getting-started.md#install-in-freehand)
-to install the published v0.2.12 beta.
-[Freehand CLI check](docs/project-context.md#freehand-cli-check) ·
-[Changelog](CHANGELOG.md)
+**Status: scoped technical beta for core skill v0.2.13.**
+The [Freehand setup guide](docs/getting-started.md#install-in-freehand) uses
+v0.2.13. The shorter maintenance guide links to adoption and upgrade
+instructions inside the same skill. Existing projects with an equivalent
+maintenance rule and entry point need no new adoption.
+[Release notes and Freehand checks](docs/releases/v0.2.13.md) · [Changelog](CHANGELOG.md)
+
 The original [scoped technical beta checks](docs/technical-beta.md#v0212-scope) cover
 project-scoped installation, explicit adoption, shared Markdown maintenance
 and fresh same-client read-only resumption on the tested Codex CLI and Claude
@@ -80,7 +81,7 @@ cases show how to hand off the same project through saved Markdown.
 ## Get started
 
 Follow the [Freehand setup guide](docs/getting-started.md#install-in-freehand)
-to install the published v0.2.12 skill and adopt it in one project. If a
+to install the published v0.2.13 skill and adopt it in one project. If a
 project already uses Context Docs, reuse its saved Markdown and check that
 Freehand loads the project instructions containing its maintenance rule.
 
@@ -269,7 +270,7 @@ Preserve decisions and their reasons, current work, blockers and next steps.
 ```
 
 Review the resulting diff. Updates keep the goal, blockers and next action
-findable, and an existing status overview keeps its format. The candidate source
+findable, and an existing status overview keeps its format. The skill
 creates no separate progress view; see [progress in Markdown](docs/getting-started.md#progress-in-markdown).
 You do not need to keep a session diary or log every
 interaction. For shared Git context, include relevant context changes alongside

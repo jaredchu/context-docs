@@ -12,6 +12,9 @@ including an isolated skills.sh refresh and full page-content verification.
 
 ## v0.2.x
 
+- **[v0.2.13](v0.2.13.md):** Freehand-focused technical beta. Everyday
+  maintenance uses a shorter guide. Adoption and legacy upgrade guidance
+  remain part of the same skill.
 - **[v0.2.12](v0.2.12.md):** core 0.2.12 folds explicit adoption into
   `context-docs` and retires the separate adoption skill. See the
   [changelog](../../CHANGELOG.md#context-docs-0212) and the
