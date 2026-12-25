@@ -509,6 +509,20 @@ deployment below records its source and checks.
 
 ## Latest deployment
 
+### Freehand setup for v0.2.13
+
+On December 25, 2026, [Landing page run 51728902734](https://github.com/jaredchu/context-docs/actions/runs/51728902734)
+deployed [`18d05a5`](https://github.com/jaredchu/context-docs/commit/18d05a5d8fd11cbc2b97620200c8ad645861e0c5)
+as Worker version `f0e0818c-49a7-49be-8b3c-2cc5cefb335e`. The
+[live guide](https://context-docs.com/getting-started/) points Freehand users
+to v0.2.13 and retains earlier setup versions for other clients.
+
+Both CI manifests and the 21 artifact files matched the local build. Ten
+canonical responses matched byte for byte and ten matched after removing the
+injected analytics beacon and adjacent newline. The legacy Reading Queue
+URL redirected to the worked example. These checks compare content, not
+browser layout or agent behavior.
+
 ### Handoff evidence reuse note
 
 On December 10, 2026, the [handoff evidence reuse note](https://context-docs.com/experiments/#handoff-evidence-reuse)

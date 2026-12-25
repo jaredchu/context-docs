@@ -74,6 +74,20 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 
 ## Current state
 
+On December 25, 2026, both downloads for the [v0.2.13 prerelease](https://github.com/jaredchu/context-docs/releases/tag/v0.2.13)
+matched the local release files. All 11 packaged files matched the tag at
+[`bdf7236`](https://github.com/jaredchu/context-docs/commit/bdf72368e0c6b72378801aa4cbf05c58f27c1607).
+The [website deployment](../site/README.md#freehand-setup-for-v0213) used
+merge commit `18d05a5`.
+
+One isolated project install with `skills` 1.7.4 matched the 11 files and
+preserved existing installed skills and links. The telemetry request returned
+HTTP 200. The [core listing](https://www.skills.sh/jaredchu/context-docs/context-docs)
+matched the full rendered v0.2.13 skill text, including the collapsed section,
+where it previously matched v0.2.12. The [historical adoption listing](https://www.skills.sh/jaredchu/context-docs/adopt-context-docs)
+retained its v0.2.11 bundle text. The check did not establish install counts
+or the freshness of supporting files on the listing service.
+
 The December 8 [default-branch and website rollout](releases/v0.2.12.md#default-branch-and-website-rollout)
 passed deployment and package checks. The [skills.sh core listing](releases/v0.2.12.md#discovery-verification)
 matched the v0.2.12 skill text on December 8.
@@ -284,9 +298,10 @@ disposable profile had project trust recorded before launch.
 | Maintenance during work | The fresh session received the new rule at startup. A request to record the staging result named only the receipt. Freehand read the skill, updated the receipt and context, and preserved the approved decision, rationale, links and next action. |
 | Read-only resumption | A fresh session recovered the approved four-attempt ceiling, its rationale, the new staging result, the rollout blocker and the next action with source links. The test wrapper denied project writes. Project and Git file hashes matched before and after. |
 
-These results cover one trusted project-local CLI route. Coverage of the
-interactive trust prompt, user-scope installation, upgrades, and Freehand's
-desktop and browser interfaces remains open.
+The December 15 check covered one trusted project-local CLI route. It did not
+test interactive trust, user-scope installation, upgrades or the desktop and
+browser interfaces. The later [upgrade checks](releases/v0.2.13.md#upgrade-checks)
+covered copied project-local skills.
 
 ### v0.2.12 beta maintenance and resumption
 
