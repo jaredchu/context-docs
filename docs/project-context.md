@@ -36,6 +36,12 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 
 ## Current focus
 
+- **Unreleased core 0.2.13:** shorter maintenance guidance with separate
+  [adoption](../skills/context-docs/references/adoption.md) and
+  [upgrade](../skills/context-docs/references/upgrades.md) references.
+  See the [paired CLI checks](#maintenance-and-resumption-comparison).
+  The published setup still uses v0.2.12.
+
 - **Goal:** Preserve accurate project context with little manual organization.
   - **Available:** Use the [standalone workflow](getting-started.md#use-it) and
     the [Reading Queue walkthrough and cross-client handoffs](switching-agents-examples.md).
@@ -226,6 +232,42 @@ Grok Build and Antigravity use of the candidate remain unverified.
 The [release candidate notes](releases/v0.2.12.md#candidate-and-upgrade-checks)
 record the archive comparison and disposable v0.2.11 upgrade, rollback,
 repeat adoption and read-only resumption checks in Codex CLI and Claude Code.
+
+### Maintenance and resumption comparison
+
+On December 21, 2026, 14 fresh Freehand 0.1.6 CLI sessions used trusted
+synthetic Git projects with a single project-local skill. The requested model
+was `gpt-6.3-astra` at high effort. Each matched task ran once per version
+with the same prompt and initial project files outside the skill and Git metadata.
+
+| Maintenance task | 0.2.12 | 0.2.13 candidate |
+| --- | ---: | ---: |
+| Correct a stale staging handoff from a replay receipt | 21,354 | 6,279 |
+| Refresh an import spec and its overview from local QA | 21,354 | 6,279 |
+
+These are estimated guidance bytes, not total tokens or runtime. Count the
+startup skill entry and nonempty matching package Markdown lines returned by
+tools, including repeats, as UTF-8 with line endings. Both baseline sessions
+read the guide and standard; both candidates read only the guide. All four
+used three tool calls. This small sample does not establish a general gain.
+
+After each update a fresh read-only session recovered the result and its
+scope, approval, authority, rationale, pending proposal, blocker, next step
+and sources. Project and Git file hashes were unchanged during resumption.
+
+Six candidate-only sessions checked a read-only audit, a no-change refresh,
+initialization without adoption, explicit adoption, repeat adoption and
+maintenance of ignored notes with legacy journal settings. The repeat session
+received the rule and pointer in its startup instructions before reading
+`AGENTS.md` directly and made no edits. Only the ignored note changed in the
+last case; no journal operation was observed. These checks do not cover
+other clients, live upgrades or concurrent writers.
+
+The [December 25 upgrade checks](releases/v0.2.13.md#upgrade-checks)
+used the revised adoption guide, which explicitly prohibits package removal.
+Both tracked and ignored project-local copies passed simulated rollback and
+repeat adoption. A separate ignored-copy project passed a handoff update and
+fresh read-only resumption.
 
 ### Freehand CLI check
 
