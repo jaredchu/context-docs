@@ -11,7 +11,8 @@ Every entry states what was actually tested. A static check or an authored examp
 is not a behavioral evaluation, and adopting a version is an implementation choice,
 not a demonstrated accuracy gain.
 
-The latest published bundle is described in the [v0.2.12 release notes](docs/releases/v0.2.12.md).
+The latest published bundle is described in the [v0.2.13 release notes](docs/releases/v0.2.13.md).
+Previous [v0.2.12 release notes](docs/releases/v0.2.12.md) are retained.
 Previous [v0.2.11 release notes](docs/releases/v0.2.11.md) are retained.
 Previous [v0.2.10 release notes](docs/releases/v0.2.10.md) are retained.
 Previous [v0.2.9 release notes](docs/releases/v0.2.9.md) are retained.
@@ -29,19 +30,22 @@ Earlier [v0.1.6 release notes](docs/releases/v0.1.6.md) are retained.
 Earlier contents and validation are summarized in the [v0.1.5 release notes](docs/releases/v0.1.5.md),
 with earlier [v0.1.4](docs/releases/v0.1.4.md) and [v0.1.3](docs/releases/v0.1.3.md) notes retained.
 
-## context-docs 0.2.13 — unreleased
+## context-docs 0.2.13
+
+Freehand-focused technical beta, 2026-12-25. [Release notes](docs/releases/v0.2.13.md)
 
 - Shorten the ordinary maintenance guide. Keep explicit adoption and older
   journal upgrade instructions in [adoption](skills/context-docs/references/adoption.md)
   and [upgrades](skills/context-docs/references/upgrades.md) inside the package.
   Require both files in the static package checks. Clarify that adoption does
   not remove installed packages.
-- [Freehand CLI comparison](docs/project-context.md#maintenance-and-resumption-comparison):
+- [December 21 Freehand CLI comparison](docs/project-context.md#maintenance-and-resumption-comparison):
   both synthetic maintenance tasks used less guidance, and all four fresh
   resumptions recovered the required facts. Six candidate-only checks covered
   audits, no-op refresh, setup and ignored notes. Separately, repository static
   checks and the offline evaluation and site test suites passed.
-- [Candidate upgrade checks](docs/releases/v0.2.13.md#upgrade-checks) covered
+- After the adoption guide clarified that packages must stay in place,
+  [December 25 upgrade checks](docs/releases/v0.2.13.md#upgrade-checks) covered
   project-local file replacement and rollback, then repeat adoption of the
   upgraded copy in Freehand.
 

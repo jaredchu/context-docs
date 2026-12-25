@@ -632,7 +632,7 @@ class LandingBuildTests(unittest.TestCase):
         self.assertNotIn('href="./getting-started/#progress"', home)
         self.assertNotIn('href="#progress"', guide)
         self.assertIn('docs/getting-started.md#progress-in-markdown', guide)
-        self.assertIn("Core 0.2.12 updates the project's existing context by default.", guide)
+        self.assertIn("Core 0.2.13 updates the project's existing context by default.", guide)
 
     def test_missing_required_examples_preserve_previous_public_artifact(self):
         original_read = Path.read_text
@@ -725,9 +725,11 @@ class LandingBuildTests(unittest.TestCase):
         with patch.object(Path, 'read_text', no_retired_package):
             pages = [landing.render(landing.ROOT, name) for name in ('index.html', 'getting-started.html')]
         for page in pages:
-            self.assertIn('Install: published v0.2.12', page)
+            self.assertIn('Install: published v0.2.13', page)
             self.assertIn(f'Source: Core {source}', page)
-        self.assertIn('v0.2.12 GitHub prerelease', pages[1])
+        self.assertIn('v0.2.13 GitHub prerelease', pages[1])
+        self.assertIn('/tree/v0.2.13/skills/context-docs', pages[1])
+        self.assertIn('/blob/v0.2.13/docs/releases/v0.2.13.md#upgrade-checks', pages[1])
         readme = (landing.ROOT / 'README.md').read_text(encoding='utf-8')
         guide = (landing.ROOT / 'docs/getting-started.md').read_text(encoding='utf-8')
         rendered = parse(pages[1])

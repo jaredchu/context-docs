@@ -2,9 +2,9 @@
 
 Context Docs helps people preserve decisions, current work and next steps across
 AI sessions using their project's Markdown. The
-[v0.2.12 scoped technical beta](https://github.com/jaredchu/context-docs/releases/tag/v0.2.12)
-contains core **0.2.12**. Its
-[single-skill package](releases/v0.2.12.md) is used in the
+[v0.2.13 scoped technical beta](https://github.com/jaredchu/context-docs/releases/tag/v0.2.13)
+contains core **0.2.13**. Its
+[single-skill package](releases/v0.2.13.md) is used in the
 [Freehand setup guide](getting-started.md#install-in-freehand). The
 [v0.2.11 bundle](releases/v0.2.11.md) paired core **0.2.11** with adoption
 **0.1.18** for the Grok Build and Antigravity experiments.
@@ -12,7 +12,7 @@ The earlier
 [v0.2.9 release](releases/v0.2.9.md) retired optional JSONL capture and
 preserved historical records.
 
-The original [scoped technical beta checks](technical-beta.md#v0212-scope) cover
+The original v0.2.12 [scoped technical beta checks](technical-beta.md#v0212-scope) cover
 project-scoped core installation, explicit adoption, shared Markdown maintenance
 and read-only same-client resumption on the tested macOS arm64 configurations.
 The verified routes use `$context-docs` in Codex CLI and an explicit read of
@@ -36,11 +36,12 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 
 ## Current focus
 
-- **Unreleased core 0.2.13:** shorter maintenance guidance with separate
+- **Released v0.2.13, 2026-12-25:** shorter maintenance guidance with separate
   [adoption](../skills/context-docs/references/adoption.md) and
   [upgrade](../skills/context-docs/references/upgrades.md) references.
   See the [paired CLI checks](#maintenance-and-resumption-comparison).
-  The published setup still uses v0.2.12.
+  The [upgrade checks](releases/v0.2.13.md#upgrade-checks) cover copied
+  project-local skills in Freehand CLI 0.1.6.
 
 - **Goal:** Preserve accurate project context with little manual organization.
   - **Available:** Use the [standalone workflow](getting-started.md#use-it) and
@@ -75,7 +76,7 @@ evidence IDs when needed. See the [public context decision](project-decisions.md
 
 The December 8 [default-branch and website rollout](releases/v0.2.12.md#default-branch-and-website-rollout)
 passed deployment and package checks. The [skills.sh core listing](releases/v0.2.12.md#discovery-verification)
-matches the v0.2.12 skill text.
+matched the v0.2.12 skill text on December 8.
 
 - **Client support.** Start with the
   [Freehand project setup](getting-started.md#install-in-freehand). The

@@ -3,21 +3,21 @@
 [Back to Context Docs](../README.md) · [Evaluation evidence](evaluation-results.md) · [Release history](releases/README.md)
 
 Freehand is the focus of Context Docs development and verification. Install
-Context Docs v0.2.12, adopt it in a project, and let that project's rule guide
+Context Docs v0.2.13, adopt it in a project, and let that project's rule guide
 context updates after meaningful work. Other agents may work on a best-effort
 basis. Their earlier instructions and evidence remain available below.
 
 ## Install in Freehand
 
 1. Install [Freehand](https://github.com/microsoft/FreeHand) and configure
-   a model. See the [Freehand CLI check](project-context.md#freehand-cli-check)
-   for the tested configuration.
+   a model. See the [first adoption check](project-context.md#maintenance-and-resumption-comparison)
+   and [upgrade checks](releases/v0.2.13.md#upgrade-checks) for their tested scope.
 2. Clone the published source outside the project you want to maintain with
-   `git clone --depth 1 --branch v0.2.12 https://github.com/jaredchu/context-docs.git`.
+   `git clone --depth 1 --branch v0.2.13 https://github.com/jaredchu/context-docs.git`.
    Copy the complete `skills/context-docs` folder into the target project's
-   `.agents/skills/` directory. Check that its `VERSION` reads `0.2.12`.
+   `.agents/skills/` directory. Check that its `VERSION` reads `0.2.13`.
    If that folder already has the skill, reuse a matching copy and review
-   existing customizations before replacing an older copy.
+   [upgrade guidance](#upgrading) before replacing an older copy.
 3. Run `freehand` from the project root and accept the folder-trust prompt if
    you trust the project. From that root, `freehand skills` should list
    `context-docs`. The listing confirms discovery.
@@ -572,7 +572,7 @@ Ordinary maintenance keeps the documented goal, relevant outcomes, blockers and
 next action findable in your existing context. If the project already has an
 inline or linked overview, such as a status list, table, path or progress file,
 the agent updates it from evidence in its current format, location and links.
-The candidate source (core 0.2.12) does not create a separate progress view or
+The core skill does not create a separate progress view or
 impose a display format, including during adoption and initialization.
 
 You can still ask for a summary, or for a comparison with past attempts, in
@@ -655,9 +655,21 @@ same method. No forced directory migration or universal document-size limit.
 
 ## Upgrading
 
-If you are switching to Freehand, start with its
-[project-local setup](#install-in-freehand). The steps below cover the earlier
-clients and package layouts.
+For Freehand, check the active copy before following the
+[project-local setup](#install-in-freehand). If another client needs a
+previous version in the same `.agents/skills/` directory, leave that copy
+intact and use a separate checkout. For an authorized upgrade of an older
+pair, [back up both folders together](#retiring-the-separate-adoption-skill)
+and restore both if you roll back.
+
+For a copied v0.2.12 folder,
+review local customizations and move the whole old folder outside all skill
+discovery paths. Keep it until the new copy is verified. Copy the complete
+v0.2.13 folder into the same location, check `VERSION` and run `freehand skills`
+from the trusted project. If the copy is incomplete or not discovered, move it
+aside and restore the original. Review any Git changes separately. Keep the
+existing context and instructions. Do not replace installer-managed symlinks
+by hand. The steps below cover earlier clients and package layouts.
 
 For Codex and Claude Code, upgrade to the single v0.2.12 skill in the scope
 your client already uses. The experimental Grok Build and Antigravity
